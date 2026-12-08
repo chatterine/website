@@ -1,5 +1,5 @@
-# Strings de interface para as páginas em inglês. O site inteiro usa interface em português;
-# se um dia quiser uma interface em inglês de verdade, é só traduzir os valores aqui.
+# Strings de interface da versão em português do site.
+# Usadas nos templates como {{ i18n "chave" }}. Posts e novidades NÃO ficam aqui: ficam em content/.
 
 # --- Navegação ---
 [navLabel]
@@ -10,6 +10,8 @@ other = "Início"
 other = "Página inicial"
 [navPosts]
 other = "Posts"
+[navProjects]
+other = "Projetos"
 [navTags]
 other = "Tags"
 [navNews]
@@ -39,7 +41,7 @@ other = "Logo"
 
 # --- Página inicial e novidades ---
 [homeWelcome]
-other = "Seja(m) bem-vindo/a(s) à Casa da Tradução Famitino!"
+other = "Boas-vindas à Casa da Famitino Retraduções!"
 [newsSeeAll]
 other = "Ver todas as novidades"
 [newsDateFormat]
@@ -76,3 +78,45 @@ other = "Texto do rodapé."
 other = "Link."
 [footerCredit]
 other = "Template gerado com <a href=\"{{ .url }}\">o gerador de layouts da petrapixel</a>."
+
+# --- Projetos ---
+[projectsTitle]
+other = "Projetos"
+[projectsIntro]
+other = "Clique em um cartucho para ver os detalhes da tradução."
+[projectsFinished]
+other = "Projetos concluídos"
+[projectsCurrent]
+other = "Projetos atuais"
+[projectsBackburner]
+other = "Em segundo plano"
+[projectsEmptyTitle]
+other = "Em breve"
+[projectsEmptySub]
+other = "Nenhum projeto aqui ainda"
+[allProjects]
+other = "&laquo; Todos os projetos"
+[projectInfo]
+other = "Ficha técnica"
+[projectName]
+other = "Nome do jogo"
+[projectConsole]
+other = "Console"
+[projectOriginal]
+other = "Título original"
+[projectDeveloper]
+other = "Desenvolvedora"
+[projectPublisher]
+other = "Publicadora"
+[projectReleased]
+other = "Lançamento"
+[projectStarted]
+other = "Projeto iniciado"
+[projectStatus]
+other = "Status"
+[projectBase]
+other = "Base da ROM"
+[projectTeam]
+other = "Equipe"
+[projectLanguage]
+other = "Idioma"

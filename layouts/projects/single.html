@@ -1,0 +1,40 @@
+{{/* ESQUERDA: janela dourada, igual às barras laterais do site: imagem do cartucho (clique para ampliar) + ficha técnica.
+     Só aparecem os campos preenchidos no front matter. */}}
+{{ define "left-sidebar" }}
+<aside class="left-sidebar project-info" aria-label="{{ i18n "projectInfo" }}">
+  <div class="sidebar-section">
+    <div class="sidebar-title">{{ i18n "projectInfo" }}</div>
+
+    {{ with .Params.cart }}
+      <a class="zoomable project-cart-link" href="{{ . | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}">
+        <img class="project-cart" src="{{ . | absURL }}" alt="{{ $.Title }}">
+      </a>
+    {{ end }}
+
+    <dl class="project-facts">
+      <div class="fact"><dt>{{ i18n "projectName" }}:</dt> <dd>{{ .Title }}</dd></div>
+      <div class="fact"><dt>{{ i18n "projectConsole" }}:</dt> <dd>{{ with .Params.console }}{{ . }}{{ else }}?{{ end }}</dd></div>
+      {{ with .Params.original }}<div class="fact"><dt>{{ i18n "projectOriginal" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.developer }}<div class="fact"><dt>{{ i18n "projectDeveloper" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.publisher }}<div class="fact"><dt>{{ i18n "projectPublisher" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.released }}<div class="fact"><dt>{{ i18n "projectReleased" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.language }}<div class="fact"><dt>{{ i18n "projectLanguage" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.started }}<div class="fact"><dt>{{ i18n "projectStarted" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.status }}<div class="fact"><dt>{{ i18n "projectStatus" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.base }}<div class="fact"><dt>{{ i18n "projectBase" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.team }}<div class="fact"><dt>{{ i18n "projectTeam" }}:</dt> <dd>{{ delimit . ", " }}</dd></div>{{ end }}
+    </dl>
+  </div>
+</aside>
+{{ end }}
+
+{{/* DIREITA: janela bronze (a janela principal do site) com o texto livre do arquivo .md (o "blablabla" do projeto). */}}
+{{ define "main" }}
+<div class="project-babble gold-links">
+  {{ .Content }}
+
+  <p class="project-footer">
+    <a href="{{ "projects/" | relLangURL }}">{{ i18n "allProjects" | safeHTML }}</a>
+  </p>
+</div>
+{{ end }}

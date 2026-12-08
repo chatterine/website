@@ -1,0 +1,60 @@
+{{ define "main" }}
+
+<div class="gold-links projects-page">
+  <h1>{{ i18n "projectsTitle" }}</h1>
+  <p class="projects-intro">{{ i18n "projectsIntro" }}</p>
+
+  {{/* Cada projeto é um arquivo em content/projects/. O campo "category" do front matter escolhe a seção:
+       "concluido", "atual" (padrão, se o campo faltar) ou "backburner". A ordem dentro da seção vem do "weight".
+       Todas as seções aparecem sempre; se uma estiver vazia, mostra um espaço reservado ("Em breve"). */}}
+  {{ $sections := slice
+      (dict "key" "concluido" "title" (i18n "projectsFinished"))
+      (dict "key" "atual" "title" (i18n "projectsCurrent"))
+      (dict "key" "backburner" "title" (i18n "projectsBackburner")) }}
+  {{ $all := .RegularPages.ByWeight }}
+
+  {{ range $sections }}
+    {{ $key := .key }}
+    {{ $items := slice }}
+    {{ range $all }}
+      {{ if eq (.Params.category | default "atual") $key }}
+        {{ $items = $items | append . }}
+      {{ end }}
+    {{ end }}
+
+    <h2 class="gallery-section-title">{{ .title }}</h2>
+    <ul class="gallery">
+      {{ if not $items }}
+        <li class="gallery-item gallery-empty">
+          <span class="gallery-frame">
+            <span class="gallery-empty-mark">?</span>
+          </span>
+          <span class="gallery-plate">
+            <span class="gallery-title">{{ i18n "projectsEmptyTitle" }}</span>
+            <span class="gallery-sub">{{ i18n "projectsEmptySub" }}</span>
+          </span>
+        </li>
+      {{ end }}
+        {{ range $i, $p := $items }}
+          <li class="gallery-item">
+            <a class="gallery-link" href="{{ $p.RelPermalink }}">
+              <span class="gallery-frame">
+                <span class="gallery-number">{{ printf "%02d" (add $i 1) }}</span>
+                {{ with $p.Params.cart }}
+                  <img class="gallery-img" src="{{ . | absURL }}" alt="{{ $p.Title }}" loading="lazy">
+                {{ end }}
+              </span>
+              <span class="gallery-plate">
+                <span class="gallery-title">{{ $p.Title }}</span>
+                <span class="gallery-sub">
+                  {{ with $p.Params.console }}{{ . }}{{ end }}{{ with $p.Params.released }} &middot; {{ . }}{{ end }}
+                </span>
+              </span>
+            </a>
+          </li>
+        {{ end }}
+    </ul>
+  {{ end }}
+</div>
+
+{{ end }}

@@ -2,7 +2,7 @@
 date = '2026-12-07T19:49:24-03:00'
 draft = false
 title = 'União da Tradução!'
-tags = ["monogatari", "koushinkyoku", "megaten2", "ff2", "finalfantasy"]
+tags = ["monogatari", "megaten2", "ff2", "fireemblem2"]
 toc = true
 +++
 
@@ -14,7 +14,7 @@ Ao longo destes vários anos, eu recolhi os arquivos de vários projetos que, po
 
 ---
 
-## Resgate do Bairro Fluminense (*Downtown Nekketsu Monogatari*)
+# Resgate do Bairro Fluminense (*Downtown Nekketsu Monogatari*)
 
 Este daqui é um joguinho de beat'em up com elementos RPG-escos. O personagem pode visitar as lojas e comprar itens para se fortalecer, tudo isso com dinheiro que ele ganha vencendo inimigos.
 
@@ -27,20 +27,27 @@ O grupo **Stardust Crusaders**, liderado por **Pennywise**, estava trabalhando n
 
 Falando no Retro Brawler Bundle, o usuário **FANS** adaptou a tradução do port de Switch para a versão de NES, e um outro usuário chamado **FlashPV** inseriu a tela de título traduzida. Fora isso, os textos que não estavam traduzidos ou que são únicos da versão japonesa foram ou traduzidos com base na tradução para chinês de **Asiwish**, ou tirados da hack *Super Boy* feita pelo grupo **Inventor**.
 
-### O que foi feito?
+![Screenshot](/images/dnm/dnm1.png)
+![Screenshot](/images/dnm/dnm2.png)
+![Screenshot](/images/dnm/dnm3.png)
+![Screenshot](/images/dnm/dnm4.png)
+![Screenshot](/images/dnm/dnm5.png)
+![Screenshot](/images/dnm/dnm6.png)
+
+## O que foi feito?
 
 - Expansão de gráficos e códigos para suportar strings maiores
 - Inserção de uma fonte com alfabetos latinos 
 - Modificação do sistema de passwords para mostrar senhas com o nosso alfabeto
 
-### O que ainda falta fazer?
+## O que ainda falta fazer?
 
 - Arrumar a tabela de caracteres para que os caracteres maiúsculos e minúsculos exibam corretamente
 - Inserir acentos no tile de cima (está relacionado ao bullet point anterior)
 
 ---
 
-## Emblema Flamejante 2 - Em Paralelo (*Fire Emblem Gaiden*)
+# Emblema Flamejante 2 - Em Paralelo (*Fire Emblem Gaiden*)
 
 Ah, sim. Um clássico RPG tático com vários personagens para se escolher. Este daqui é o jogo no qual o seu remake, o *Echoes - Shadows of Valentia* é baseado.
 
@@ -61,20 +68,23 @@ Mais ou menos durante a mesma janela de tempo que eu conheci o Jadan, eu conheci
 
 Mais para frente, alguém me diz que o **Minirop** estava fazendo um *disassembly* completo do *Fire Emblem 2*. "Um disassembly ajudaria muito a minha vida!", pensei. O fã-tradutor português **rubinho146** deu a sugestão de usar IA para cuidar das partes mais difíceis. Como não havia ninguém para cuidar de nada, me vi "encurralada," sem saber muito para onde ir, rs. Por isso acabei adotando a sugestão dele.
 
-### O que foi feito?
+![Screenshot](/images/fe2/fe2_1.png)
+![Screenshot](/images/fe2/fe2_2.png)
+
+## O que foi feito?
 
 - ROM expandida
 - Scripts desviados para espaço vazio na ROM
 - Janelas aumentadas para caber
 
-### O que ainda falta fazer?
+## O que ainda falta fazer?
 
 - Traduzir o script todo
 - Consertar vários bugs
 
 ---
 
-## Fantasia Final 2 - Sombra Negra sobre Palamécia (*Final Fantasy 2 - Dark Shadow over Palakia*)
+# Fantasia Final 2 - Sombra Negra sobre Palamécia (*Final Fantasy 2 - Dark Shadow over Palakia*)
 
 O segundo jogo da franquia *Final Fantasy*, que por muitos é dito como o "pior FF de todos". Mas eu discordo com a opinião deles.
 
@@ -89,12 +99,19 @@ Os scripts foram 100% traduzidos por mim e pelo **DanielXZ**, e só aguardam rev
 
 Em 2026 veio a meu conhecimento o *disassembly* do usuário **JiggeryPonkery** da fã-tradução deste jogo. Como eu estou usando a versão **US Proto** do jogo, eu não pude usar o disassembly por muito tempo. Foi só quando eu resolvi pedir para a IA pegar as mudanças da minha versão e portá-las ao disassembly que eu consegui ter algum tipo de êxito.
 
-### O que foi feito?
+![Screenshot](/images/ff2/ff2_1.png)
+![Screenshot](/images/ff2/ff2_2.png)
+![Screenshot](/images/ff2/ff2_3.png)
+![Screenshot](/images/ff2/ff2_4.png)
+![Screenshot](/images/ff2/ff2_5.png)
+![Screenshot](/images/ff2/ff2_6.png)
+
+## O que foi feito?
 
 - Várias janelas foram expandidas
 - B Button Dash
 
-### O que ainda falta fazer?
+## O que ainda falta fazer?
 
 - Expandir nomes dos itens e das palavras ocultas
 - Consertar vários bugs
@@ -102,7 +119,7 @@ Em 2026 veio a meu conhecimento o *disassembly* do usuário **JiggeryPonkery** d
 - Colorir as janelas de azul
 - Testar + Revisar
 
-## Espada da Alma (*Soul Falchion*)
+# Espada da Alma (*Soul Falchion*)
 
 Um joguinho de luta sobre samurais que claramente não é uma cópia fajuta das franquias *The Last Blade* e *Samurai Shodown* da **SNK**.
 
@@ -111,13 +128,18 @@ Um joguinho de luta sobre samurais que claramente não é uma cópia fajuta das 
 
 Este foi meu "primeiro" projeto 100%, antes do Rei Tanque. Com a ajuda do **Oersted**, eu inseri os textos, lá em 2021. Eu perdi os arquivos do projeto há muito tempo, por isso quero refazer pra ser *open source*. Meu objetivo é fornecer uma versão "localizada" e "com alma" do jogo, então personagens como o **Paladin** se tornarão **Paladino**.
 
-Eu também inseri a intro "clássica" do grupo, em uso desde a tradução do **Rei Tanque**. Eu usei o driver de áudio **GBT Player** para inserir a trilha *Monday* de **Random Voice**.
+Eu também inseri a intro "clássica" do grupo, em uso desde a tradução do **Rei Tanque**. Eu usei o driver de áudio **GBT Player** para inserir a trilha *Monday* do artista **Random Voice**.
 
 Os testes serão feitos pelo **Patryckpo**, e os gráficos serão feitos pelo **Jv132**.
+
+![Screenshot](/images/soulfalchion/soulfalchion1.png)
+![Screenshot](/images/soulfalchion/soulfalchion2.png)
+![Screenshot](/images/soulfalchion/soulfalchion3.png)
 
 ## O que foi feito?
 
 - Script traduzido e inserido
+- Logo da Nintendo censurado
 
 ## O que ainda falta fazer?
 

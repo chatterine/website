@@ -23,3 +23,9 @@ enableRobotsTXT = true
     locale = 'pt'
     label = 'Português'
     weight = 20
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 3
+    ordered = false

@@ -11,7 +11,7 @@
       <main id="content">
       {{- block "main" . }}{{- end }}
       </main>
-      {{- partial "footer.html" . -}}
+      {{- if ne .Section "projects" }}{{ partial "footer.html" . }}{{ end -}}
     </div>
     {{- partial "lightbox.html" . -}}
   </body>

@@ -10,6 +10,13 @@
 
 <h1>{{ i18n "homeWelcome" }}</h1>
 
+{{/* Texto de apresentação: edite em content/_index.md (aceita Markdown). Se o arquivo estiver vazio, nada aparece. */}}
+{{ with .Content }}
+<div class="gold-links home-blurb">
+  {{ . }}
+</div>
+{{ end }}
+
 {{/* Cada novidade é um arquivo em content/news/. Aqui aparecem as 3 mais recentes. */}}
 {{ range first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
   <h3 class="news-date">{{ i18n "newsDate" (dict "date" (time.Format (i18n "newsDateFormat") .Date)) }}</h3>

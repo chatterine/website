@@ -1846,3 +1846,347 @@ main .post-content ul li:not(.meta-line):not(:has(a:not(.tag))):not(:has(ul)) {
 main .post-content ul li::before {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='14'%3E%3Cstop offset='0' stop-color='%23eefcff'/%3E%3Cstop offset='.38' stop-color='%23d6f6fd'/%3E%3Cstop offset='.62' stop-color='%23d6f6fd'/%3E%3Cstop offset='1' stop-color='%23aadeec'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M6.2 1.4000000000000004V11.0M2.04 3.80L10.36 8.60M2.04 8.60L10.36 3.80' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23020d11' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='%2308252d' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+
+/* -------------------------------------------------------- */
+/* PROJECTS PAGE: CARTRIDGE GALLERY                         */
+/* -------------------------------------------------------- */
+
+.projects-page .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px 24px;
+  margin: 1.4em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* no gold asterisk bullet, no gradient text on the list item itself */
+.projects-page .gallery li.gallery-item {
+  padding: 0;
+  background: none;
+  filter: none;
+  color: inherit;
+}
+
+.projects-page .gallery li.gallery-item::before {
+  display: none;
+}
+
+/* the link wraps a whole card, so it must not get the gold text plating */
+.gold-links a.gallery-link,
+.gold-links a.gallery-link:visited,
+.gold-links a.gallery-link:hover,
+.gold-links a.gallery-link:focus,
+.gold-links a.gallery-link:active {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  filter: none;
+  text-decoration: none;
+  transition: transform 0.12s steps(3);
+}
+
+a.gallery-link:hover,
+a.gallery-link:focus-visible {
+  transform: translateY(-4px);
+}
+
+/* The "display case": gold bevelled frame around a spotlit dark backdrop */
+.gallery-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 18px;
+  background:
+    radial-gradient(ellipse at 50% 38%, #2a2a33 0%, #101015 55%, #050507 100%);
+  border: 0;
+}
+
+.gallery-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  /* scaled DOWN, so smooth scaling looks better than the pixelated default */
+  image-rendering: auto;
+  /* grayscale until hovered */
+  filter: grayscale(1) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.75));
+  transition: transform 0.12s steps(3), filter 0.25s ease;
+}
+
+a.gallery-link:hover .gallery-img,
+a.gallery-link:focus-visible .gallery-img {
+  transform: scale(1.06) rotate(-1.5deg);
+  filter: grayscale(0) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.75));
+}
+
+/* touch screens have no hover, so keep the cartridges in colour there */
+@media (hover: none) {
+  .gallery-img {
+    filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.75));
+  }
+}
+
+/* little museum-style number in the corner */
+.gallery-number {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 10px;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  color: var(--gold-deep);
+  text-shadow: 1px 1px 0 #150b00;
+}
+
+/* The name plate under the frame (same gold as the info panel) */
+.gallery-plate {
+  display: block;
+  flex: 1 1 auto;
+  margin: 10px 6px 0;
+  padding: 8px 10px 9px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff9b8 0%, #fbea78 45%, #f2d246 100%);
+  border: 2px solid #3a2100;
+  /* the site resets every border-radius to 0 with !important, so this needs it too */
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 1px #fffbd0, 3px 3px 0 var(--gold-dark);
+}
+
+.gallery-title {
+  display: block;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  line-height: 1.2;
+  color: #3a2100;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.gallery-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  color: #874800;
+}
+
+/* never underlined, not even on hover (the site's global link rules would add it) */
+.gallery-link,
+.gallery-link *,
+a.gallery-link:hover,
+a.gallery-link:hover *,
+a.gallery-link:focus-visible,
+a.gallery-link:focus-visible * {
+  text-decoration: none !important;
+}
+
+/* Section headings on the projects page (Concluídos / Atuais / Em segundo plano) */
+.projects-page h2.gallery-section-title {
+  margin: 1.8em 0 0;
+  padding-bottom: 0.2em;
+  font-size: 1.5em;
+  text-align: left;
+  border-bottom: 2px solid var(--gold-mid);
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+.projects-page h2.gallery-section-title + .gallery {
+  margin-top: 1em;
+}
+
+/* Empty section: one placeholder slot the size of a cartridge card */
+.projects-page .gallery-empty {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.gallery-empty .gallery-frame {
+  border: 2px dashed var(--gold-mid);
+}
+
+.gallery-empty-mark {
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 4em;
+  line-height: 1;
+  color: var(--gold-deep);
+  text-shadow: 2px 2px 0 #150b00;
+}
+
+/* -------------------------------------------------------- */
+/* SINGLE PROJECT: TWO WINDOWS                              */
+/* LEFT  = gold-bordered sidebar-style window (info)        */
+/* RIGHT = bronze-bordered main window (free text)          */
+/* -------------------------------------------------------- */
+
+/* the cartridge picture at the top of the info window */
+.project-info a.project-cart-link,
+.project-info a.project-cart-link:visited,
+.project-info a.project-cart-link:hover,
+.project-info a.project-cart-link:focus {
+  display: block;
+  margin: 10px 0 14px;
+  line-height: 0;
+  background: none;
+  filter: none;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.project-cart {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  image-rendering: auto;
+}
+
+.project-facts {
+  margin: 0;
+}
+
+.project-facts .fact {
+  margin: 0 0 0.8em;
+}
+
+.project-facts .fact:last-child {
+  margin-bottom: 0;
+}
+
+.project-facts dt,
+.project-facts dd {
+  display: inline;
+  margin: 0;
+}
+
+/* labels in gold, values in silver: same colours as the sidebars */
+.project-facts dt {
+  font-family: var(--heading-font);
+  font-weight: bold;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+.project-facts dd {
+  overflow-wrap: anywhere;
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--silver-shadow);
+}
+
+.project-babble > :first-child {
+  margin-top: 0;
+}
+
+.project-babble p {
+  margin: 0 0 1em;
+}
+
+.project-footer {
+  margin-top: 2em;
+}
+
+/* Phones: the whole page is ONE continuous scroll (header, content and footer
+   scroll together) instead of the content window scrolling inside the screen.
+   The site normally hides its sidebars on phones; on a project page the info
+   window stays and the two windows stack (info on top). */
+@media (max-width: 800px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .layout {
+    height: auto;
+    grid-template:
+      "header" auto
+      "main" auto
+      "footer" auto / minmax(0, 1fr);
+  }
+
+  main {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .layout:has(.project-info) {
+    grid-template:
+      "header" auto
+      "leftSidebar" auto
+      "main" auto
+      "footer" auto / minmax(0, 1fr);
+  }
+
+  .left-sidebar.project-info {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/* Wider info window on project pages */
+@media (min-width: 801px) {
+  .layout:has(.project-info) {
+    --sidebar-width: 440px;
+  }
+
+  /* Project pages have no footer, so the layout is just two rows (header, then
+     the two windows). Without this, the info window also spans an empty footer
+     row and ends lower than the text window. */
+  .layout:has(.project-info):has(.left-sidebar):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "leftSidebar main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  /* Same for the gallery page: no empty footer row at the bottom */
+  .layout:has(.projects-page):not(:has(.left-sidebar)):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header"
+      "main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+/* No pink border around the screenshots on project pages, nor around the
+   enlarged picture in the lightbox opened from them or from the gallery */
+.project-babble img.inline-img,
+.project-babble a.zoomable:hover img.inline-img,
+.project-babble a.zoomable:focus-visible img.inline-img {
+  border: 0 !important;
+}
+
+body:has(.project-info) .lightbox img,
+body:has(.projects-page) .lightbox img {
+  border: 0;
+  box-shadow: none;
+}

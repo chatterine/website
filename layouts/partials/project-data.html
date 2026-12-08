@@ -1,0 +1,65 @@
+{{/* Seções de dados da página de um projeto (Dados do jogo, Dados da tradução, Créditos, ROM, Links).
+     Cada seção é um bloco do front matter (game, translation, credits, rom, links) e só aparece se existir.
+     Dentro do bloco, só aparecem os campos preenchidos, na ordem abaixo.
+     Valor de um campo: texto simples, OU {text, url, note}, OU uma lista de qualquer um desses.
+
+     Parâmetros:
+       page  = a página do projeto
+       keys  = quais seções desenhar, nesta ordem (ex.: slice "game" "translation")
+     O campo "download" dos links NÃO é desenhado aqui: ele vira o botão DOWNLOAD (veja projects/single.html). */}}
+{{ $page := .page }}
+{{ $keys := .keys }}
+{{ $sections := slice
+  (dict "key" "game"        "title" "dataGame"        "fields" (slice "name" "alt_name" "platform" "genre" "maker" "release_dates"))
+  (dict "key" "translation" "title" "dataTranslation" "fields" (slice "adapted_name" "author" "category" "languages" "patch_type" "license" "publish_date" "version" "last_modified"))
+  (dict "key" "credits"     "title" "dataCredits"     "fields" (slice "texts" "accents" "revision" "spelling" "hacking" "testing"))
+  (dict "key" "rom"         "title" "dataRom"         "fields" (slice "filename" "database" "file_sha1" "file_crc32" "rom_sha1" "rom_crc32"))
+  (dict "key" "links"       "title" "dataLinks"       "fields" (slice "readme" "online_patcher" "news" "youtube" "walkthrough" "discord" "emulators"))
+}}
+
+{{ range $keys }}
+  {{ $wanted := . }}
+  {{ range $sections }}
+    {{ $sec := . }}
+    {{ if eq $sec.key $wanted }}
+      {{ with index $page.Params $sec.key }}
+        {{ $block := . }}
+        {{ $any := false }}
+        {{ range $sec.fields }}{{ if index $block . }}{{ $any = true }}{{ end }}{{ end }}
+        {{ $intro := cond (eq $sec.key "links") "" (index $block "intro") }}
+        {{ if or $any $intro }}
+        <section class="project-data project-data-{{ $sec.key }}">
+          <h2>{{ i18n $sec.title }}</h2>
+          {{ with $intro }}<p class="project-data-intro">{{ . | markdownify }}</p>{{ end }}
+          <dl class="project-data-list">
+            {{ range $sec.fields }}
+              {{ $field := . }}
+              {{ with index $block $field }}
+                {{ $values := cond (reflect.IsSlice .) . (slice .) }}
+                <div class="row">
+                  <dt>{{ i18n (printf "pd_%s_%s" $sec.key $field) }}:</dt>
+                  <dd>
+                    {{- range $i, $v := $values -}}
+                      {{- if $i }}<br>{{ end -}}
+                      {{- if reflect.IsMap $v -}}
+                        {{- if $v.url -}}
+                          <a href="{{ $v.url }}"{{ if hasPrefix $v.url "http" }} target="_blank" rel="noopener"{{ end }}>{{ $v.text | default $v.url }}</a>
+                        {{- else -}}
+                          {{ $v.text }}
+                        {{- end -}}
+                        {{- with $v.note }} ({{ . }}){{ end -}}
+                      {{- else -}}
+                        {{ $v }}
+                      {{- end -}}
+                    {{- end -}}
+                  </dd>
+                </div>
+              {{ end }}
+            {{ end }}
+          </dl>
+        </section>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

@@ -2,7 +2,7 @@
 title: "Esporte do Bairro Fluminense - Alê e os Moleques"
 weight: 5
 category: "atual"
-cart: "/images/koushinkyoku/koushinkyoku_cart.png"
+cart: "/images/koushinkyoku/koushinkyoku_cart.webp"
 console: "Famicom / NES"
 original: "Downtown Nekketsu Koushinkyoku"
 developer: "Technos Japan"

@@ -120,3 +120,89 @@ other = "Base da ROM"
 other = "Equipe"
 [projectLanguage]
 other = "Idioma"
+
+# --- Seções de dados da página de projeto (Dados do jogo, da tradução, créditos, ROM, links) ---
+[descGame]
+other = "Sobre o Jogo"
+[descTranslation]
+other = "Sobre a Tradução"
+[dataGame]
+other = "Dados sobre o Jogo"
+[dataTranslation]
+other = "Dados sobre a Tradução"
+[dataCredits]
+other = "Créditos da Tradução"
+[dataRom]
+other = "Informações sobre a ROM"
+[dataLinks]
+other = "Links"
+[pd_game_name]
+other = "- Nome do jogo"
+[pd_game_alt_name]
+other = "- Nome alternativo"
+[pd_game_platform]
+other = "- Plataforma"
+[pd_game_genre]
+other = "- Gênero"
+[pd_game_maker]
+other = "- Produtora"
+[pd_game_release_dates]
+other = "- Data de lançamento"
+[pd_translation_adapted_name]
+other = "- Nome adaptado"
+[pd_translation_author]
+other = "- Autor(a)"
+[pd_translation_category]
+other = "- Categoria"
+[pd_translation_languages]
+other = "- Idiomas de tradução"
+[pd_translation_patch_type]
+other = "- Tipo de Patch"
+[pd_translation_license]
+other = "- Licença"
+[pd_translation_publish_date]
+other = "- Data de publicação"
+[pd_translation_version]
+other = "- Versão atual"
+[pd_translation_last_modified]
+other = "- Última modificação"
+[pd_credits_texts]
+other = "- Textos"
+[pd_credits_accents]
+other = "- Acentos"
+[pd_credits_revision]
+other = "- Revisão"
+[pd_credits_spelling]
+other = "- Ortografia"
+[pd_credits_hacking]
+other = "- Hacking"
+[pd_credits_testing]
+other = "- Testes"
+[pd_rom_filename]
+other = "- Filename"
+[pd_rom_database]
+other = "- Database"
+[pd_rom_file_sha1]
+other = "- File SHA-1"
+[pd_rom_file_crc32]
+other = "- File CRC32"
+[pd_rom_rom_sha1]
+other = "- ROM SHA-1"
+[pd_rom_rom_crc32]
+other = "- ROM CRC32"
+[pd_links_download]
+other = "- Download"
+[pd_links_readme]
+other = "- Leia-me"
+[pd_links_online_patcher]
+other = "- Patchear online"
+[pd_links_news]
+other = "- Notícias sobre o projeto"
+[pd_links_youtube]
+other = "- Vídeo YouTube"
+[pd_links_walkthrough]
+other = "- Detonado do jogo"
+[pd_links_discord]
+other = "- Servidor do Discord"
+[pd_links_emulators]
+other = "- Emuladores"

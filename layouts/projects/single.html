@@ -25,16 +25,79 @@
       {{ with .Params.team }}<div class="fact"><dt>{{ i18n "projectTeam" }}:</dt> <dd>{{ delimit . ", " }}</dd></div>{{ end }}
     </dl>
   </div>
+
+  {{/* Dados sobre o jogo e Dados sobre a tradução */}}
+  <div class="sidebar-section project-side-data">
+    {{ partial "project-data.html" (dict "page" . "keys" (slice "game" "translation")) }}
+  </div>
 </aside>
 {{ end }}
 
-{{/* DIREITA: janela bronze (a janela principal do site) com o texto livre do arquivo .md (o "blablabla" do projeto). */}}
+{{/* DIREITA: janela bronze (a janela principal do site).
+     Ordem: link "Todos os projetos" > Sobre o jogo > texto livre do .md > botão DOWNLOAD (grande)
+            > Créditos > ROM > Links > Sobre a tradução > screenshots (sempre por último).
+     As screenshots são as imagens do .md: são separadas do resto do texto aqui. */}}
 {{ define "main" }}
-<div class="project-babble gold-links">
-  {{ .Content }}
+{{ $html := .Content }}
+{{ $shots := findRE `<a class="zoomable"[^>]*>.*?</a>` $html }}
+{{ $text := replaceRE `<a class="zoomable"[^>]*>.*?</a>` "" $html }}
+{{ $text = replaceRE `(?s)<p>\s*</p>` "" $text }}
 
-  <p class="project-footer">
+<div class="project-babble gold-links">
+  <p class="project-back">
     <a href="{{ "projects/" | relLangURL }}">{{ i18n "allProjects" | safeHTML }}</a>
   </p>
+
+  {{ with .Params.game_description }}
+  <section class="project-desc project-desc-game">
+    <h2>{{ i18n "descGame" }}</h2>
+    {{ . | markdownify }}
+  </section>
+  {{ end }}
+
+  {{ $text | safeHTML }}
+
+  {{/* Botão DOWNLOAD: lê links.download (texto, {text, url} ou lista; usa o primeiro). Sem URL, fica desativado. */}}
+  {{ $dl := "" }}
+  {{ $intro := "" }}
+  {{ with .Params.links }}
+    {{ $dl = index . "download" }}
+    {{ $intro = index . "intro" }}
+  {{ end }}
+  {{ if reflect.IsSlice $dl }}{{ $dl = index $dl 0 }}{{ end }}
+  {{ if or $dl $intro }}
+  <div class="project-download">
+    {{ $url := "" }}
+    {{ $note := "" }}
+    {{ if reflect.IsMap $dl }}
+      {{ $url = $dl.url | default "" }}
+      {{ $note = $dl.note | default "" }}
+    {{ else }}
+      {{ $note = $dl | default "" }}
+    {{ end }}
+    {{ if $url }}
+      <a class="download-button" href="{{ $url }}"{{ if hasPrefix $url "http" }} target="_blank" rel="noopener"{{ end }}>DOWNLOAD</a>
+    {{ else }}
+      <span class="download-button is-disabled" aria-disabled="true">DOWNLOAD</span>
+    {{ end }}
+    {{ with $note }}<p class="download-note">{{ . }}</p>{{ end }}
+    {{ with $intro }}<p class="download-note">{{ . | markdownify }}</p>{{ end }}
+  </div>
+  {{ end }}
+
+  {{ partial "project-data.html" (dict "page" . "keys" (slice "credits" "rom" "links")) }}
+
+  {{ with .Params.translation_description }}
+  <section class="project-desc project-desc-translation">
+    <h2>{{ i18n "descTranslation" }}</h2>
+    {{ . | markdownify }}
+  </section>
+  {{ end }}
+
+  {{ if $shots }}
+  <div class="project-shots">
+    {{ range $shots }}{{ . | safeHTML }}{{ end }}
+  </div>
+  {{ end }}
 </div>
 {{ end }}

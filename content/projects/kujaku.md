@@ -1,7 +1,7 @@
 ---
 title: "Kujaku Ou"
 weight: 7
-category: "backburner"
+category: "atual"
 cart: "/images/kujaku/kujaku_cart.jpg"
 console: "Famicom / NES"
 original: "孔雀王"

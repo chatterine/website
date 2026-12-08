@@ -2,7 +2,7 @@
 title: "Downtown Special: Kunio-kun no Jidaigeki da yo Zenin Shuugou!"
 weight: 6
 category: "backburner"
-cart: "/images/jidaigeki/jidaigeki_cart.png"
+cart: "/images/jidaigeki/jidaigeki_cart.jpg"
 console: "Famicom / NES"
 original: "ダウンタウンスペシャル くにおくんの時代劇だよ全員集合！"
 developer: "Technos Japan"

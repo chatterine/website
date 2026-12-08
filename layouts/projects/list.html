@@ -11,7 +11,7 @@
       (dict "key" "concluido" "title" (i18n "projectsFinished"))
       (dict "key" "atual" "title" (i18n "projectsCurrent"))
       (dict "key" "backburner" "title" (i18n "projectsBackburner")) }}
-  {{ $all := .RegularPages.ByWeight }}
+  {{ $all := .RegularPages.ByTitle }}
 
   {{ range $sections }}
     {{ $key := .key }}

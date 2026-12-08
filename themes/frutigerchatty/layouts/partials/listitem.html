@@ -1,0 +1,16 @@
+<li class="list-item">
+  <h3>
+    <a href="{{ .RelPermalink }}">
+      {{ .Title }}
+    </a>
+  </h3>
+  {{ if .PublishDate }}
+    <p>{{ time.Format "January 2, 2006" .PublishDate }}</p>
+  {{ end }}
+  {{ if .Params.Tags }}
+    <p>{{ i18n "tagsLabel" }} {{ partial "tags.html" . -}}</p>
+  {{ end }}
+  {{ if .Summary }}
+    <p>{{ i18n "summaryLabel" }} {{ .Summary }}</p>
+  {{ end }}
+</li>

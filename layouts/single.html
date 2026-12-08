@@ -1,0 +1,40 @@
+{{ define "left-sidebar" }}
+  {{- partial "left-sidebar.html" . -}}
+{{end}}
+
+{{ define "main" }}
+
+<article class="post">
+
+  <div class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+
+    <p class="post-meta">
+      <time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ time.Format "2 January 2006" .PublishDate }}</time>
+      {{ with .Params.Tags }}
+        <span class="post-tags">
+          {{ range . }}<a class="tag" href="{{ add (absURL `tags/`) (. | urlize) }}">{{ . }}</a>{{ end }}
+        </span>
+      {{ end }}
+    </p>
+
+    {{ with .Translations }}
+      <p class="post-translations">
+        {{ range . }}<a href="{{ .RelPermalink }}">{{ .Language.Label }}</a>{{ end }}
+      </p>
+    {{ end }}
+  </div>
+
+  {{ block "tableOfContents" . }}{{ end }}
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  <div class="post-footer">
+    <a href="{{ "posts/" | relLangURL }}">{{ i18n "allPosts" | safeHTML }}</a>
+  </div>
+
+</article>
+
+{{ end }}

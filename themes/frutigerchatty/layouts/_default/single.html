@@ -1,0 +1,16 @@
+{{ define "left-sidebar" }}
+  {{- partial "left-sidebar.html" . -}}
+{{end}}
+
+{{ define "main" }}
+
+<h2>{{ .Title }}</h2>
+<p>{{ time.Format "January 2, 2006" .PublishDate }}</p>
+{{ if .Params.Tags }}
+  {{ i18n "tagsLabel" }} {{ partial "tags.html" . -}}
+{{ end }}
+{{ block "tableOfContents" . }}{{ end }}
+<div>
+{{ .Content }}
+</div>
+{{ end }}

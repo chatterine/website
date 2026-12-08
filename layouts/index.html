@@ -1,0 +1,21 @@
+{{ define "left-sidebar" }}
+  {{- partial "left-sidebar.html" . -}}
+{{end}}
+
+{{ define "right-sidebar" }}
+  {{- partial "right-sidebar.html" . -}}
+{{end}}
+
+{{ define "main" }}
+
+<h1>{{ i18n "homeWelcome" }}</h1>
+
+{{/* Cada novidade é um arquivo em content/news/. Aqui aparecem as 3 mais recentes. */}}
+{{ range first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
+  <h3 class="news-date">{{ i18n "newsDate" (dict "date" (time.Format (i18n "newsDateFormat") .Date)) }}</h3>
+  {{ .Content }}
+{{ end }}
+
+<p><a href="{{ "news/" | relLangURL }}">{{ i18n "newsSeeAll" }}</a></p>
+
+{{ end }}

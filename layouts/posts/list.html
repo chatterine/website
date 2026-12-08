@@ -1,0 +1,26 @@
+{{ define "left-sidebar" }}
+  {{- partial "left-sidebar.html" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+  {{- partial "right-sidebar.html" . -}}
+{{ end }}
+
+{{ define "main" }}
+
+<div class="gold-links">
+<h1>{{ .Title }}</h1>
+
+{{ range .Pages.ByPublishDate.Reverse }}
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <ul>
+    <li class="meta-line"><span class="meta-label">{{ i18n "dateLabel" }}</span> <span class="meta-value">{{ time.Format "Jan 02 2006" .PublishDate }}</span></li>
+    {{ if .Params.Tags }}
+      <li class="meta-line"><span class="meta-label">{{ i18n "tagsLabel" }}</span> {{ partial "tags.html" . }}</li>
+    {{ end }}
+  </ul>
+  {{ .Summary }}
+{{ end }}
+</div>
+
+{{ end }}

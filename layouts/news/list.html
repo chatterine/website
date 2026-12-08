@@ -1,0 +1,18 @@
+{{ define "left-sidebar" }}
+  {{- partial "left-sidebar.html" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+  {{- partial "right-sidebar.html" . -}}
+{{ end }}
+
+{{ define "main" }}
+
+<h1>{{ .Title }}</h1>
+
+{{ range .RegularPages.ByDate.Reverse }}
+  <h3 class="news-date">{{ i18n "newsDate" (dict "date" (time.Format (i18n "newsDateFormat") .Date)) }}</h3>
+  {{ .Content }}
+{{ end }}
+
+{{ end }}

@@ -1,0 +1,8 @@
+{{ define "tableOfContents" }}
+{{ if .Params.toc }}
+  <details class="toc" open>
+    <summary>{{ i18n "contents" }}</summary>
+    {{ .TableOfContents | safeHTML }}
+  </details>
+{{ end }}
+{{ end }}

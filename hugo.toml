@@ -1,0 +1,25 @@
+baseURL = 'https://chatterine.nekoweb.org/'
+title = 'Bem-vindo(a) à Homepage de Famitino Retraduções!'
+theme = 'frutigerchatty'
+
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+disableDefaultLanguageRedirect = false
+disableLanguages = []
+
+enableRobotsTXT = true
+
+[sitemap]
+  changeFreq = 'weekly'
+  priority = 0.5
+
+[languages]
+  [languages.en]
+    locale = 'en'
+    label = 'English'
+    weight = 0
+
+  [languages.pt]
+    locale = 'pt'
+    label = 'Português'
+    weight = 20

@@ -1,0 +1,48 @@
+{{ define "right-sidebar" }}
+  {{- partial "right-sidebar.html" . -}}
+{{ end }}
+
+{{ define "main" }}
+{{ $latest := "" }}
+{{ with (where site.RegularPages "Section" "!=" "news").ByPublishDate.Reverse }}
+  {{ $latest = (index . 0).RelPermalink }}
+{{ end }}
+<div class="gold-links">
+<ul>
+
+{{ if eq .Kind "taxonomy" }}
+  <p>
+  {{ range .Data.Terms.Alphabetical }}
+      <a class="tag" href="{{ .Page.RelPermalink }}">
+        {{ .Page.Title }}
+      </a>, 
+  {{ end }}
+  </p>
+
+{{ else }}
+
+  {{ range .Pages.ByPublishDate.Reverse }}
+    <h3>
+      {{ if eq .RelPermalink $latest }}<span class="new-post">{{ i18n "newBadge" }}</span>{{ end }}
+      <a href="{{ .RelPermalink }}">
+        {{ .Title }}
+      </a>
+    </h3>
+
+    {{ if and (eq .Kind "page") .PublishDate }}
+      <li class="meta-line"><span class="meta-label">{{ i18n "dateLabel" }}</span> <span class="meta-value">{{ time.Format "Jan 02 2006" .PublishDate }}</span></li>
+    {{ end }}
+
+    {{ if .Params.Tags }}
+      <li class="meta-line"><span class="meta-label">{{ i18n "tagsLabel" }}</span> {{ partial "tags.html" . }}</li>
+    {{ end }}
+
+    {{ .Summary }}
+
+  {{ end }}
+
+{{ end }}
+
+</ul>
+</div>
+{{ end }}

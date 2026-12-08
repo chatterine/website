@@ -1,0 +1,1848 @@
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400..700&display=swap');
+
+/* Geist Pixel (default shape), self-contained via Fontsource so it doesn't depend on the Google CSS axis settings. */
+@font-face {
+  font-family: 'Geist Pixel';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/geist-pixel@5.3.0/latin-400-normal.woff2) format('woff2'),
+       url(https://cdn.jsdelivr.net/fontsource/fonts/geist-pixel@5.3.0/latin-400-normal.woff) format('woff');
+}
+
+/* -------------------------------------------------------- */
+/* VARIABLES - HIGH-CONTRAST MONOCHROME (BLACK & WHITE)     */
+/* -------------------------------------------------------- */
+
+:root {
+  /* Background Colors: */
+  --background-color: #000000;
+  --content-background-color: #000000;
+  --sidebar-background-color: #000000;
+
+  /* Text Colors: */
+  --text-color: #ffffff;
+  --sidebar-text-color: #ffffff;
+  --link-color: #add8e6;
+  --link-color-visited: #c8a2c8;
+  --link-color-hover: #000000;
+
+  /* Text: */
+  --font: "Geist Pixel", "Pixelify Sans", "DotGothic16", monospace;
+  --heading-font: "DotGothic16", monospace;
+  --font-size: 19px;
+
+  /* Other Settings: Sharp Square Borders & Monochrome Details */
+  --margin: 16px;
+  --padding: 12px;
+  --border: 1px solid #ffffff;
+  --round-borders: 0px;
+  --sidebar-width: 310px;
+}
+
+/* Shared pink / gold text colours (gradient + shadow) */
+:root {
+  --pink-light: #ffe0da;
+  --pink: #fe8170;
+  --pink-mid: #2e0019;   /* very dark outline */
+  --pink-dark: #12000a;  /* very dark offset shadow */
+  --gold-light: #fff9b8;
+  --gold: #ffd700;
+  --gold-mid: #3a2100;
+  --gold-dark: #150b00;
+
+  --pink-deep: #f4a698;
+  --gold-deep: #f2d246;
+  --blue-light: #eefcff;
+  --blue: #d6f6fd;
+  --blue-deep: #aadeec;
+  --blue-mid: #08252d;   /* very dark outline */
+  --blue-dark: #020d11;  /* very dark offset shadow */
+  --blue-gradient: repeating-linear-gradient(180deg, var(--blue-light) 0, var(--blue-light) 0.5em, var(--blue) 0.85em, var(--blue-deep) 1.1em, var(--blue-deep) 1.5em);
+  --silver-light: #ffffff;
+  --silver: #f1f3f5;
+  --silver-deep: #d2d6db;
+  --silver-mid: #2b2d31;
+  --silver-dark: #0f1012;
+
+  /* One 1.5em band per line of text: light for most of the letter,
+     darkening only near the bottom (and through the descenders). */
+  --pink-gradient: repeating-linear-gradient(180deg, var(--pink-light) 0, var(--pink-light) 0.5em, #fbbfb3 0.85em, var(--pink-deep) 1.1em, var(--pink-deep) 1.5em);
+  --gold-gradient: repeating-linear-gradient(180deg, var(--gold-light) 0, var(--gold-light) 0.5em, #fbea78 0.85em, var(--gold-deep) 1.1em, var(--gold-deep) 1.5em);
+  --silver-gradient: repeating-linear-gradient(180deg, var(--silver-light) 0, var(--silver-light) 0.5em, var(--silver) 0.85em, var(--silver-deep) 1.1em, var(--silver-deep) 1.5em);
+
+  --pink-shadow: drop-shadow(1px 0 0 var(--pink-mid)) drop-shadow(-1px 0 0 var(--pink-mid)) drop-shadow(0 1px 0 var(--pink-mid)) drop-shadow(0 -1px 0 var(--pink-mid)) drop-shadow(1px 1px 0 var(--pink-dark)) drop-shadow(1px 1px 0 var(--pink-dark)) drop-shadow(1px 1px 0 var(--pink-dark)) drop-shadow(1px 1px 0 var(--pink-dark));
+  --gold-shadow: drop-shadow(1px 0 0 var(--gold-mid)) drop-shadow(-1px 0 0 var(--gold-mid)) drop-shadow(0 1px 0 var(--gold-mid)) drop-shadow(0 -1px 0 var(--gold-mid)) drop-shadow(1px 1px 0 var(--gold-dark)) drop-shadow(1px 1px 0 var(--gold-dark)) drop-shadow(1px 1px 0 var(--gold-dark)) drop-shadow(1px 1px 0 var(--gold-dark));
+  --silver-shadow: drop-shadow(1px 0 0 var(--silver-mid)) drop-shadow(-1px 0 0 var(--silver-mid)) drop-shadow(0 1px 0 var(--silver-mid)) drop-shadow(0 -1px 0 var(--silver-mid)) drop-shadow(1px 1px 0 var(--silver-dark)) drop-shadow(1px 1px 0 var(--silver-dark)) drop-shadow(1px 1px 0 var(--silver-dark)) drop-shadow(1px 1px 0 var(--silver-dark));
+  --blue-shadow: drop-shadow(1px 0 0 var(--blue-mid)) drop-shadow(-1px 0 0 var(--blue-mid)) drop-shadow(0 1px 0 var(--blue-mid)) drop-shadow(0 -1px 0 var(--blue-mid)) drop-shadow(1px 1px 0 var(--blue-dark)) drop-shadow(1px 1px 0 var(--blue-dark)) drop-shadow(1px 1px 0 var(--blue-dark)) drop-shadow(1px 1px 0 var(--blue-dark));
+}
+
+/* -------------------------------------------------------- */
+/* BASICS                                                   */
+/* -------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--background-color);
+  color: #ffffff;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: #fbea78 #150b00;
+}
+
+body {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  font-size: var(--font-size);
+  color: var(--text-color);
+  font-family: var(--font);
+  line-height: 1.4;
+  background: var(--background-color);
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+mark {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 0 2px;
+}
+
+/* Links: */
+a {
+  text-decoration: underline;
+  color: var(--link-color);
+}
+
+a:visited {
+  color: var(--link-color-visited);
+}
+
+a:active {
+  color: #e6c7ff;
+}
+
+a:hover,
+a:focus {
+  background-color: transparent;
+  text-decoration: underline;
+}
+
+/* Prevent browser from smoothing/resampling images */
+img,
+.images img,
+.full-width-image {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+/* Disable smoothing/antialiasing on bold and heading text where supported */
+strong,
+b,
+h1, h2, h3, h4, h5, h6 {
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: normal;
+  text-align: left;
+  color: #ffffff;
+}
+
+/* Form Elements (e.g., site button textarea) */
+textarea,
+input,
+button,
+select {
+  background-color: #000000;
+  color: #ffffff;
+  border: var(--border);
+  border-radius: 0;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+/* Custom Golden Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #150b00;
+  border-left: 1px solid #3a2100;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #fff9b8 0%, #fbea78 50%, #f2d246 100%);
+  border: 1px solid #3a2100;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fffac4 0%, #fdee8a 50%, #f5d95a 100%);
+}
+
+/* Golden Asterisk Bullet Points */
+main ul,
+.sidebar-section ul {
+  list-style: none;
+  padding-left: 1.4em;
+}
+
+main ul li,
+.sidebar-section ul li {
+  position: relative;
+}
+
+main ul li::before,
+.sidebar-section ul li::before {
+  content: "*";
+  position: absolute;
+  left: -1.1em;
+  top: 0;
+  color: #ffd700;
+  font-weight: bold;
+  text-shadow: 0 1px 0 #874800;
+  line-height: inherit;
+}
+
+/* -------------------------------------------------------- */
+/* LAYOUT                                                   */
+/* -------------------------------------------------------- */
+
+.layout {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  gap: var(--margin);
+  padding: var(--margin);
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+@media (min-width: 801px) {
+  /* Both sidebars */
+  .layout:has(.left-sidebar):has(.right-sidebar) {
+    grid-template-areas:
+      "header header header"
+      "leftSidebar main rightSidebar"
+      "footer footer footer";
+    grid-template-columns: var(--sidebar-width) 1fr var(--sidebar-width);
+  }
+
+  /* Only left */
+  .layout:has(.left-sidebar):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "leftSidebar main"
+      "leftSidebar footer";
+    grid-template-columns: var(--sidebar-width) 1fr;
+  }
+
+  /* Only right */
+  .layout:has(.right-sidebar):not(:has(.left-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "main rightSidebar"
+      "footer rightSidebar";
+    grid-template-columns: 1fr var(--sidebar-width);
+  }
+
+  /* No sidebars */
+  .layout:not(:has(.left-sidebar)):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+}
+
+main {
+  grid-area: main;
+  overflow-y: auto;
+  padding: var(--padding);
+  background: var(--content-background-color);
+  height: 100%;
+  line-height: 1.5;
+  scrollbar-color: #fbea78 #150b00;
+}
+
+/* -------------------------------------------------------- */
+/* HEADER                                                   */
+/* -------------------------------------------------------- */
+
+header {
+  grid-area: header;
+  margin: 0 calc(-1 * var(--margin));
+  font-size: 1.2em;
+  border: none;
+  background: var(--sidebar-background-color);
+  color: var(--sidebar-text-color);
+  overflow: visible;
+  position: relative;
+}
+
+/* -------------------------------------------------------- */
+/* RETRO SHADED NAVBAR WITH EMBEDDED LOGO                   */
+/* -------------------------------------------------------- */
+
+header nav.banner-navbar {
+  width: 100%;
+  margin-bottom: 0;
+  padding: 0;
+  border: solid #c8f4fc;
+  border-width: 2px 0;
+  box-shadow:
+    inset 0 2px 0 #020d11,
+    inset 0 -2px 0 #020d11;
+  /* Black background with horizontal deep blue line across the middle */
+  background: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 40%,
+    #14199c 40%,
+    #14199c 60%,
+    #000000 60%,
+    #000000 100%
+  );
+}
+
+.banner-navbar-inner {
+  display: flex;
+  align-items: stretch;
+  min-height: 44px;
+  width: 100%;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 2px 10px;
+  margin-right: 12px;
+  border-right: 1px solid #000000;
+  text-decoration: none;
+  background: transparent;
+}
+
+.navbar-logo:hover,
+.navbar-logo:focus {
+  background: transparent;
+}
+
+.navbar-logo img {
+  height: 38px;
+  max-width: 180px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border: none;
+}
+
+header nav.banner-navbar > .banner-navbar-inner > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 10px 4px 0;
+  list-style: none;
+  user-select: none;
+}
+
+header nav.banner-navbar ul li {
+  position: relative;
+}
+
+/* Shaded text styling */
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > strong {
+  color: #c8f4fc;
+  text-shadow: 0 2px 0 #0e4d5c;
+  text-decoration: none;
+  font-weight: normal;
+  font-family: var(--heading-font);
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a:hover,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a:focus,
+header nav.banner-navbar > .banner-navbar-inner > ul > li:hover > strong,
+header nav.banner-navbar > .banner-navbar-inner > ul > li:focus-within > strong {
+  background: #14199c;
+  color: #ffffff;
+  text-shadow: 0 2px 0 #000000;
+  text-decoration: none;
+}
+
+/* Subnavigation (Drop-Down): */
+header nav.banner-navbar ul ul {
+  background: #000000;
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding: 0.5em;
+  z-index: 20;
+  border: 1px solid #c8f4fc;
+  box-shadow: 0 2px 0 #020d11;
+  min-width: 160px;
+  list-style: none;
+  margin: 0;
+}
+
+header nav.banner-navbar ul li:hover ul,
+header nav.banner-navbar ul li:focus-within ul {
+  display: block;
+}
+
+header nav.banner-navbar ul ul li a {
+  display: block;
+  padding: 3px 6px;
+  color: #c8f4fc;
+  text-shadow: 0 1px 0 #0e4d5c;
+  text-decoration: none;
+}
+
+header nav.banner-navbar ul ul li a:hover,
+header nav.banner-navbar ul ul li a:focus {
+  background: #14199c;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+/* -------------------------------------------------------- */
+/* ASTERISK BORDERS (GOLD SIDES, SILVER FOOTER, BRONZE MAIN)*/
+/* -------------------------------------------------------- */
+
+aside,
+footer,
+main {
+  border: 12px solid transparent;
+  border-image-slice: 12;
+  border-image-width: 12px;
+  border-image-repeat: round;
+}
+
+aside {
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23fff9b8'/%3E%3Cstop offset='.38' stop-color='%23fbea78'/%3E%3Cstop offset='.62' stop-color='%23f5d95a'/%3E%3Cstop offset='1' stop-color='%23f2d246'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.7999999999999998V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23150b00' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%233a2100' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0' y='0'/%3E%3Cuse href='%23b' x='12' y='0'/%3E%3Cuse href='%23b' x='24' y='0'/%3E%3Cuse href='%23b' x='0' y='12'/%3E%3Cuse href='%23b' x='12' y='12'/%3E%3Cuse href='%23b' x='24' y='12'/%3E%3Cuse href='%23b' x='0' y='24'/%3E%3Cuse href='%23b' x='12' y='24'/%3E%3Cuse href='%23b' x='24' y='24'/%3E%3C/svg%3E");
+}
+
+footer {
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.38' stop-color='%23f1f3f5'/%3E%3Cstop offset='.62' stop-color='%23d2d6db'/%3E%3Cstop offset='1' stop-color='%23d2d6db'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.7999999999999998V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%230f1012' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%232b2d31' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0' y='0'/%3E%3Cuse href='%23b' x='12' y='0'/%3E%3Cuse href='%23b' x='24' y='0'/%3E%3Cuse href='%23b' x='0' y='12'/%3E%3Cuse href='%23b' x='12' y='12'/%3E%3Cuse href='%23b' x='24' y='12'/%3E%3Cuse href='%23b' x='0' y='24'/%3E%3Cuse href='%23b' x='12' y='24'/%3E%3Cuse href='%23b' x='24' y='24'/%3E%3C/svg%3E");
+}
+
+main {
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23ffe0da'/%3E%3Cstop offset='.38' stop-color='%23fbbfb3'/%3E%3Cstop offset='.62' stop-color='%23fbbfb3'/%3E%3Cstop offset='1' stop-color='%23f4a698'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.7999999999999998V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%2312000a' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%232e0019' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0' y='0'/%3E%3Cuse href='%23b' x='12' y='0'/%3E%3Cuse href='%23b' x='24' y='0'/%3E%3Cuse href='%23b' x='0' y='12'/%3E%3Cuse href='%23b' x='12' y='12'/%3E%3Cuse href='%23b' x='24' y='12'/%3E%3Cuse href='%23b' x='0' y='24'/%3E%3Cuse href='%23b' x='12' y='24'/%3E%3Cuse href='%23b' x='24' y='24'/%3E%3C/svg%3E");
+}
+
+/* -------------------------------------------------------- */
+/* SIDEBARS                                                 */
+/* -------------------------------------------------------- */
+
+aside {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--sidebar-background-color);
+  padding: var(--padding);
+  color: var(--sidebar-text-color);
+  box-shadow: 2px 2px 0 #000000;
+  scrollbar-color: #fbea78 #150b00;
+}
+
+.left-sidebar {
+  grid-area: leftSidebar;
+}
+
+.right-sidebar {
+  grid-area: rightSidebar;
+}
+
+.sidebar-title {
+  font-weight: normal;
+  font-size: 20px;
+  font-family: var(--heading-font);
+  text-align: center;
+  border: none;
+  padding: 4px 6px;
+  margin-bottom: 10px;
+  background: #000000;
+  color: #f7df45;
+  text-shadow: 1px 1px 0 #3a2100, 1px 1px 0 #a35a00, 2px 2px 0 #a35a00, 3px 3px 0 #a35a00, 4px 4px 0 #a35a00;
+  animation: sidebar-label-fade 4s ease-in-out infinite;
+}
+
+@keyframes sidebar-label-fade {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-title {
+    animation: none;
+  }
+}
+
+.sidebar-section {
+  border: none;
+}
+
+.sidebar-section:not(:last-child) {
+  margin-bottom: 1.5em;
+}
+
+.sidebar-section ul,
+.sidebar-section ol {
+  padding-left: 1.5em;
+}
+
+.sidebar-section > *:not(p):not(ul):not(ol):not(blockquote) {
+  margin-top: 10px;
+}
+
+.new-post {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background: transparent;
+  color: #c80000;
+  padding: 0.12em 0.4em;
+  margin: 0 6px 0 0;
+  font-weight: 900;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.15em;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  vertical-align: middle;
+  -webkit-text-stroke: 0.4px #7a0000;
+  text-shadow: 1px 1px 0 #ffdf00;
+  white-space: nowrap;
+  animation: new-text-flash 2s step-end infinite;
+}
+
+.new-post::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px -4px;
+  background: linear-gradient(
+    135deg,
+    #fff7a1 0%,
+    #ffd700 38%,
+    #d99a00 72%,
+    #fff0a0 100%
+  );
+  clip-path: polygon(
+    50% 0%, 62% 13%, 79% 5%, 83% 23%,
+    98% 27%, 91% 40%, 100% 50%, 91% 60%,
+    98% 73%, 83% 77%, 79% 95%, 62% 87%,
+    50% 100%, 38% 87%, 21% 95%, 17% 77%,
+    2% 73%, 9% 60%, 0% 50%, 9% 40%,
+    2% 27%, 17% 23%, 21% 5%, 38% 13%
+  );
+  filter: drop-shadow(1px 2px 0 #704900);
+}
+
+/* Asterisk dividers between sidebar sections */
+.sidebar-section:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 12px;
+  margin-top: 1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23fff9b8'/%3E%3Cstop offset='.38' stop-color='%23fbea78'/%3E%3Cstop offset='.62' stop-color='%23f5d95a'/%3E%3Cstop offset='1' stop-color='%23f2d246'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.7999999999999998V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23150b00' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%233a2100' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0'/%3E%3Cuse href='%23b' x='12'/%3E%3Cuse href='%23b' x='24'/%3E%3C/svg%3E") repeat-x center;
+  background-size: 36px 12px;
+}
+
+/* Sidebar Blockquote & Inner Boxes: */
+.sidebar-section blockquote,
+.sidebar-section > div:not(.site-button),
+aside .box,
+aside .sidebar-box {
+  background: #000000;
+  border: none;
+  box-shadow: none;
+}
+
+.sidebar-section blockquote {
+  padding: 10px;
+  margin: 1em 0;
+  overflow: hidden;
+}
+
+.sidebar-section blockquote > *:first-child {
+  margin-top: 0;
+}
+
+.sidebar-section blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Site Button: */
+.site-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-button textarea {
+  font-family: monospace;
+  font-size: 0.8em;
+  width: 100%;
+  padding: 4px;
+}
+
+/* -------------------------------------------------------- */
+/* FOOTER                                                   */
+/* -------------------------------------------------------- */
+
+footer {
+  grid-area: footer;
+  overflow: hidden;
+  font-size: 1.15em;
+  line-height: 1.4;
+  padding: 8px;
+  background: var(--sidebar-background-color);
+  display: flex;
+  justify-content: center;
+  color: #d9dde2;
+  text-shadow: 1px 1px 0 #50555c, 1px 1px 0 #6b727b, 2px 2px 0 #6b727b, 3px 3px 0 #6b727b, 4px 4px 0 #6b727b;
+}
+
+footer a,
+footer a:visited {
+  color: #d9dde2;
+  text-decoration-color: #d9dde2;
+}
+
+footer a:hover,
+footer a:focus {
+  background: #ffffff;
+  color: var(--link-color-hover);
+}
+
+/* -------------------------------------------------------- */
+/* SIDEBAR NAVIGATION                                       */
+/* -------------------------------------------------------- */
+
+nav {
+  margin-bottom: 3em;
+}
+
+nav .sidebar-title {
+  margin-bottom: 0.5em;
+}
+
+nav ul {
+  margin: 0 -5px;
+  padding: 0;
+  list-style: none;
+  user-select: none;
+}
+
+nav ul li {
+  margin-bottom: 0;
+}
+
+nav > ul li > a,
+nav > ul li > strong {
+  display: inline-block;
+}
+
+nav > ul li > a,
+nav > ul li > details summary,
+nav > ul li > strong {
+  padding: 3px 6px;
+}
+
+nav > ul li > a.active,
+nav > ul li > details.active summary {
+  background: #ffffff;
+  color: #000000;
+  font-weight: normal;
+}
+
+nav ul summary {
+  cursor: pointer;
+}
+
+nav ul ul li > a {
+  padding-left: 30px;
+}
+
+/* -------------------------------------------------------- */
+/* CONTENT                                                  */
+/* -------------------------------------------------------- */
+
+main a {
+  color: var(--link-color);
+}
+
+main a:visited {
+  color: var(--link-color-visited);
+}
+
+main a:active {
+  color: #e6c7ff;
+}
+
+main a:hover,
+main a:focus {
+  background: transparent;
+  text-decoration: underline;
+}
+
+main p,
+main .image,
+main .full-width-image,
+main .two-columns {
+  margin: 0.75em 0;
+}
+
+/* Justified body text */
+main p,
+main li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+main ol,
+main ul {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+main ol li,
+main ul li {
+  margin-bottom: 0.2em;
+  line-height: 1.3;
+}
+
+main ol {
+  padding-left: 2em;
+}
+
+main blockquote {
+  background: #000000;
+  border: 1px solid #ffffff;
+  border-left: 4px solid #ffffff;
+  padding: 15px;
+  margin: 1em 0;
+}
+
+main pre {
+  margin: 1em 0 1.5em;
+  padding: 10px;
+  border: 1px solid #ffffff;
+  background: #000000;
+  overflow-x: auto;
+}
+
+main code {
+  text-transform: none;
+  font-family: monospace;
+  border: 1px solid #ffffff;
+  padding: 0 3px;
+}
+
+main pre code {
+  border: none;
+  padding: 0;
+}
+
+main center {
+  margin: 1em 0;
+  padding: 0 1em;
+}
+
+main hr {
+  border: 0;
+  height: 12px;
+  margin: 1.5em 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23ffe0da'/%3E%3Cstop offset='.38' stop-color='%23fbbfb3'/%3E%3Cstop offset='.62' stop-color='%23fbbfb3'/%3E%3Cstop offset='1' stop-color='%23f4a698'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.7999999999999998V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%2312000a' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%232e0019' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0'/%3E%3Cuse href='%23b' x='12'/%3E%3Cuse href='%23b' x='24'/%3E%3C/svg%3E") repeat-x center;
+  background-size: 36px 12px;
+}
+
+/* Tables */
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+main th,
+main td {
+  border: 1px solid #ffffff;
+  padding: 6px 8px;
+}
+
+main th {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* HEADINGS: */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6 {
+  font-family: var(--heading-font);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+main h1:first-child,
+main h2:first-child,
+main h3:first-child,
+main h4:first-child,
+main h5:first-child,
+main h6:first-child {
+  margin-top: 0;
+}
+
+main h1 {
+  font-size: 32px;
+  border-bottom: none;
+  padding-bottom: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23ffe0da'/%3E%3Cstop offset='.38' stop-color='%23fbbfb3'/%3E%3Cstop offset='.62' stop-color='%23fbbfb3'/%3E%3Cstop offset='1' stop-color='%23f4a698'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.7999999999999998V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%2312000a' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%232e0019' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0'/%3E%3Cuse href='%23b' x='12'/%3E%3Cuse href='%23b' x='24'/%3E%3C/svg%3E") repeat-x bottom;
+  background-size: 36px 12px;
+}
+
+main h2 { font-size: 28px; }
+main h3 { font-size: 26px; }
+main h4 { font-size: 23px; }
+main h5 { font-size: 21px; }
+main h6 { font-size: 19px; }
+
+/* BRONZE TITLES: */
+main h4,
+main h5,
+main h6 {
+  color: #fe8170;
+  text-shadow: 1px 0 0 var(--pink-mid), -1px 0 0 var(--pink-mid), 0 1px 0 var(--pink-mid), 0 -1px 0 var(--pink-mid), 1px 1px 0 var(--pink-mid), 2px 2px 0 var(--pink-dark), 3px 3px 0 var(--pink-dark), 4px 4px 0 var(--pink-dark), 5px 5px 0 var(--pink-dark);
+}
+
+main h1,
+main h2,
+main h3 {
+  line-height: 1.5;
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+/* COLUMNS: */
+.two-columns {
+  display: flex;
+}
+
+.two-columns > * {
+  flex: 1 1 0;
+  margin: 0;
+}
+
+.two-columns > *:first-child {
+  padding-right: 0.75em;
+}
+
+.two-columns > *:last-child {
+  padding-left: 0.75em;
+}
+
+/* -------------------------------------------------------- */
+/* CONTENT IMAGES                                           */
+/* -------------------------------------------------------- */
+
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  border: 1px solid #ffffff;
+}
+
+.full-width-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ffffff;
+}
+
+.images {
+  display: flex;
+  width: calc(100% + 10px);
+  margin-left: -5px;
+  margin-right: -5px;
+}
+
+.images img {
+  max-width: 100%;
+  height: auto;
+  padding: 5px;
+  margin: 0 auto;
+  overflow: hidden;
+  display: block;
+}
+
+/* -------------------------------------------------------- */
+/* ACCESSIBILITY                                            */
+/* -------------------------------------------------------- */
+
+#skip-to-content-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  line-height: 1;
+  font-size: 1.25rem;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  transform: translateY(-3rem);
+  transition: transform 0.1s ease-in;
+  z-index: 99999999999;
+}
+
+#skip-to-content-link:focus,
+#skip-to-content-link:focus-within {
+  transform: translateY(0);
+}
+
+/* -------------------------------------------------------- */
+/* MOBILE RESPONSIVE                                        */
+/* -------------------------------------------------------- */
+
+@media (max-width: 800px) {
+  :root {
+    --margin: 10px;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  .layout {
+    grid-template:
+      "header" auto
+      "main" minmax(0, 1fr)
+      "footer" auto / minmax(0, 1fr);
+  }
+
+  .left-sidebar,
+  .right-sidebar {
+    display: none;
+  }
+
+  aside {
+    padding: 12px;
+    font-size: 0.9em;
+  }
+
+  nav {
+    padding: 0;
+  }
+
+  nav > ul {
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.2;
+    align-content: center;
+  }
+
+  nav > ul li > a,
+  nav > ul li > details summary,
+  nav > ul li > strong {
+    padding: 0.5em;
+  }
+
+  main {
+    max-height: none;
+    padding: 15px;
+  }
+
+  .images {
+    flex-wrap: wrap;
+  }
+
+  .images img {
+    width: 100%;
+  }
+
+  #skip-to-content-link {
+    font-size: 1rem;
+  }
+
+  .banner-navbar-inner {
+    min-width: 0;
+  }
+
+  header nav.banner-navbar > .banner-navbar-inner > ul {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0;
+  }
+
+  header nav.banner-navbar > .banner-navbar-inner > ul > li {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    position: static;
+  }
+
+  header nav.banner-navbar ul ul {
+    left: 0;
+    right: 0;
+  }
+}
+
+/* -------------------------------------------------------- */
+/* LINK UNDERLINES ON HOVER                                 */
+/* -------------------------------------------------------- */
+
+a,
+main a,
+footer a {
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible,
+main a:hover,
+main a:focus-visible,
+footer a:hover,
+footer a:focus-visible {
+  text-decoration: underline;
+}
+
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > strong,
+header nav.banner-navbar ul ul li a {
+  text-shadow: 1px 1px 0 #136b80, 2px 2px 0 #136b80, 3px 3px 0 #136b80, 4px 4px 0 #136b80;
+}
+
+/* -------------------------------------------------------- */
+/* GREEN BALL RAIN (TOP RIGHT TO BOTTOM LEFT)               */
+/* -------------------------------------------------------- */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27470%27%20height%3D%27470%27%3E%3Ccircle%20cx%3D%27235%27%20cy%3D%27235%27%20r%3D%279%27%20fill%3D%27%23005800%27/%3E%3Ccircle%20cx%3D%27233.65%27%20cy%3D%27233.65%27%20r%3D%276.3%27%20fill%3D%27%23388700%27/%3E%3Ccircle%20cx%3D%27231.85%27%20cy%3D%27231.85%27%20r%3D%272.52%27%20fill%3D%27%23bcbe00%27/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27530%27%20height%3D%27530%27%3E%3Ccircle%20cx%3D%27265%27%20cy%3D%27265%27%20r%3D%275.5%27%20fill%3D%27%23005800%27/%3E%3Ccircle%20cx%3D%27264.175%27%20cy%3D%27264.175%27%20r%3D%273.85%27%20fill%3D%27%23388700%27/%3E%3Ccircle%20cx%3D%27263.075%27%20cy%3D%27263.075%27%20r%3D%271.54%27%20fill%3D%27%23bcbe00%27/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27610%27%20height%3D%27610%27%3E%3Ccircle%20cx%3D%27305%27%20cy%3D%27305%27%20r%3D%279%27%20fill%3D%27%23005800%27/%3E%3Ccircle%20cx%3D%27303.65%27%20cy%3D%27303.65%27%20r%3D%276.3%27%20fill%3D%27%23388700%27/%3E%3Ccircle%20cx%3D%27301.85%27%20cy%3D%27301.85%27%20r%3D%272.52%27%20fill%3D%27%23bcbe00%27/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27570%27%20height%3D%27570%27%3E%3Ccircle%20cx%3D%27285%27%20cy%3D%27285%27%20r%3D%275.5%27%20fill%3D%27%23005800%27/%3E%3Ccircle%20cx%3D%27284.175%27%20cy%3D%27284.175%27%20r%3D%273.85%27%20fill%3D%27%23388700%27/%3E%3Ccircle%20cx%3D%27283.075%27%20cy%3D%27283.075%27%20r%3D%271.54%27%20fill%3D%27%23bcbe00%27/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27510%27%20height%3D%27510%27%3E%3Ccircle%20cx%3D%27255%27%20cy%3D%27255%27%20r%3D%279%27%20fill%3D%27%23005800%27/%3E%3Ccircle%20cx%3D%27253.65%27%20cy%3D%27253.65%27%20r%3D%276.3%27%20fill%3D%27%23388700%27/%3E%3Ccircle%20cx%3D%27251.85%27%20cy%3D%27251.85%27%20r%3D%272.52%27%20fill%3D%27%23bcbe00%27/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27650%27%20height%3D%27650%27%3E%3Ccircle%20cx%3D%27325%27%20cy%3D%27325%27%20r%3D%275.5%27%20fill%3D%27%23005800%27/%3E%3Ccircle%20cx%3D%27324.175%27%20cy%3D%27324.175%27%20r%3D%273.85%27%20fill%3D%27%23388700%27/%3E%3Ccircle%20cx%3D%27323.075%27%20cy%3D%27323.075%27%20r%3D%271.54%27%20fill%3D%27%23bcbe00%27/%3E%3C/svg%3E");
+  background-size: 470px 470px, 530px 530px, 610px 610px, 570px 570px, 510px 510px, 650px 650px;
+  background-position: 165px 77px, 404px 49px, 74px 548px, 96px 374px, 298px 29px, 519px 219px;
+  animation: ball-rain 200s linear infinite;
+}
+
+@keyframes ball-rain {
+  to {
+    background-position: -2185px 2427px, -4366px 4819px, -4196px 4818px, -2184px 2654px, -4802px 5129px, -3381px 4119px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    display: none;
+  }
+}
+
+body {
+  isolation: isolate;
+}
+
+header,
+main,
+aside,
+footer,
+.sidebar-title,
+.sidebar-section blockquote,
+.sidebar-section > div:not(.site-button) {
+  background-color: transparent;
+}
+
+main,
+aside,
+footer {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+@keyframes new-text-flash {
+  0%, 100% {
+    color: #c80000;
+    -webkit-text-stroke-color: #7a0000;
+    text-shadow: 1px 1px 0 #ffdf00;
+  }
+  50% {
+    color: transparent;
+    -webkit-text-stroke-color: transparent;
+    text-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-post {
+    animation: none;
+  }
+}
+
+/* Pull bullets over towards the asterisk border */
+main ul,
+.sidebar-section ul {
+  margin-left: -10px;
+  padding-left: 1.4em;
+}
+
+/* Gold-plated asterisk bullets, same star as the sidebar border */
+main ul li::before,
+.sidebar-section ul li::before {
+  content: "";
+  font-size: 1em;
+  width: 0.9em;
+  height: 0.9em;
+  left: -1.15em;
+  top: 0.2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='14'%3E%3Cstop offset='0' stop-color='%23fff9b8'/%3E%3Cstop offset='.38' stop-color='%23fbea78'/%3E%3Cstop offset='.62' stop-color='%23f5d95a'/%3E%3Cstop offset='1' stop-color='%23f2d246'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M6.2 1.4000000000000004V11.0M2.04 3.80L10.36 8.60M2.04 8.60L10.36 3.80' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23150b00' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='%233a2100' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Red asterisk bullets inside the bronze (red) main window, with horizontal line */
+main ul li::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='14'%3E%3Cstop offset='0' stop-color='%23ffe0da'/%3E%3Cstop offset='.38' stop-color='%23fbbfb3'/%3E%3Cstop offset='.62' stop-color='%23fbbfb3'/%3E%3Cstop offset='1' stop-color='%23f4a698'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M6.2 1.4000000000000004V11.0M2.04 3.80L10.36 8.60M2.04 8.60L10.36 3.80' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%2312000a' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='%232e0019' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Silver-plated navbar scrollbar */
+header nav.banner-navbar > .banner-navbar-inner > ul {
+  scrollbar-color: #f1f3f5 #0f1012;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  header nav.banner-navbar > .banner-navbar-inner > ul {
+    scrollbar-color: auto;
+  }
+
+  header nav.banner-navbar > .banner-navbar-inner > ul::-webkit-scrollbar {
+    height: 14px;
+  }
+
+  header nav.banner-navbar > .banner-navbar-inner > ul::-webkit-scrollbar-track {
+    background: #0f1012;
+  }
+
+  header nav.banner-navbar > .banner-navbar-inner > ul::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f3f5 38%, #e0e3e7 62%, #d2d6db 100%);
+    border: 1px solid #2b2d31;
+  }
+}
+
+/* Bronze-plated scrollbar for the main content */
+main {
+  scrollbar-color: #fbbfb3 #12000a;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  main {
+    scrollbar-color: auto;
+  }
+
+  main::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  main::-webkit-scrollbar-track {
+    background: #12000a;
+    border-left: 1px solid #2e0019;
+  }
+
+  main::-webkit-scrollbar-thumb,
+  main::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #ffe0da 0%, #fbbfb3 50%, #f4a698 100%);
+    border: 1px solid #2e0019;
+  }
+}
+
+/* Gold sidebar scrollbar, same shape as the bronze one */
+aside {
+  scrollbar-color: #fbea78 #150b00;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  aside {
+    scrollbar-color: auto;
+  }
+
+  aside::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  aside::-webkit-scrollbar-track {
+    background: #150b00;
+    border-left: 1px solid #3a2100;
+  }
+
+  aside::-webkit-scrollbar-thumb,
+  aside::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #fff9b8 0%, #fbea78 50%, #f2d246 100%);
+    border: 1px solid #3a2100;
+  }
+}
+
+/* Left-aligned news dates */
+main h3.news-date {
+  text-align: left;
+}
+
+/* No black line beside the logo */
+.navbar-logo {
+  border-right: none;
+}
+/* -------------------------------------------------------- */
+/* POST PAGE LAYOUT                                         */
+/* -------------------------------------------------------- */
+
+/* No horizontal scrolling inside the content window */
+main {
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+main img,
+main video,
+main iframe,
+main table {
+  max-width: 100%;
+}
+
+/* Gradient pink / gold text (same technique as the headings) */
+.post-meta time,
+.post-translations::before,
+.toc summary {
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+.gold-links h3 {
+  /* let the gold link inside provide the colour and shadow */
+  background: none;
+  filter: none;
+  color: inherit;
+}
+
+.toc #TableOfContents {
+  margin: 0;
+}
+
+.toc #TableOfContents ul {
+  margin: 0.4em 0 0;
+}
+
+.toc #TableOfContents li > a {
+  display: inline;
+  padding: 0;
+}
+
+.toc summary::marker {
+  color: var(--pink);
+}
+
+.post a,
+.post a:visited,
+.post a:hover,
+.post a:focus,
+.post a:active,
+.gold-links a,
+.gold-links a:visited,
+.gold-links a:hover,
+.gold-links a:focus,
+.gold-links a:active {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+  text-decoration-color: var(--gold);
+}
+
+.post a:hover,
+.post a:focus-visible,
+.gold-links a:hover,
+.gold-links a:focus-visible {
+  text-decoration: underline;
+}
+
+.post-header {
+  margin-bottom: 1.2em;
+}
+
+.post-header .post-title {
+  text-align: left;
+  margin: 0 0 0.3em;
+}
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 0.9em;
+  margin: 0;
+  font-size: 1.1em;
+}
+
+.post-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.8em;
+}
+
+.post-tags a::before {
+  content: "#";
+}
+
+.post-translations {
+  margin: 0.6em 0 0;
+  font-size: 1.1em;
+}
+
+.post-translations::before {
+  content: "Also in: ";
+}
+
+.post-translations a + a {
+  margin-left: 0.8em;
+}
+
+/* Table of contents (no box) */
+.toc {
+  margin: 0 0 1.5em;
+}
+
+.toc summary {
+  cursor: pointer;
+  font-family: var(--heading-font);
+}
+
+.toc ul {
+  margin: 0.4em 0 0;
+  padding-left: 1.4em;
+}
+
+/* Hugo wraps skipped heading levels in an empty <li><ul>: no double bullets */
+.toc li:has(> ul:first-child)::before {
+  display: none;
+}
+
+.toc li:has(> ul:first-child) {
+  padding-left: 0;
+}
+
+.toc li:has(> ul:first-child) > ul {
+  margin: 0;
+  padding-left: 0;
+}
+
+.post-content > :first-child {
+  margin-top: 0;
+}
+
+.post-footer {
+  margin-top: 2em;
+}
+
+/* -------------------------------------------------------- */
+/* LIST ITEMS, TAGS AND LINKS                               */
+/* -------------------------------------------------------- */
+
+/* List item text takes the colour of its bullet marker:
+   bronze (pink) in the main window, gold in the sidebars.
+   Items that hold ordinary links are left alone so the link keeps its own colour. */
+main ul li:not(.meta-line):not(:has(a:not(.tag))):not(:has(ul)) {
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+.sidebar-section ul li:not(:has(a)):not(:has(ul)) {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+/* The bullet itself is a child of the li: keep it out of the text clip */
+main ol li::marker {
+  color: var(--pink);
+}
+
+/* Tags are bronze (pink); inside a bronze list item the item supplies the shadow */
+main a.tag,
+main a.tag:visited,
+main a.tag:hover,
+main a.tag:focus,
+main a.tag:active {
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+  text-decoration-color: var(--pink);
+}
+
+main li a.tag {
+  filter: none;
+}
+
+/* Every hyperlink is underlined */
+a,
+a:visited,
+a:hover,
+a:focus,
+a:active {
+  text-decoration: underline !important;
+}
+
+.navbar-logo,
+.navbar-logo:hover,
+.navbar-logo:focus {
+  text-decoration: none !important;
+}
+
+/* Date / Tags lines in post lists: bronze label, gold value */
+.meta-label {
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+.meta-value,
+main .meta-line a.tag,
+main .meta-line a.tag:visited,
+main .meta-line a.tag:hover,
+main .meta-line a.tag:focus,
+main .meta-line a.tag:active {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+  text-decoration-color: var(--gold);
+}
+
+
+/* -------------------------------------------------------- */
+/* GOLD DATES AND GOLD #TAGS                                */
+/* -------------------------------------------------------- */
+
+.post-meta time,
+main a.tag,
+main a.tag:visited,
+main a.tag:hover,
+main a.tag:focus,
+main a.tag:active {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+  text-decoration-color: var(--gold);
+}
+
+/* tags inside list items keep their own outline (meta lines have no item-level filter) */
+main li a.tag {
+  filter: var(--gold-shadow);
+}
+
+
+/* -------------------------------------------------------- */
+/* SIDEBAR + FOOTER GRADIENT TEXT                           */
+/* -------------------------------------------------------- */
+
+/* keep every line box 1.5em tall so the gradient bands line up with the letters */
+aside,
+footer,
+main ol li,
+main ul li {
+  line-height: 1.5;
+}
+
+footer,
+footer * {
+  text-shadow: none;
+}
+
+/* Gold: sidebar titles. The selector is deliberately specific: the earlier
+   ".sidebar-section > div:not(.site-button)" rule paints every div black and
+   was hiding the transparent title text. */
+aside .sidebar-section > div.sidebar-title {
+  background: var(--gold-gradient);
+  background-origin: content-box;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: var(--gold-shadow);
+  line-height: 1.5;
+}
+
+/* Silver: sidebar paragraphs and plain list items */
+.sidebar-section blockquote p,
+.sidebar-section ul li:not(:has(a)):not(:has(ul)) {
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--silver-shadow);
+}
+
+/* Light blue (like the navbar): the remaining plain white text in the main window.
+   Paragraphs that contain links are skipped so the gold links don't get a second filter. */
+main p:not(:has(a)),
+main td {
+  background: var(--blue-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--blue-shadow);
+}
+
+/* Sidebar links: back to the normal link colours, no plating */
+aside a:not(:has(img)),
+aside a:not(:has(img)):hover,
+aside a:not(:has(img)):focus {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--link-color);
+  filter: none;
+  text-decoration-color: currentColor;
+}
+
+aside a:not(:has(img)):visited {
+  color: var(--link-color-visited);
+}
+
+aside a:not(:has(img)):active {
+  color: #e6c7ff;
+}
+
+/* Silver: footer text. The links sit inside it and are painted by the
+   same gradient, so they get no filter of their own. */
+footer div {
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--silver-shadow);
+}
+
+footer a,
+footer a:visited,
+footer a:hover,
+footer a:focus,
+footer a:active {
+  background: none;
+  color: transparent;
+  filter: none;
+  text-decoration-color: var(--silver);
+}
+
+/* -------------------------------------------------------- */
+/* THICKER DOTGOTHIC16 TEXT                                 */
+/* -------------------------------------------------------- */
+
+/* DotGothic16 only ships a regular weight, so "bold" makes the browser
+   thicken the strokes itself. Applies to everything using --heading-font. */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6,
+.sidebar-title,
+.toc summary,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > strong {
+  font-weight: bold;
+  font-synthesis: weight;
+}
+
+/* Light blue (like the navbar): paragraphs placed directly in a sidebar section,
+   i.e. not inside a blockquote (those are silver). Skips paragraphs with links. */
+.sidebar-section > p:not(:has(a)) {
+  background: var(--blue-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--blue-shadow);
+}
+
+/* -------------------------------------------------------- */
+/* NAVBAR TEXT: SAME SOFT GRADIENT + VERY DARK OUTLINE      */
+/* -------------------------------------------------------- */
+
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > strong,
+header nav.banner-navbar ul ul li a {
+  background-color: transparent;
+  background-image: var(--blue-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: var(--blue-shadow);
+  line-height: 1.5;
+}
+
+/* Hover / focus: keep the deep blue highlight behind the text. Two background
+   layers: the gradient is clipped to the letters, the highlight fills the box. */
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a:hover,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a:focus,
+header nav.banner-navbar > .banner-navbar-inner > ul > li:hover > strong,
+header nav.banner-navbar > .banner-navbar-inner > ul > li:focus-within > strong,
+header nav.banner-navbar ul ul li a:hover,
+header nav.banner-navbar ul ul li a:focus {
+  background-color: transparent;
+  background-image: var(--blue-gradient), linear-gradient(#14199c, #14199c);
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(1px 0 0 var(--blue-mid)) drop-shadow(-1px 0 0 var(--blue-mid)) drop-shadow(0 1px 0 var(--blue-mid)) drop-shadow(0 -1px 0 var(--blue-mid));
+}
+
+/* -------------------------------------------------------- */
+/* POST LIST TITLES                                         */
+/* -------------------------------------------------------- */
+
+.gold-links h3 {
+  text-align: left;
+  font-size: 36px;
+  margin: 2.2em 0 0.3em;
+}
+
+/* the first title sits right under the page heading */
+.gold-links h1 + h3 {
+  margin-top: 1em;
+}
+
+/* "NEW!" badge before the latest post: scaled down so it doesn't dwarf the title */
+.gold-links h3 .new-post {
+  font-size: 0.6em;
+  margin-right: 12px;
+}
+
+/* -------------------------------------------------------- */
+/* POST LIST TITLES: NO UNDERLINE                           */
+/* -------------------------------------------------------- */
+
+.gold-links h3 a,
+.gold-links h3 a:visited,
+.gold-links h3 a:hover,
+.gold-links h3 a:focus,
+.gold-links h3 a:focus-visible,
+.gold-links h3 a:active {
+  text-decoration: none !important;
+}
+
+/* -------------------------------------------------------- */
+/* CONTENTS (TABLE OF CONTENTS) TRIANGLE                    */
+/* -------------------------------------------------------- */
+
+/* ::marker can only be a flat colour, so draw a pixel-art triangle instead:
+   same soft pink gradient as the text, outlined by the summary's own filter. */
+.toc summary {
+  list-style: none;
+}
+
+.toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-right: 0.55em;
+  vertical-align: -0.1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7' viewBox='0 0 4 7' shape-rendering='crispEdges'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='7' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ffe0da'/%3E%3Cstop offset='.55' stop-color='%23fbbfb3'/%3E%3Cstop offset='1' stop-color='%23f4a698'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url%28%23g%29'%3E%3Crect x='0' y='0' width='1' height='7'/%3E%3Crect x='1' y='1' width='1' height='5'/%3E%3Crect x='2' y='2' width='1' height='3'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+.toc[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+/* -------------------------------------------------------- */
+/* TINTED WINDOW BACKGROUNDS                                */
+/* -------------------------------------------------------- */
+
+:root {
+  --gold-window: rgba(20, 12, 0, 0.7);
+  --bronze-window: rgba(24, 7, 14, 0.7);
+  --silver-window: rgba(14, 15, 18, 0.7);
+}
+
+aside {
+  background-color: var(--gold-window);
+}
+
+main {
+  background-color: var(--bronze-window);
+}
+
+footer {
+  background-color: var(--silver-window);
+}
+
+/* boxes inside the main window were solid black: make them a darker shade of the
+   window instead, so they still stand out without looking like holes */
+main blockquote,
+main pre {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* scrollbar tracks follow their window colour */
+aside::-webkit-scrollbar-track {
+  background: #1a1100;
+}
+
+main::-webkit-scrollbar-track {
+  background: #1d0a11;
+}
+
+/* Firefox (no ::-webkit-scrollbar): light thumb on dark track */
+@supports not selector(::-webkit-scrollbar) {
+  html,
+  body,
+  aside {
+    scrollbar-color: #fbea78 #1a1100;
+  }
+
+  main {
+    scrollbar-color: #fbbfb3 #1d0a11;
+  }
+
+  header nav.banner-navbar > .banner-navbar-inner > ul {
+    scrollbar-color: #f1f3f5 #0f1012;
+  }
+}
+
+/* -------------------------------------------------------- */
+/* IMAGES IN THE TEXT: SMALL THUMBNAILS, FULL SIZE ON CLICK */
+/* -------------------------------------------------------- */
+
+/* The link around each image is not a text link: no gold plating, no underline */
+main a.zoomable,
+main a.zoomable:visited,
+main a.zoomable:hover,
+main a.zoomable:focus,
+main a.zoomable:active {
+  display: inline-block;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  filter: none;
+  line-height: 0;
+  margin: 4px 8px 4px 0;
+  vertical-align: top;
+  text-decoration: none !important;
+  cursor: zoom-in;
+}
+
+main img.inline-img {
+  display: block;
+  height: 140px;
+  width: auto;
+  max-width: 100%;
+  border: 1px solid var(--pink);
+  /* scaled DOWN, so smooth scaling looks better than the pixelated default */
+  image-rendering: auto;
+}
+
+main a.zoomable:hover img.inline-img,
+main a.zoomable:focus-visible img.inline-img {
+  border-color: var(--gold);
+}
+
+/* Full-size view */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  display: block;
+  max-width: 96vw;
+  max-height: 96vh;
+  border: 2px solid var(--pink);
+  box-shadow: 0 0 0 2px var(--pink-mid);
+}
+
+/* -------------------------------------------------------- */
+/* LISTS WRITTEN IN A POST: LIGHT BLUE TEXT AND BULLETS     */
+/* -------------------------------------------------------- */
+
+main .post-content ul li:not(.meta-line):not(:has(a:not(.tag))):not(:has(ul)) {
+  background: var(--blue-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--blue-shadow);
+}
+
+main .post-content ul li::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='14'%3E%3Cstop offset='0' stop-color='%23eefcff'/%3E%3Cstop offset='.38' stop-color='%23d6f6fd'/%3E%3Cstop offset='.62' stop-color='%23d6f6fd'/%3E%3Cstop offset='1' stop-color='%23aadeec'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M6.2 1.4000000000000004V11.0M2.04 3.80L10.36 8.60M2.04 8.60L10.36 3.80' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23020d11' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='%2308252d' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b'/%3E%3C/svg%3E") center / contain no-repeat;
+}

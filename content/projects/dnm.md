@@ -1,0 +1,6 @@
+![Capa do jogo](/images/dnm/dnm1.jpg)
+![Capa do jogo](/images/dnm/dnm2.jpg)
+![Capa do jogo](/images/dnm/dnm3.jpg)
+![Capa do jogo](/images/dnm/dnm4.jpg)
+![Capa do jogo](/images/dnm/dnm5.jpg)
+![Capa do jogo](/images/dnm/dnm6.jpg)

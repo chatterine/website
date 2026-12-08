@@ -1,0 +1,3 @@
+{{- /* Imagens do Markdown aparecem como miniaturas; clicar abre a imagem inteira (veja partials/lightbox.html). Sem JavaScript, o link abre o arquivo da imagem. */ -}}
+{{- $src := .Destination | absURL -}}
+<a class="zoomable" href="{{ $src }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}"><img class="inline-img" src="{{ $src }}" alt="{{ .Text }}" loading="lazy"></a>

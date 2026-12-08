@@ -1,0 +1,44 @@
+<script>
+(function () {
+  var box = null;
+
+  function close() {
+    if (!box) return;
+    box.remove();
+    box = null;
+    document.removeEventListener('keydown', onKey);
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.zoomable');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    close();
+
+    box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+
+    var thumb = a.querySelector('img');
+    var img = new Image();
+    img.alt = thumb ? thumb.alt : '';
+    img.onload = function () {
+      var s = Math.min(window.innerWidth * 0.94 / img.naturalWidth, window.innerHeight * 0.94 / img.naturalHeight);
+      if (s > 1) s = Math.floor(s); /* pixel art: whole-number upscale keeps pixels crisp */
+      img.style.width = Math.round(img.naturalWidth * s) + 'px';
+      img.style.imageRendering = s >= 1 ? 'pixelated' : 'auto';
+    };
+    img.src = a.href;
+
+    box.appendChild(img);
+    box.addEventListener('click', close);
+    document.body.appendChild(box);
+    document.addEventListener('keydown', onKey);
+  });
+})();
+</script>

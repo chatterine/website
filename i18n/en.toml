@@ -1,0 +1,78 @@
+# Strings de interface para as páginas em inglês. O site inteiro usa interface em português;
+# se um dia quiser uma interface em inglês de verdade, é só traduzir os valores aqui.
+
+# --- Navegação ---
+[navLabel]
+other = "Navegação principal"
+[navHome]
+other = "Início"
+[navHomeLabel]
+other = "Página inicial"
+[navPosts]
+other = "Posts"
+[navTags]
+other = "Tags"
+[navNews]
+other = "Novidades"
+[navRss]
+other = "RSS"
+[navRssPosts]
+other = "RSS dos Posts"
+[navRssNews]
+other = "RSS das Novidades"
+[navSitemap]
+other = "Mapa do site"
+[sitemapMain]
+other = "Páginas principais"
+[sitemapTags]
+other = "Tags"
+[sitemapFeeds]
+other = "Feeds RSS"
+[zoomHint]
+other = "Clique para ampliar"
+[navSubmenu]
+other = "Submenu (passe o mouse)"
+[navPage]
+other = "Página"
+[logoAlt]
+other = "Logo"
+
+# --- Página inicial e novidades ---
+[homeWelcome]
+other = "Seja(m) bem-vindo/a(s) à Casa da Tradução Famitino!"
+[newsSeeAll]
+other = "Ver todas as novidades"
+[newsDateFormat]
+other = "02/01/2006"
+[newsDate]
+other = "Dia {{ .date }}"
+
+# --- Posts e listas ---
+[newBadge]
+other = "NOVO!"
+[dateLabel]
+other = "Data:"
+[tagsLabel]
+other = "Tags:"
+[summaryLabel]
+other = "Resumo:"
+[allPosts]
+other = "&laquo; Todos os posts"
+[contents]
+other = "Sumário"
+
+# --- Barras laterais ---
+[quickPostAccess]
+other = "Acesso rápido aos posts"
+[sectionTitle]
+other = "Título da seção"
+[listItem]
+other = "Lista"
+
+# --- Rodapé ---
+[footerText]
+other = "Texto do rodapé."
+[footerLink]
+other = "Link."
+[footerCredit]
+other = "Template gerado com <a href=\"{{ .url }}\">o gerador de layouts da petrapixel</a>."

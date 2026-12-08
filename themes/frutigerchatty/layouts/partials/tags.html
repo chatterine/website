@@ -1,0 +1,3 @@
+{{ range .Params.tags }}
+  <a class="tag" href="{{ add (absURL `tags/`) (. | urlize) }}">{{ . }}</a>
+{{ end }}

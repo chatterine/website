@@ -1,0 +1,3 @@
+---
+title: "Arquivo de novidades"
+---

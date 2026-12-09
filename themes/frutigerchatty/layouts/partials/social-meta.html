@@ -1,0 +1,67 @@
+{{/* Incorporação para redes sociais (Discord, Twitter/X, Telegram, WhatsApp, Bluesky, Mastodon...).
+     Descrição: "description" do front matter da página, ou o início de game_description (projetos),
+     ou o resumo do texto, ou a descrição padrão do site ([params] description no hugo.toml).
+     Imagem: "social_image" do front matter, ou a caixa ("box") do jogo em projetos, ou a imagem padrão do site.
+     (Formato .avif não é aceito pelas redes sociais, então cai na imagem padrão.) */}}
+{{- $siteName := "Famitino Retraduções" -}}
+{{- $defaultDesc := or site.Params.description "Traduções de jogos de Nintendinho e Nintendo para Português (Brasil): projetos concluídos, em andamento e na fila." -}}
+
+{{- $title := $siteName -}}
+{{- if not .IsHome -}}
+  {{- $title = printf "%s — %s" .Title $siteName -}}
+{{- end -}}
+
+{{- $desc := $defaultDesc -}}
+{{- with .Params.description -}}
+  {{- $desc = . -}}
+{{- else -}}
+  {{- with .Params.game_description -}}
+    {{- $desc = . | markdownify | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 200 -}}
+  {{- else -}}
+    {{- if and (eq .Section "projects") .IsPage .Params.console -}}
+      {{- $status := or .Params.status "Em andamento" -}}
+      {{- $desc = printf "Tradução de %s (%s) para Português (Brasil) — %s." .Title .Params.console $status -}}
+    {{- else if and (not .IsHome) (not .IsSection) .Summary -}}
+      {{- with .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+        {{- $desc = . | truncate 200 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $img := "images/social-card.png" -}}
+{{- $big := true -}}
+{{- with .Params.social_image -}}
+  {{- $img = strings.TrimPrefix "/" . -}}
+{{- else -}}
+  {{- with .Params.box -}}
+    {{- if not (hasSuffix (lower .) ".avif") -}}
+      {{- $img = strings.TrimPrefix "/" . -}}
+      {{- $big = false -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $imgURL := absURL $img -}}
+
+  <meta name="description" content="{{ $desc }}">
+  <meta name="theme-color" content="#ffd700">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ absURL "images/famitino_mini.png" }}" type="image/png">
+
+  <meta property="og:site_name" content="{{ $siteName }}">
+  <meta property="og:type" content="{{ if .IsPage }}{{ if eq .Section "" }}website{{ else }}article{{ end }}{{ else }}website{{ end }}">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $imgURL }}">
+  {{- if $big }}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {{- end }}
+  <meta property="og:image:alt" content="{{ $title }}">
+
+  <meta name="twitter:card" content="{{ if $big }}summary_large_image{{ else }}summary{{ end }}">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:image" content="{{ $imgURL }}">

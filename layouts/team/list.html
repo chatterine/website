@@ -1,0 +1,46 @@
+{{ define "main" }}
+
+<div class="gold-links team-page">
+  <h1>{{ i18n "teamTitle" }}</h1>
+  <p class="team-intro">{{ i18n "teamIntro" }}</p>
+
+  {{/* Os dados vêm de data/team.yaml (veja os comentários no arquivo).
+       Duas seções: "principal" e "especiais". Nome com "url" vira link; sem "url", texto simples.
+       A ordem é a do arquivo. Seção vazia mostra "Em breve". */}}
+  {{ $sections := slice
+      (dict "key" "principal" "title" (i18n "teamMain"))
+      (dict "key" "especiais" "title" (i18n "teamGuests")) }}
+
+  {{ range $sections }}
+    {{ $people := index hugo.Data.team .key | default slice }}
+    <h2 class="team-section-title">{{ .title }}</h2>
+    {{ if $people }}
+    <div class="morgue-wrap">
+      <table class="morgue team-table">
+        <thead>
+          <tr>
+            <th>{{ i18n "teamName" }}</th>
+            <th>{{ i18n "teamSpecialty" }}</th>
+            <th>{{ i18n "teamCountry" }}</th>
+            <th>{{ i18n "teamStatus" }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $people }}
+          <tr>
+            <td class="t-name">{{ if .url }}<a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</td>
+            <td class="t-specialty">{{ .specialty | default "??" }}</td>
+            <td class="t-country">{{ .country | default "??" }}</td>
+            <td class="t-status">{{ .status | default "??" }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+    {{ else }}
+    <p class="team-empty">{{ i18n "teamEmpty" }}</p>
+    {{ end }}
+  {{ end }}
+</div>
+
+{{ end }}

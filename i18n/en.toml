@@ -88,8 +88,10 @@ other = "Clique em um cartucho para ver os detalhes da tradução."
 other = "Projetos concluídos"
 [projectsCurrent]
 other = "Projetos atuais"
-[projectsBackburner]
-other = "Em segundo plano"
+[projectsFuture]
+other = "Projetos futuros"
+[projectsAbandoned]
+other = "Necrotério de Projetos"
 [projectsEmptyTitle]
 other = "Em breve"
 [projectsEmptySub]
@@ -206,3 +208,85 @@ other = "- Detonado do jogo"
 other = "- Servidor do Discord"
 [pd_links_emulators]
 other = "- Emuladores"
+[mediaLabel]
+other = "Imagens do projeto"
+[mediaCart]
+other = "Cartucho"
+[mediaBox]
+other = "Caixa"
+[mediaTitle]
+other = "Tela de título"
+[mediaPrev]
+other = "Imagem anterior"
+[mediaNext]
+other = "Próxima imagem"
+[downloadLabel]
+other = "DOWNLOAD"
+[downloadUnavailable]
+other = "Indisponível"
+[pd_credits_romhacking]
+other = "- Romhacking"
+[pd_credits_management]
+other = "- Gerenciamento"
+[pd_credits_programming]
+other = "- Programação"
+[pd_credits_translation]
+other = "- Tradução"
+[pd_credits_localization]
+other = "- Adaptação"
+[pd_credits_proofreading]
+other = "- Checagem"
+[pd_credits_graphics]
+other = "- Gráficos"
+[pd_credits_thanks]
+other = "- Agradecimentos"
+[morgueCart]
+other = "Cartucho"
+[morgueProject]
+other = "Projeto"
+[morgueConsole]
+other = "Console"
+[morgueOriginal]
+other = "Título original"
+[morgueSource]
+other = "Idioma de origem"
+[projectSourceLanguage]
+other = "Idioma de origem"
+
+# --- Equipe ---
+[navTeam]
+other = "Equipe"
+[teamTitle]
+other = "Equipe"
+[teamIntro]
+other = "Todo mundo que já trabalhou nos projetos da Famitino Retraduções."
+[teamMain]
+other = "Equipe principal"
+[teamGuests]
+other = "Participações especiais"
+[teamName]
+other = "Nome"
+[teamSpecialty]
+other = "Especialidade"
+[teamCountry]
+other = "País"
+[teamStatus]
+other = "Status"
+[teamEmpty]
+other = "Em breve"
+
+# --- Progresso ---
+[progressTitle]
+other = "Progresso"
+[progressTranslation]
+other = "Tradução"
+[progressHacking]
+other = "Hacking"
+[progressAccents]
+other = "Acentos"
+[progressProofreading]
+other = "Revisão"
+[progressTesting]
+other = "Testes"
+[progressOverall]
+other = "Progresso geral"

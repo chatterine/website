@@ -1,9 +1,12 @@
 ---
 title: "Fantasia Final 2 - Sombra Negra sobre Palamécia"
 weight: 3
-category: "backburner"
+category: "futuro"
 cart: "/images/ff2/ff2_cart.jpg"
+box: "/images/ff2/ff2_box.jpg"
+# title_screen: "/images/ff2/ff2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
+source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: "ファイナルファンタジーII"
 developer: "Square"
 started: "2022"
@@ -15,7 +18,7 @@ released: "1988"
 game:
   name: "Final Fantasy II"
   alt_name: "Final Fantasy II - Dark Shadow Over Palakia"
-  platform: "NES"
+  platform: "Nintendinho"
   genre: "RPG por turnos"
   maker: "Square Soft"
   release_dates:
@@ -33,6 +36,16 @@ translation:
   publish_date: "A ser definida"
   version: "0.1"
   last_modified: "28/12/2022"   # <- atualize esta data
+
+# ---------- Progresso (números de 0 a 100; a barra muda de cor conforme enche) ----------
+# Apague uma linha para ela não aparecer. Sem o bloco inteiro, a seção some.
+progress:
+  translation: 0
+  hacking: 0
+  accents: 0
+  proofreading: 0
+  testing: 0
+  overall: 0
 
 # ---------- Créditos (era "Descrição da Tradução" na página antiga) ----------
 credits:
@@ -103,6 +116,30 @@ translation_description: |
 
   Em 2026 veio a meu conhecimento o *disassembly* do usuário **JiggeryPonkery** da fã-tradução deste jogo. Como eu estou usando a versão **US Proto** do jogo, eu não pude usar o disassembly por muito tempo. Foi só quando eu resolvi pedir para a IA pegar as mudanças da minha versão e portá-las ao disassembly que eu consegui ter algum tipo de êxito.
 ---
+
+<!-- ============================================================
+     AVISO SOBRE O USO DE IA (modelo para editar)
+     Está escondido: não aparece na página enquanto estiver dentro deste comentário.
+     Para publicar: preencha os [colchetes], apague as linhas que não se aplicam,
+     e remova a linha de abertura e a de fechamento do comentário.
+     ============================================================
+
+## Aviso sobre o uso de inteligência artificial
+
+Decidi incluir este aviso, originalmente escrito por Solid One, em minhas traduções para manter a transparência sobre quais partes dos projetos tiveram envolvimento de inteligência artificial e quais foram realizadas inteiramente por pessoas.
+
+- Todos os textos foram traduzidos por [quem traduziu, e se foi manualmente].
+- Todos os gráficos foram editados por [quem editou, e se foi manualmente].
+- A revisão e os testes dentro do jogo foram realizados por [quem revisou e testou].
+- Algumas ferramentas utilizadas foram desenvolvidas manualmente por outros ROMhackers, como [ferramentas, ex.: YY-CHR, Usenti].
+- Outras ferramentas foram desenvolvidas com auxílio de inteligência artificial, utilizando [quais IAs, ex.: Claude], por meio de instruções e explicações sobre a lógica desejada.
+- [Outra parte do projeto em que a IA ajudou, ex.: o disassembly, alterações de código, a introdução.]
+
+Dito isso, estimo que aproximadamente [XX]% do trabalho envolvido na tradução corresponde a trabalho HUMANO, enquanto os [YY]% restantes correspondem ao desenvolvimento de ferramentas e alterações de código com auxílio de inteligência artificial.
+
+Acredito que a transparência seja importante, especialmente em projetos de preservação e tradução de jogos antigos. Por isso, faço questão de deixar essas informações disponíveis para todos.
+
+-->
 
 ![Screenshot](/images/ff2/ff2_1.png)
 ![Screenshot](/images/ff2/ff2_2.png)

@@ -1,9 +1,12 @@
 ---
 title: "Guerra Super Robótica 2"
 weight: 9
-category: "backburner"
+category: "futuro"
 cart: "/images/srw2/srw2.png"
+# box: "/images/srw2/srw2_box.jpg"   # <- imagem da caixa (opcional)
+# title_screen: "/images/srw2/srw2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
+source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "第2次スーパーロボット大戦"
 developer: "Winkysoft"
 started: "2026"
@@ -15,7 +18,7 @@ released: "1991"
 game:
   name: "Super Robot Taisen 2"
   alt_name: "Dai 2 Ji Super Robot Taisen"
-  platform: "NES"
+  platform: "Nintendinho"
   genre: "RPG tático"
   maker: "Banpresto"
   release_dates:
@@ -33,6 +36,16 @@ translation:
   publish_date: "A ser definida"
   version: "0.1"
   last_modified: "08/12/2026"   # <- atualize esta data
+
+# ---------- Progresso (números de 0 a 100; a barra muda de cor conforme enche) ----------
+# Apague uma linha para ela não aparecer. Sem o bloco inteiro, a seção some.
+progress:
+  translation: 0
+  hacking: 0
+  accents: 0
+  proofreading: 0
+  testing: 0
+  overall: 0
 
 # ---------- Créditos (era "Descrição da Tradução" na página antiga) ----------
 credits:

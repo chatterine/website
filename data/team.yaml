@@ -1,0 +1,43 @@
+# Equipe: todo mundo que já trabalhou nos projetos da Famitino Retraduções.
+# Duas seções: "principal" (Equipe principal) e "especiais" (Participações especiais).
+# Cada pessoa é um bloco que começa com "- name:". A ordem aqui é a ordem na página.
+#
+#   name:      nome (obrigatório)
+#   url:       link do nome (opcional; sem link, o nome aparece como texto simples)
+#   specialty: especialidade por extenso (tradução, hacking, gráficos, revisão, testes...)
+#   country:   país
+#   status:    texto livre (Ativo, Inativo, Aposentado, ...)
+#
+# Os blocos abaixo são EXEMPLOS: troque pelos dados reais.
+
+principal:
+  - name: "Chatterine Snuggles"
+    url: "https://www.romhacking.net.br/index.php?action=profile;u=4346"
+    specialty: "Tradução EN <-> PT, ROMHacking e localização"
+    country: "América do Sul"
+    status: "Ativa"
+    
+  - name: "jv132"
+    url: "https://www.romhacking.net.br/index.php?action=profile;u=3175"
+    specialty: "Desenho de gráficos, revisão"
+    country: "Brasil"
+    status: "Ativo"
+    
+  - name: "Jadan"
+    url: "https://www.romhacking.net.br/index.php?action=profile;u=7398"
+    specialty: "Revisão, tradução e ROMHacking"
+    country: "Brasil"
+    status: "Inativa"
+
+especiais:
+  - name: "Miacis"
+    url: "https://x.com/DoubleMiacis"
+    specialty: "Revisão, ROMHacking"
+    country: "França"
+    status: "Ativa"
+    
+  - name: "Breno"
+    url: "https://www.romhacking.net.br/index.php?action=profile;u=2671"
+    specialty: "Programação"
+    country: "Brasil"
+    status: "Ativo"

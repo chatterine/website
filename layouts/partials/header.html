@@ -1,0 +1,24 @@
+<header>
+  <!-- NAVBAR WITH BANNER LOGO ON THE LEFT -->
+  <nav class="banner-navbar" aria-label="{{ i18n "navLabel" }}">
+    <div class="banner-navbar-inner">
+      <a class="navbar-logo" href="{{ "" | relLangURL }}" aria-label="{{ i18n "navHomeLabel" }}">
+        <img src="{{ absURL "images/banner.png" }}" alt="{{ i18n "logoAlt" }}" />
+      </a>
+
+      <ul>
+        <li><a href="{{ "posts/" | relLangURL }}">{{ i18n "navPosts" }}</a></li>
+        <li><a href="{{ "projects/" | relLangURL }}">{{ i18n "navProjects" }}</a></li>
+        <li><a href="{{ "team/" | relLangURL }}">{{ i18n "navTeam" }}</a></li>
+        <li><a href="{{ "tags/" | relLangURL }}">{{ i18n "navTags" }}</a></li>
+        <li>
+          <strong>{{ i18n "navRss" }}</strong>
+          <ul>
+            <li><a href="{{ "posts/index.xml" | relLangURL }}">{{ i18n "navRssPosts" }}</a></li>
+            <li><a href="{{ "news/index.xml" | relLangURL }}">{{ i18n "navRssNews" }}</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

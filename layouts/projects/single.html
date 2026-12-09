@@ -5,16 +5,71 @@
   <div class="sidebar-section">
     <div class="sidebar-title">{{ i18n "projectInfo" }}</div>
 
-    {{ with .Params.cart }}
-      <a class="zoomable project-cart-link" href="{{ . | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}">
-        <img class="project-cart" src="{{ . | absURL }}" alt="{{ $.Title }}">
-      </a>
+    {{/* Faixa rolável: cartucho > caixa > tela de título (só entram as imagens preenchidas no front matter:
+         cart, box, title_screen). Clique em uma imagem para ampliar. */}}
+    {{ $slides := slice }}
+    {{ with .Params.cart }}{{ $slides = $slides | append (dict "src" . "label" (i18n "mediaCart") "kind" "cart") }}{{ end }}
+    {{ with .Params.box }}{{ $slides = $slides | append (dict "src" . "label" (i18n "mediaBox") "kind" "box") }}{{ end }}
+    {{ with .Params.title_screen }}{{ $slides = $slides | append (dict "src" . "label" (i18n "mediaTitle") "kind" "title") }}{{ end }}
+
+    {{ if $slides }}
+    <div class="project-media{{ if eq (len $slides) 1 }} is-single{{ end }}" data-media>
+      <div class="media-frame">
+        <div class="media-track" style="display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory" tabindex="0" role="group" aria-label="{{ i18n "mediaLabel" }}">
+          {{ range $i, $s := $slides }}
+          <a class="zoomable project-cart-link media-slide" style="flex:0 0 100%;box-sizing:border-box" href="{{ $s.src | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}" data-label="{{ $s.label }}">
+            <img class="project-cart media-img media-img-{{ $s.kind }}" src="{{ $s.src | absURL }}" alt="{{ $s.label }}: {{ $.Title }}"{{ if $i }} loading="lazy"{{ end }}>
+          </a>
+          {{ end }}
+        </div>
+        <button type="button" class="media-arrow media-prev" aria-label="{{ i18n "mediaPrev" }}"><span aria-hidden="true"></span></button>
+        <button type="button" class="media-arrow media-next" aria-label="{{ i18n "mediaNext" }}"><span aria-hidden="true"></span></button>
+      </div>
+      <div class="media-caption">
+        <span class="media-name" aria-live="polite">{{ (index $slides 0).label }}</span>
+        <span class="media-dots">
+          {{ range $i, $s := $slides }}<button type="button" class="media-dot" aria-label="{{ $s.label }}"></button>{{ end }}
+        </span>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var root = document.currentScript.previousElementSibling;
+      var track = root.querySelector('.media-track');
+      var slides = track.querySelectorAll('.media-slide');
+      var dots = root.querySelectorAll('.media-dot');
+      var name = root.querySelector('.media-name');
+      var prev = root.querySelector('.media-prev');
+      var next = root.querySelector('.media-next');
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function index() { return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth))); }
+      function go(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: i * track.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' });
+      }
+      function sync() {
+        var i = index();
+        name.textContent = slides[i].getAttribute('data-label');
+        dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+        prev.disabled = i === 0;
+        next.disabled = i === slides.length - 1;
+      }
+      track.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', function () { go(index()); });
+      prev.addEventListener('click', function () { go(index() - 1); });
+      next.addEventListener('click', function () { go(index() + 1); });
+      dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+      sync();
+    })();
+    </script>
     {{ end }}
 
     <dl class="project-facts">
       <div class="fact"><dt>{{ i18n "projectName" }}:</dt> <dd>{{ .Title }}</dd></div>
       <div class="fact"><dt>{{ i18n "projectConsole" }}:</dt> <dd>{{ with .Params.console }}{{ . }}{{ else }}?{{ end }}</dd></div>
       {{ with .Params.original }}<div class="fact"><dt>{{ i18n "projectOriginal" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.source_language }}<div class="fact"><dt>{{ i18n "projectSourceLanguage" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.developer }}<div class="fact"><dt>{{ i18n "projectDeveloper" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.publisher }}<div class="fact"><dt>{{ i18n "projectPublisher" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.released }}<div class="fact"><dt>{{ i18n "projectReleased" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
@@ -29,6 +84,7 @@
   {{/* Dados sobre o jogo e Dados sobre a tradução */}}
   <div class="sidebar-section project-side-data">
     {{ partial "project-data.html" (dict "page" . "keys" (slice "game" "translation")) }}
+    {{ partial "project-progress.html" . }}
   </div>
 </aside>
 {{ end }}
@@ -57,7 +113,9 @@
 
   {{ $text | safeHTML }}
 
-  {{/* Botão DOWNLOAD: lê links.download (texto, {text, url} ou lista; usa o primeiro). Sem URL, fica desativado. */}}
+  {{/* Botão DOWNLOAD: lê links.download (texto, {text, url, note} ou lista; usa o primeiro).
+       Com URL: botão ativo escrito DOWNLOAD. Sem URL: botão apagado que já diz o motivo,
+       ex.: download: "Indisponível" => o próprio botão fica escrito "Indisponível". */}}
   {{ $dl := "" }}
   {{ $intro := "" }}
   {{ with .Params.links }}
@@ -69,16 +127,18 @@
   <div class="project-download">
     {{ $url := "" }}
     {{ $note := "" }}
+    {{ $text := "" }}
     {{ if reflect.IsMap $dl }}
       {{ $url = $dl.url | default "" }}
       {{ $note = $dl.note | default "" }}
+      {{ $text = $dl.text | default "" }}
     {{ else }}
-      {{ $note = $dl | default "" }}
+      {{ $text = $dl | default "" }}
     {{ end }}
     {{ if $url }}
-      <a class="download-button" href="{{ $url }}"{{ if hasPrefix $url "http" }} target="_blank" rel="noopener"{{ end }}>DOWNLOAD</a>
+      <a class="download-button" href="{{ $url }}"{{ if hasPrefix $url "http" }} target="_blank" rel="noopener"{{ end }}><span class="download-label">{{ $text | default (i18n "downloadLabel") }}</span></a>
     {{ else }}
-      <span class="download-button is-disabled" aria-disabled="true">DOWNLOAD</span>
+      <span class="download-button is-disabled" role="link" aria-disabled="true"><span class="download-label">{{ $text | default (i18n "downloadUnavailable") }}</span></span>
     {{ end }}
     {{ with $note }}<p class="download-note">{{ . }}</p>{{ end }}
     {{ with $intro }}<p class="download-note">{{ . | markdownify }}</p>{{ end }}

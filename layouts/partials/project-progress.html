@@ -1,0 +1,43 @@
+{{/* Barras de progresso da tradução. Lê o bloco "progress" do front matter da página:
+       progress:
+         translation: 0-100     hacking: 0-100     accents: 0-100
+         proofreading: 0-100    testing: 0-100     overall: 0-100
+     Cada campo é um número de 0 a 100 (pode ter "%" ou casas decimais; fora do intervalo vira 0 ou 100).
+     Campo ausente = a linha não aparece. Sem o bloco "progress" (ou sem nenhum campo), a seção inteira some.
+     A cor da barra vai do vermelho (0) ao verde (100), calculada no CSS a partir de --p. */}}
+{{ $fields := slice
+  (dict "key" "translation"  "label" "progressTranslation")
+  (dict "key" "hacking"      "label" "progressHacking")
+  (dict "key" "accents"      "label" "progressAccents")
+  (dict "key" "proofreading" "label" "progressProofreading")
+  (dict "key" "testing"      "label" "progressTesting")
+  (dict "key" "overall"      "label" "progressOverall") }}
+
+{{ $rows := slice }}
+{{ with .Params.progress }}
+  {{ $block := . }}
+  {{ range $fields }}
+    {{ if isset $block .key }}
+      {{ $raw := replaceRE `[^0-9.-]` "" (printf "%v" (index $block .key)) }}
+      {{ if $raw }}
+        {{ $v := int (math.Min 100 (math.Max 0 (math.Round (float $raw)))) }}
+        {{ $rows = $rows | append (dict "label" (i18n .label) "v" $v "overall" (eq .key "overall")) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ if $rows }}
+<section class="project-data project-progress">
+  <h2>{{ i18n "progressTitle" }}</h2>
+  <div class="progress-list">
+    {{ range $rows }}
+    <div class="progress-row{{ if .overall }} is-overall{{ end }}">
+      <span class="progress-label">{{ .label }}:</span>
+      <span class="progress-bar" role="progressbar" aria-label="{{ .label }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ .v }}" style="{{ printf "--p:%d" .v | safeCSS }}"><span class="progress-fill"></span></span>
+      <span class="progress-val">{{ .v }}%</span>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

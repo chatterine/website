@@ -2,8 +2,11 @@
 title: "Emblema Flamejante 2 - Em Paralelo"
 weight: 2
 category: "atual"
-cart: "/images/fe2/fe2_cart.png"
+cart: "/images/fe2/fe2_cart.jpg"
+box: "/images/fe2/fe2_box.jpg"
+# title_screen: "/images/fe2/fe2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
+source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: "ファイアーエムブレム外伝"
 developer: "Intelligent Systems"
 started: "2023"
@@ -14,7 +17,7 @@ released: "1988"
 game:
   name: "Fire Emblem Gaiden"
   alt_name: "Fire Emblem 2"
-  platform: "NES"
+  platform: "Nintendinho"
   genre: "RPG tático"
   maker: "Nintendo"
   release_dates:
@@ -32,6 +35,16 @@ translation:
   version: "0.1"
   last_modified: "01/12/2026"
   
+# ---------- Progresso (números de 0 a 100; a barra muda de cor conforme enche) ----------
+# Apague uma linha para ela não aparecer. Sem o bloco inteiro, a seção some.
+progress:
+  translation: 0
+  hacking: 0
+  accents: 0
+  proofreading: 0
+  testing: 0
+  overall: 0
+
 # ---------- Créditos (era "Descrição da Tradução" na página antiga) ----------
 credits:
   romhacking:  "Chatterine Snuggles (https://linktr.ee/chatterine) (Inseriu o script e liderou o projeto)"
@@ -104,8 +117,31 @@ translation_description: |
 
  Mais para frente, alguém me diz que o **Minirop** estava fazendo um *disassembly* completo do *Fire Emblem 2*. "Um disassembly ajudaria muito a minha vida!", pensei. O fã-tradutor português **rubinho146** deu a sugestão de usar IA para cuidar das partes mais difíceis. Como não havia ninguém para cuidar de nada, me vi "encurralada," sem saber muito para onde ir, rs. Por isso acabei adotando a sugestão dele.
 
-
 ---
+
+<!-- ============================================================
+     AVISO SOBRE O USO DE IA (modelo para editar)
+     Está escondido: não aparece na página enquanto estiver dentro deste comentário.
+     Para publicar: preencha os [colchetes], apague as linhas que não se aplicam,
+     e remova a linha de abertura e a de fechamento do comentário.
+     ============================================================
+
+## Aviso sobre o uso de inteligência artificial
+
+Decidi incluir este aviso, originalmente escrito por Solid One, em minhas traduções para manter a transparência sobre quais partes dos projetos tiveram envolvimento de inteligência artificial e quais foram realizadas inteiramente por pessoas.
+
+- Todos os textos foram traduzidos por [quem traduziu, e se foi manualmente].
+- Todos os gráficos foram editados por [quem editou, e se foi manualmente].
+- A revisão e os testes dentro do jogo foram realizados por [quem revisou e testou].
+- Algumas ferramentas utilizadas foram desenvolvidas manualmente por outros ROMhackers, como [ferramentas, ex.: YY-CHR, Usenti].
+- Outras ferramentas foram desenvolvidas com auxílio de inteligência artificial, utilizando [quais IAs, ex.: Claude], por meio de instruções e explicações sobre a lógica desejada.
+- [Outra parte do projeto em que a IA ajudou, ex.: o disassembly, alterações de código, a introdução.]
+
+Dito isso, estimo que aproximadamente [XX]% do trabalho envolvido na tradução corresponde a trabalho HUMANO, enquanto os [YY]% restantes correspondem ao desenvolvimento de ferramentas e alterações de código com auxílio de inteligência artificial.
+
+Acredito que a transparência seja importante, especialmente em projetos de preservação e tradução de jogos antigos. Por isso, faço questão de deixar essas informações disponíveis para todos.
+
+-->
 
 ![Screenshot](/images/fe2/fe2_1.png)
 ![Screenshot](/images/fe2/fe2_2.png)

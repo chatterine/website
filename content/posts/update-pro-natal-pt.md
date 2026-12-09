@@ -14,6 +14,8 @@ Ao longo destes vários anos, eu recolhi os arquivos de vários projetos que, po
 
 ---
 
+NOTA: ESTE POST ESTÁ SENDO CONSTRUÍDO
+
 # Resgate do Bairro Fluminense (*Downtown Nekketsu Monogatari*)
 
 Este daqui é um joguinho de beat'em up com elementos RPG-escos. O personagem pode visitar as lojas e comprar itens para se fortalecer, tudo isso com dinheiro que ele ganha vencendo inimigos.

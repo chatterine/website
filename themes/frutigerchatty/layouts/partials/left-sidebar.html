@@ -3,7 +3,7 @@
     <div class="sidebar-section">
         <div class="sidebar-title">{{ i18n "quickPostAccess" }}</div>
         <ul>
-            {{ range $i, $p := first 3 (where site.RegularPages "Section" "not in" (slice "news" "projects")).ByPublishDate.Reverse }}
+            {{ range $i, $p := first 3 (where (where site.RegularPages "Section" "not in" (slice "news" "projects")) "Type" "ne" "sitemap-page").ByPublishDate.Reverse }}
             <li>
                 {{ if eq $i 0 }}
                 <span class="new-post">{{ i18n "newBadge" }}</span>

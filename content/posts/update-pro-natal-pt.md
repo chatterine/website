@@ -19,7 +19,7 @@ Ao longo destes vários anos, eu recolhi os arquivos de vários projetos que, po
 Este daqui é um joguinho de beat'em up com elementos RPG-escos. O personagem pode visitar as lojas e comprar itens para se fortalecer, tudo isso com dinheiro que ele ganha vencendo inimigos.
 
 ![Capa do jogo DNM](/images/dnm/dnm_box.jpg)
-![Cartucho do jogo DNM](/images/dnm/dnm_cart.png)
+![Cartucho do jogo DNM](/images/dnm/dnm_cart.jpg)
 
 Este projeto havia sido iniciado em 2025 como uma "retradução" do trabalho do freelancer **Balboa**, do grupo **Monkeys Traduções**. Eu escolhi este projeto como "ferramenta didática" para ensinar a minha amiga anônima como traduzir. Eventualmente, nós acabamos brigando, e ela saiu do projeto; logo, a responsabilidade caiu sobre meus ombros.
 
@@ -52,7 +52,7 @@ Falando no Retro Brawler Bundle, o usuário **FANS** adaptou a tradução do por
 Ah, sim. Um clássico RPG tático com vários personagens para se escolher. Este daqui é o jogo no qual o seu remake, o *Echoes - Shadows of Valentia* é baseado.
 
 ![Capa do jogo FE2](/images/fe2/fe2_box.jpg)
-![Cartucho do jogo FE2](/images/fe2/fe2_cart.png)
+![Cartucho do jogo FE2](/images/fe2/fe2_cart.jpg)
 
 Eu tive que converter o jogo para outro mapper só para fazê-lo funcionar. Foi um inferno, e algumas coisas ainda não estão funcionando da forma como deveriam, mas vida que segue.
 

@@ -188,6 +188,8 @@ other = "- Database"
 other = "- File SHA-1"
 [pd_rom_file_crc32]
 other = "- File CRC32"
+[pd_rom_file_md5]
+other = "- File MD5"
 [pd_rom_rom_sha1]
 other = "- ROM SHA-1"
 [pd_rom_rom_crc32]
@@ -232,6 +234,8 @@ other = "- Gerenciamento"
 other = "- Programação"
 [pd_credits_translation]
 other = "- Tradução"
+[pd_credits_support]
+other = "- Suporte"
 [pd_credits_localization]
 other = "- Adaptação"
 [pd_credits_proofreading]

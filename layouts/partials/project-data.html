@@ -13,14 +13,14 @@
   (dict "key" "game"        "title" "dataGame"        "fields" (slice "name" "alt_name" "platform" "genre" "maker" "release_dates"))
   (dict "key" "translation" "title" "dataTranslation" "fields" (slice "adapted_name" "author" "category" "languages" "patch_type" "license" "publish_date" "version" "last_modified"))
   (dict "key" "credits"     "title" "dataCredits"     "fields" (slice))
-  (dict "key" "rom"         "title" "dataRom"         "fields" (slice "filename" "database" "file_sha1" "file_crc32" "rom_sha1" "rom_crc32"))
+  (dict "key" "rom"         "title" "dataRom"         "fields" (slice "filename" "database" "file_md5" "file_sha1" "file_crc32" "rom_sha1" "rom_crc32"))
   (dict "key" "links"       "title" "dataLinks"       "fields" (slice "readme" "online_patcher" "news" "youtube" "walkthrough" "discord" "emulators"))
 }}
 
 {{/* Créditos: cada papel pode ter vários nomes. Escreva o papel com um número no fim para repetir
      (hacking, hacking2, hacking3...) e todos aparecem juntos, um por linha, sob o mesmo rótulo.
      Papéis conhecidos aparecem nesta ordem; qualquer papel novo (ex.: "music") aparece depois deles. */}}
-{{ $creditRoles := slice "romhacking" "hacking" "programming" "management" "translation" "localization" "texts" "accents" "revision" "proofreading" "spelling" "graphics" "testing" "thanks" }}
+{{ $creditRoles := slice "romhacking" "hacking" "programming" "management" "translation" "localization" "texts" "accents" "revision" "proofreading" "spelling" "graphics" "testing" "support" "thanks" }}
 
 {{ range $keys }}
   {{ $wanted := . }}

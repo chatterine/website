@@ -1,19 +1,49 @@
-on: [push]
+
+name: Deploy to Nekoweb
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
-  test:
+  deploy2nekoweb:
     runs-on: ubuntu-latest
-    name: deploy2nekoweb
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
-        
-      # your build step here2
-        
-      - name: deploy2nekoweb
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
+      - name: Build website
+        run: hugo --minify
+
+      - name: Verify build output
+        run: |
+          echo "Checking generated website..."
+          if [ ! -d "public" ]; then
+            echo "ERROR: Hugo did not generate the public directory!"
+            exit 1
+          fi
+
+          if [ ! -f "public/index.html" ]; then
+            echo "ERROR: public/index.html is missing!"
+            exit 1
+          fi
+
+          echo "Website generated successfully!"
+          find public -maxdepth 2 -type f | head -50
+
+      - name: Deploy to Nekoweb
         uses: indiefellas/deploy2nekoweb@main
         with:
           nekoweb-api-key: ${{ secrets.NEKOWEB_API_KEY }}
-          nekoweb-domain: 'chatterine.nekoweb.org'
-          nekoweb-username: 'chatterine'
-          directory: 'public'
+          nekoweb-domain: chatterine.nekoweb.org
+          nekoweb-username: chatterine
+          directory: public

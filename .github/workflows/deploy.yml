@@ -1,38 +1,16 @@
-
-name: Deploy to Nekoweb
-
-on:
-  push:
-    branches:
-      - main
-
-# Prevent simultaneous deployments.
-concurrency:
-  group: nekoweb-deploy
-  cancel-in-progress: true
+on: [push]
 
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
-    name: Build and deploy
-
+    name: deploy2nekoweb
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          submodules: true
-          fetch-depth: 0
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: 'latest'
-          extended: true
-
-      - name: Build Hugo Website
-        run: hugo --minify
-
-      - name: Deploy to Nekoweb
+        
+      # your build step here
+        
+      - name: deploy2nekoweb
         uses: indiefellas/deploy2nekoweb@main
         with:
           nekoweb-api-key: ${{ secrets.NEKOWEB_API_KEY }}

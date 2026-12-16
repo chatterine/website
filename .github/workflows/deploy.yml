@@ -1,38 +1,19 @@
-     - name: Deploy to Nekoweb (API v2)
-        env:
-          NEKOWEB_API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
-          DOMAIN: chatterine.nekoweb.org
-        run: |
-          set -euo pipefail
-          API=https://nekoweb.org/api/2
-          auth=(-H "Authorization: Bearer $NEKOWEB_API_KEY")
+on: [push]
 
-          # Same layout deploy2nekoweb used: zip contains <domain>/..., extracted at /
-          stage=$(mktemp -d)
-          cp -r public "$stage/$DOMAIN"
-          (cd "$stage" && zip -qr "$GITHUB_WORKSPACE/site.zip" "$DOMAIN")
-
-          # 1. Create a big upload and send the zip in <100MB chunks
-          id=$(curl -sS --fail-with-body "${auth[@]}" -X POST "$API/uploads" | jq -r '.data.id')
-          [ -n "$id" ] && [ "$id" != null ] || { echo "no upload id"; exit 1; }
-
-          split -b 90M site.zip chunk.
-          for c in chunk.*; do
-            curl -sS --fail-with-body "${auth[@]}" -X PUT \
-              -H "Content-Type: application/octet-stream" \
-              --data-binary "@$c" "$API/uploads/$id"
-            echo
-          done
-
-          # 2. Remove the old site folder only after the upload succeeded (so stale files don't linger)
-          curl -sS "${auth[@]}" -G -X DELETE --data-urlencode "path=/$DOMAIN" "$API/files" || true
-          echo
-
-          # 3. Extract the zip
-          curl -sS --fail-with-body "${auth[@]}" -X POST \
-            -H "Content-Type: application/json" -d '{"path":"/"}' \
-            "$API/uploads/$id/extract"
-          echo
-
-          # 4. Publish drafts (only matters if Drafts is on; harmless otherwise)
-          curl -sS "${auth[@]}" -X POST "$API/drafts/$DOMAIN/publish" || true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: deploy2nekoweb
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        
+      # your build step here
+        
+      - name: deploy2nekoweb
+        uses: indiefellas/deploy2nekoweb@main
+        with:
+          nekoweb-api-key: ${{ secrets.NEKOWEB_API_KEY }}
+          nekoweb-domain: 'chatterine.nekoweb.org'
+          nekoweb-username: 'chatterine'
+          directory: 'public'

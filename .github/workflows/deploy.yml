@@ -1,53 +1,38 @@
-
-name: Deploy to Nekoweb
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    name: Build and deploy
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          submodules: true
-          fetch-depth: 0
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: 'latest'
-          extended: true
-
-      - name: Build Hugo Website
-        run: hugo --minify
-
-      - name: Inspect generated files
+     - name: Deploy to Nekoweb (API v2)
+        env:
+          NEKOWEB_API_KEY: ${{ secrets.NEKOWEB_API_KEY }}
+          DOMAIN: chatterine.nekoweb.org
         run: |
-          echo "Checking for symbolic links..."
-          find public -type l -ls
+          set -euo pipefail
+          API=https://nekoweb.org/api/2
+          auth=(-H "Authorization: Bearer $NEKOWEB_API_KEY")
 
-          echo "Checking for suspicious paths..."
-          find public -mindepth 1 -printf '%P\n' | grep -E '(^/|(^|/)\.\.(/|$))' || true
+          # Same layout deploy2nekoweb used: zip contains <domain>/..., extracted at /
+          stage=$(mktemp -d)
+          cp -r public "$stage/$DOMAIN"
+          (cd "$stage" && zip -qr "$GITHUB_WORKSPACE/site.zip" "$DOMAIN")
 
-          echo "Top-level contents:"
-          ls -la public
+          # 1. Create a big upload and send the zip in <100MB chunks
+          id=$(curl -sS --fail-with-body "${auth[@]}" -X POST "$API/uploads" | jq -r '.data.id')
+          [ -n "$id" ] && [ "$id" != null ] || { echo "no upload id"; exit 1; }
 
-      - name: Verify Hugo output
-        run: |
-          test -s public/index.html
-          test "$(find public -type f | wc -l)" -gt 1
-          echo "Hugo build verified!"
+          split -b 90M site.zip chunk.
+          for c in chunk.*; do
+            curl -sS --fail-with-body "${auth[@]}" -X PUT \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary "@$c" "$API/uploads/$id"
+            echo
+          done
 
-      - name: Deploy to Nekoweb
-        uses: indiefellas/deploy2nekoweb@main
-        with:
-          nekoweb-api-key: ${{ secrets.NEKOWEB_API_KEY }}
-          nekoweb-domain: 'chatterine.nekoweb.org'
-          nekoweb-username: 'chatterine'
-          directory: 'public'
+          # 2. Remove the old site folder only after the upload succeeded (so stale files don't linger)
+          curl -sS "${auth[@]}" -G -X DELETE --data-urlencode "path=/$DOMAIN" "$API/files" || true
+          echo
+
+          # 3. Extract the zip
+          curl -sS --fail-with-body "${auth[@]}" -X POST \
+            -H "Content-Type: application/json" -d '{"path":"/"}' \
+            "$API/uploads/$id/extract"
+          echo
+
+          # 4. Publish drafts (only matters if Drafts is on; harmless otherwise)
+          curl -sS "${auth[@]}" -X POST "$API/drafts/$DOMAIN/publish" || true

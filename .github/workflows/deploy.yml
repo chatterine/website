@@ -24,6 +24,18 @@ jobs:
           hugo-version: 'latest'
           extended: true
 
+      - name: Inspect generated files
+        run: |
+          echo "Checking for symbolic links..."
+          find public -type l -ls
+
+          echo "Checking for suspicious paths..."
+          find public -mindepth 1 -printf '%P\n' | grep -E '(^/|(^|/)\.\.(/|$))' || true
+
+          echo "Top-level contents:"
+          ls -la public
+
+
       - name: Build Hugo Website
         run: hugo --minify
 

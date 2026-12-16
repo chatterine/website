@@ -1540,7 +1540,7 @@ aside .sidebar-section > div.sidebar-title {
 
 /* Light blue (like the navbar): the remaining plain white text in the main window.
    Paragraphs that contain links are skipped so the gold links don't get a second filter. */
-main p:not(:has(a)),
+main p,
 main td {
   background: var(--blue-gradient);
   -webkit-background-clip: text;

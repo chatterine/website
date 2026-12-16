@@ -24,6 +24,9 @@ jobs:
           hugo-version: 'latest'
           extended: true
 
+      - name: Build Hugo Website
+        run: hugo --minify
+
       - name: Inspect generated files
         run: |
           echo "Checking for symbolic links..."
@@ -34,10 +37,6 @@ jobs:
 
           echo "Top-level contents:"
           ls -la public
-
-
-      - name: Build Hugo Website
-        run: hugo --minify
 
       - name: Verify Hugo output
         run: |

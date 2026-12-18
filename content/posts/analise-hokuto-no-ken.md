@@ -1,5 +1,5 @@
 +++
-date = '2026-12-18T21:15:03-03:00'
+date = '2026-12-18T15:15:03-03:00'
 draft = false
 title = 'Análise Hokuto No Ken'
 tags = ["hokutonoken", "analises", "traducao"]

@@ -1,0 +1,19 @@
+{{/* Botões de navegação do quadrinho:  <<  <  >  >>
+     Recebe um dict com as páginas "first", "prev", "info", "next" e "last" (use "" quando não existir:
+     o botão aparece apagado, sem link). O botão do meio (Info) leva à página do quadrinho.
+     Para mudar o texto de um botão, edite o "sym" abaixo. */}}
+{{- $items := slice
+    (dict "sym" "&lt;&lt;" "page" .first "label" (i18n "comicFirst") "rel" "")
+    (dict "sym" "&lt;"     "page" .prev  "label" (i18n "comicPrev")  "rel" "prev")
+    (dict "sym" "Info"     "page" .info  "label" (i18n "comicInfoTitle") "rel" "")
+    (dict "sym" "&gt;"     "page" .next  "label" (i18n "comicNext")  "rel" "next")
+    (dict "sym" "&gt;&gt;" "page" .last  "label" (i18n "comicLast")  "rel" "") -}}
+<div class="comic-buttons" role="navigation" aria-label="{{ i18n "comicNavLabel" }}">
+  {{- range $items }}
+    {{- if .page }}
+  <a class="comic-btn" href="{{ .page.RelPermalink }}"{{ with .rel }} rel="{{ . }}"{{ end }} title="{{ .label }}" aria-label="{{ .label }}">{{ .sym | safeHTML }}</a>
+    {{- else }}
+  <span class="comic-btn is-disabled" aria-disabled="true" title="{{ .label }}" aria-label="{{ .label }}">{{ .sym | safeHTML }}</span>
+    {{- end }}
+  {{- end }}
+</div>

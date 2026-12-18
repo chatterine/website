@@ -1,0 +1,70 @@
+<aside class="left-sidebar">
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "quickPostAccess" }}</div>
+        <ul>
+            {{ range $i, $p := first 3 (where (where site.RegularPages "Section" "not in" (slice "news" "projects" "quadrinhos")) "Type" "ne" "sitemap-page").ByPublishDate.Reverse }}
+            <li>
+                {{ if eq $i 0 }}
+                <span class="new-post">{{ i18n "newBadge" }}</span>
+                {{ end }}
+                <a href="{{ $p.RelPermalink }}">
+                    {{ $p.Title }}
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <blockquote>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+            <p>Necessit atibus perferendis inventore tempore vel optio similique blanditiis quasi quam?</p>
+        </blockquote>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <ul>
+            <li>{{ i18n "listItem" }}</li>
+            <li>{{ i18n "listItem" }}</li>
+            <li><a href="{{ "" | relLangURL }}">{{ i18n "listItem" }}</a></li>
+            <li>{{ i18n "listItem" }}</li>
+        </ul>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <marquee>
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+        </marquee>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <img class="full-width-image" src="https://picsum.photos/id/141/1000/400">
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <div class="site-button">
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+            <textarea><a href="https://petrapixel.neocities.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif" alt="petrapixel"></a></textarea>
+        </div>
+    </div>
+
+</aside>

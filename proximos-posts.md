@@ -1,0 +1,2 @@
+- Análise de tradução de Hiryu no Ken
+- Análise de tradução de Super Campeões

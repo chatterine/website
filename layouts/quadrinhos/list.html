@@ -1,0 +1,28 @@
+{{/* PÁGINA /quadrinhos/: lista os quadrinhos (cada pasta dentro de content/quadrinhos/ que tenha um _index.md).
+     O título vem do "title" e a frase curta do "description" do _index.md de cada quadrinho.
+     O ícone vem do campo "icon" do _index.md (ex.: icon: "/images/quadrinhos/mox/icon.png").
+     Sem "icon", usa static/images/quadrinhos/<nome>/icon.jpg (ex.: static/images/quadrinhos/mox/icon.jpg). */}}
+{{ define "main" }}
+<div class="comic-page comic-index gold-links">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="comic-desc">{{ . }}</div>{{ end }}
+  <p>{{ i18n "comicsIntro" }}</p>
+
+  {{ range .Sections.ByTitle }}
+  {{ $comic := . }}
+  {{ $slug := path.Base (strings.TrimSuffix "/" .File.Dir) }}
+  {{ $default := printf "/images/quadrinhos/%s/icon.jpg" $slug }}
+  {{ $icon := .Params.icon | default (cond (fileExists (printf "static%s" $default)) $default "") }}
+  <section class="comic-card{{ if $icon }} has-icon{{ end }}">
+    {{ with $icon }}
+    <a class="comic-card-icon" href="{{ $comic.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | absURL }}" alt="" loading="lazy"></a>
+    {{ end }}
+    <div class="comic-card-body">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+      <p class="comic-card-count">{{ i18n "comicCount" (dict "count" (len .RegularPages)) }}</p>
+    </div>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

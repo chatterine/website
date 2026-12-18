@@ -4,7 +4,7 @@
 
 {{ define "main" }}
 {{ $latest := "" }}
-{{ with (where site.RegularPages "Section" "not in" (slice "news" "projects")).ByPublishDate.Reverse }}
+{{ with (where site.RegularPages "Section" "not in" (slice "news" "projects" "quadrinhos")).ByPublishDate.Reverse }}
   {{ $latest = (index . 0).RelPermalink }}
 {{ end }}
 <div class="gold-links">

@@ -18,6 +18,10 @@
   {{ if ne .Section "news" }}
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <ul>
+      {{/* Quadrinhos: lista cada quadrinho (Mox, etc.) em vez de páginas soltas */}}
+      {{ if eq .Section "quadrinhos" }}
+        {{ range .Sections.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      {{ end }}
       {{ range .RegularPages.ByPublishDate.Reverse }}
         <li>
           <a href="{{ .RelPermalink }}">{{ .Title }}</a>

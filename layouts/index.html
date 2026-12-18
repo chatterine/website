@@ -17,13 +17,14 @@
 </div>
 {{ end }}
 
-{{/* Cada novidade é um arquivo em content/news/. Aqui aparecem as 3 mais recentes. */}}
-<div class="home-news">
-  {{ range first 3 (where site.RegularPages "Section" "news").ByDate.Reverse }}
-    <h3 class="news-date">{{ i18n "newsDate" (dict "date" (time.Format (i18n "newsDateFormat") .Date)) }}</h3>
-    {{ .Content }}
+{{/* Cada novidade é um arquivo em content/news/. Aqui aparecem as mais recentes, uma por linha:
+     "* DATA: texto". Para mostrar mais ou menos novidades, troque o número abaixo. */}}
+{{ $newsCount := 10 }}
+<ul class="home-news">
+  {{ range first $newsCount (where site.RegularPages "Section" "news").ByDate.Reverse }}
+  <li><strong class="news-date-inline">{{ time.Format (i18n "newsDateFormat") .Date }}:</strong> {{ .Content }}</li>
   {{ end }}
-</div>
+</ul>
 
 <p><a href="{{ "news/" | relLangURL }}">{{ i18n "newsSeeAll" }}</a></p>
 

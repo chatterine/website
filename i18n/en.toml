@@ -16,6 +16,8 @@ other = "Projetos"
 other = "Tags"
 [navNews]
 other = "Novidades"
+[navBlog]
+other = "Blog"
 [navRss]
 other = "RSS"
 [navRssPosts]
@@ -294,3 +296,65 @@ other = "Revisão"
 other = "Testes"
 [progressOverall]
 other = "Progresso geral"
+
+# --- Quadrinhos ---
+[navComics]
+other = "Quadrinhos"
+[comicsIntro]
+other = "Escolha um quadrinho:"
+[comicInfoLabel]
+other = "Sobre o quadrinho"
+[comicCharacters]
+other = "Personagens"
+[charRole]
+other = "Papel"
+[charAge]
+other = "Idade"
+[charSpecies]
+other = "Espécie"
+[comicStrips]
+other = "Quadrinhos"
+[comicLatest]
+other = "Último quadrinho:"
+[comicNoStrips]
+other = "Nenhum quadrinho publicado ainda."
+[comicColNumber]
+other = "Nº"
+[comicColTitle]
+other = "Título"
+[comicColDate]
+other = "Data"
+[comicDateFormat]
+other = "02/01/2006"
+[comicCount]
+other = "{{ .count }} quadrinho(s)"
+[comicNavLabel]
+other = "Navegação entre os quadrinhos"
+[comicFirst]
+other = "Primeiro quadrinho"
+[comicPrev]
+other = "Quadrinho anterior"
+[comicNext]
+other = "Próximo quadrinho"
+[comicLast]
+other = "Último quadrinho"
+[comicNoImage]
+other = "A imagem do quadrinho vai aqui."
+[comicOriginal]
+other = "Ver o quadrinho original"
+[comicOriginalSite]
+other = "Quadrinho original:"
+[comicBackAll]
+other = "&laquo; Quadrinhos"
+[comicInfoTitle]
+other = "Ver informações do quadrinho"
+[comicViewLatest]
+other = "Ver o último quadrinho"
+[projectsComics]
+other = "Quadrinhos"
+[comicsColName]
+other = "Quadrinho"
+[comicsColStrips]
+other = "Qtd. de quadrinhos"
+[comicsColLatest]
+other = "Último"

@@ -1,0 +1,174 @@
+{{/* VISUALIZADOR DE IMAGENS (lightbox). Abre quando se clica em qualquer link com a classe "zoomable".
+     O visitante controla a imagem como quiser:
+       - roda do mouse / gesto de pinça ........ aumentar e diminuir (em direção ao cursor)
+       - arrastar ................................ mover a imagem
+       - duplo clique / toque duplo .............. alterna entre "caber na tela" e tamanho real
+       - botões + − 1:1 ⤢ ✕ ...................... aumentar, diminuir, tamanho real, caber na tela, fechar
+       - teclado ................................. + − 0 (caber) 1 (tamanho real), setas movem, Esc fecha
+       - clicar fora da imagem ................... fecha
+     Este arquivo substitui o do tema (themes/frutigerchatty/layouts/partials/lightbox.html). */}}
+<style>
+  .lightbox.lb-ctl { overflow: hidden; cursor: default; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .lightbox.lb-ctl img { position: absolute; left: 0; top: 0; max-width: none; max-height: none; transform-origin: 0 0; cursor: grab; will-change: transform; -webkit-user-drag: none; }
+  .lightbox.lb-ctl.is-dragging img { cursor: grabbing; }
+  .lb-bar { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 6px; }
+  .lb-bar button { min-width: 38px; height: 34px; padding: 0 8px; font: inherit; line-height: 1; color: #c8f4fc; background: #000; border: 2px solid #c8f4fc; box-shadow: inset 0 0 0 2px #020d11; cursor: pointer; }
+  .lb-bar button:hover, .lb-bar button:focus-visible { background: #14199c; outline: none; }
+</style>
+<script>
+(function () {
+  var box = null, img = null, bar = null;
+  var fit = 1, scale = 1, tx = 0, ty = 0, natW = 0, natH = 0;
+  var pointers = {}, dragMoved = false, lastTap = 0, pinchDist = 0;
+
+  function apply() {
+    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+    img.style.imageRendering = scale >= 1 ? 'pixelated' : 'auto';
+  }
+
+  /* mantém a imagem ao alcance: se ela for menor que a tela, centraliza; se maior, não deixa sair toda */
+  function clamp() {
+    var w = natW * scale, h = natH * scale, vw = box.clientWidth, vh = box.clientHeight, m = 60;
+    tx = w <= vw ? (vw - w) / 2 : Math.min(m, Math.max(vw - w - m, tx));
+    ty = h <= vh ? (vh - h) / 2 : Math.min(m, Math.max(vh - h - m, ty));
+  }
+
+  function setScale(s, cx, cy) {
+    s = Math.max(fit * 0.25, Math.min(s, Math.max(fit, 1) * 16));
+    var k = s / scale;
+    if (cx === undefined) { cx = box.clientWidth / 2; cy = box.clientHeight / 2; }
+    tx = cx - (cx - tx) * k;
+    ty = cy - (cy - ty) * k;
+    scale = s;
+    clamp(); apply();
+  }
+
+  function fitView() {
+    fit = Math.min(box.clientWidth * 0.94 / natW, box.clientHeight * 0.94 / natH);
+    if (fit > 1) fit = Math.floor(fit); /* pixel art: aumento em números inteiros mantém os pixels nítidos */
+    scale = fit; clamp(); apply();
+  }
+
+  function actualSize() { setScale(1); }
+
+  function toggle(cx, cy) {
+    if (Math.abs(scale - fit) < 0.01) setScale(Math.max(1, fit * 2), cx, cy); else fitView();
+  }
+
+  function close() {
+    if (!box) return;
+    box.remove(); box = img = bar = null; pointers = {};
+    document.removeEventListener('keydown', onKey);
+    window.removeEventListener('resize', onResize);
+  }
+
+  function onResize() { if (img && natW) { var wasFit = Math.abs(scale - fit) < 0.01; if (wasFit) fitView(); else { clamp(); apply(); } } }
+
+  function onKey(e) {
+    var k = e.key;
+    if (k === 'Escape') close();
+    else if (k === '+' || k === '=') setScale(scale * 1.25);
+    else if (k === '-' || k === '_') setScale(scale / 1.25);
+    else if (k === '0') fitView();
+    else if (k === '1') actualSize();
+    else if (k === 'ArrowLeft') { tx += 60; clamp(); apply(); }
+    else if (k === 'ArrowRight') { tx -= 60; clamp(); apply(); }
+    else if (k === 'ArrowUp') { ty += 60; clamp(); apply(); }
+    else if (k === 'ArrowDown') { ty -= 60; clamp(); apply(); }
+    else return;
+    e.preventDefault();
+  }
+
+  function button(label, title, fn) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.title = title; b.setAttribute('aria-label', title);
+    b.addEventListener('click', function (e) { e.stopPropagation(); fn(); });
+    b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    bar.appendChild(b);
+  }
+
+  function dist() { var p = Object.keys(pointers).map(function (k) { return pointers[k]; }); return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
+  function mid() { var p = Object.keys(pointers).map(function (k) { return pointers[k]; }); return { x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 }; }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.zoomable');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    close();
+
+    box = document.createElement('div');
+    box.className = 'lightbox lb-ctl';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+
+    var thumb = a.querySelector('img');
+    img = new Image();
+    img.alt = thumb ? thumb.alt : '';
+    img.draggable = false;
+    img.onload = function () { natW = img.naturalWidth; natH = img.naturalHeight; img.style.width = natW + 'px'; img.style.height = natH + 'px'; fitView(); };
+    img.src = a.href;
+
+    bar = document.createElement('div');
+    bar.className = 'lb-bar';
+    button('+', 'Aumentar (+)', function () { setScale(scale * 1.25); });
+    button('\u2212', 'Diminuir (\u2212)', function () { setScale(scale / 1.25); });
+    button('1:1', 'Tamanho real (1)', actualSize);
+    button('\u2922', 'Caber na tela (0)', fitView);
+    button('\u2715', 'Fechar (Esc)', close);
+
+    box.appendChild(img);
+    box.appendChild(bar);
+    document.body.appendChild(box);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+
+    box.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      setScale(scale * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX, e.clientY);
+    }, { passive: false });
+
+    box.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
+      dragMoved = false;
+      try { box.setPointerCapture(e.pointerId); } catch (x) {}
+      if (Object.keys(pointers).length === 2) pinchDist = dist();
+      box.classList.add('is-dragging');
+    });
+
+    box.addEventListener('pointermove', function (e) {
+      var p = pointers[e.pointerId];
+      if (!p || !natW) return;
+      var n = Object.keys(pointers).length;
+      if (n === 1) {
+        var dx = e.clientX - p.x, dy = e.clientY - p.y;
+        if (Math.abs(e.clientX - p.sx) + Math.abs(e.clientY - p.sy) > 4) dragMoved = true;
+        tx += dx; ty += dy; clamp(); apply();
+      }
+      p.x = e.clientX; p.y = e.clientY;
+      if (n === 2) {
+        dragMoved = true;
+        var d = dist(), m = mid();
+        if (pinchDist) setScale(scale * d / pinchDist, m.x, m.y);
+        pinchDist = d;
+      }
+    });
+
+    function up(e) {
+      var p = pointers[e.pointerId];
+      if (!p) return;
+      delete pointers[e.pointerId];
+      pinchDist = 0;
+      if (!Object.keys(pointers).length) box.classList.remove('is-dragging');
+      if (dragMoved || e.type === 'pointercancel') return;
+      /* toque/clique sem arrastar */
+      var onImg = e.target === img;
+      var now = Date.now();
+      if (onImg && now - lastTap < 350) { lastTap = 0; toggle(e.clientX, e.clientY); }
+      else { lastTap = now; if (!onImg) close(); }
+    }
+    box.addEventListener('pointerup', up);
+    box.addEventListener('pointercancel', up);
+  });
+})();
+</script>

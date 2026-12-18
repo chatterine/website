@@ -45,7 +45,9 @@
           {{ range $i, $p := $items }}
           <tr>
             <td class="m-num">{{ printf "%02d" (add $i 1) }}</td>
-            <td class="m-cart">{{ with ($p.Params.cart | default $p.Params.box) }}<a class="zoomable morgue-zoom" href="{{ . | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}"><img src="{{ . | absURL }}" alt="{{ $p.Title }}" loading="lazy"></a>{{ end }}</td>
+            {{/* Miniatura leve (arquivo "<nome>_thumb.webp" ao lado da imagem). Clicar abre a imagem original em tamanho cheio.
+                 Se a miniatura não existir, usa a imagem original. */}}
+            <td class="m-cart">{{ with ($p.Params.cart | default $p.Params.box) }}{{ $full := . }}{{ $thumb := printf "%s_thumb.webp" (strings.TrimSuffix (path.Ext $full) $full) }}{{ if not (fileExists (printf "static%s" $thumb)) }}{{ $thumb = $full }}{{ end }}<a class="zoomable morgue-zoom" href="{{ $full | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}"><img src="{{ $thumb | absURL }}" alt="{{ $p.Title }}" loading="lazy" decoding="async"></a>{{ end }}</td>
             <td class="m-title">{{ $p.Title }}</td>
             <td>{{ $p.Params.console | default "??" }}</td>
             <td class="m-orig">{{ $p.Params.original | default "??" }}</td>
@@ -87,6 +89,39 @@
           </li>
         {{ end }}
     </ul>
+    {{ end }}
+  {{ end }}
+
+  {{/* Quadrinhos (tabela no fim da página). Cada pasta de content/quadrinhos/ com um _index.md vira uma linha.
+       Os dados vêm do _index.md do quadrinho: title, original_title e as tiras (arquivos .md da pasta). */}}
+  {{ with site.GetPage "/quadrinhos" }}
+    {{ with .Sections.ByTitle }}
+    <h2 class="gallery-section-title">{{ i18n "projectsComics" }}</h2>
+    <div class="morgue-wrap">
+      <table class="morgue">
+        <thead>
+          <tr>
+            <th class="m-num">#</th>
+            <th>{{ i18n "comicsColName" }}</th>
+            <th>{{ i18n "morgueOriginal" }}</th>
+            <th>{{ i18n "comicsColStrips" }}</th>
+            <th>{{ i18n "comicsColLatest" }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $i, $c := . }}
+          {{ $sorted := sort $c.RegularPages "Params.number" "desc" }}
+          <tr>
+            <td class="m-num">{{ printf "%02d" (add $i 1) }}</td>
+            <td class="m-title"><a href="{{ $c.RelPermalink }}">{{ $c.Title }}</a></td>
+            <td class="m-orig">{{ $c.Params.original_title | default "??" }}</td>
+            <td>{{ len $c.RegularPages }}</td>
+            <td>{{ with $sorted }}{{ $l := index . 0 }}<a href="{{ $l.RelPermalink }}">#{{ $l.Params.number }}</a> ({{ time.Format (i18n "comicDateFormat") $l.Date }}){{ else }}??{{ end }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
     {{ end }}
   {{ end }}
 </div>

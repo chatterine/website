@@ -1,0 +1,452 @@
+/* ==========================================================================
+   QUADRINHOS (Mox e futuros)
+   Carregado por layouts/partials/head.html, depois do CSS principal.
+   Reaproveita o visual do site: azul-marinho + ciano (botões e tabelas),
+   links dourados (.gold-links) e títulos rosados.
+   Quer mudar algo? As cores principais estão repetidas abaixo; procure por
+   #c8f4fc (ciano), #14199c (azul do botão) e #12306a (linhas da tabela).
+   ========================================================================== */
+
+.comic-back {
+  margin: 0 0 1em;
+}
+
+.comic-page h1 {
+  margin-top: 0;
+}
+
+.comic-h2 {
+  margin: 1.6em 0 0.6em;
+}
+
+/* descrição do quadrinho (Disclaimer etc.) alinhada à esquerda */
+.comic-page .comic-desc,
+.comic-page .comic-desc p {
+  text-align: left;
+}
+
+.comic-tagline {
+  margin: 0 0 1.2em;
+  font-size: 1.1em;
+  color: #c8f4fc;
+}
+
+.comic-desc,
+.comic-blurb {
+  margin: 0 0 1.4em;
+}
+
+.comic-date,
+.comic-meta {
+  color: #c8f4fc;
+}
+
+/* ---------------------------------------------------------------------------
+   BOTÕES  <<  <  >  >>
+   Mesmo degradê preto/azul do botão DOWNLOAD e da barra de navegação.
+   --------------------------------------------------------------------------- */
+.comic-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 1em 0;
+}
+
+.comic-page a.comic-btn,
+.comic-page a.comic-btn:visited,
+.comic-page a.comic-btn:hover,
+.comic-page a.comic-btn:focus,
+.comic-page a.comic-btn:active,
+.comic-page .comic-btn {
+  display: inline-block;
+  min-width: 3.4em;
+  box-sizing: border-box;
+  padding: 0.3em 0.9em;
+  font-family: var(--heading-font);
+  font-weight: normal;
+  font-size: 1.5em;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-align: center;
+  /* o site sublinha todo link com !important; os botões não devem ter sublinhado */
+  text-decoration: none !important;
+  color: #c8f4fc;
+  text-shadow: 0 2px 0 #0e4d5c;
+  background: linear-gradient(to bottom, #000000 0%, #000000 40%, #14199c 40%, #14199c 60%, #000000 60%, #000000 100%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  filter: none;
+  border: 2px solid #c8f4fc;
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 #020d11, inset 0 -2px 0 #020d11, 0 0 10px rgba(200, 244, 252, 0.25);
+  cursor: pointer;
+}
+
+.comic-page a.comic-btn:hover,
+.comic-page a.comic-btn:focus-visible {
+  background: #14199c;
+  color: #ffffff;
+  text-shadow: 0 2px 0 #000000;
+  outline: none;
+  text-decoration: none !important;
+}
+
+.comic-page a.comic-btn:active {
+  transform: translateY(2px);
+}
+
+/* botão sem destino (ex.: "<" no primeiro quadrinho): apagado */
+.comic-page .comic-btn.is-disabled {
+  cursor: not-allowed;
+  color: #6c929c;
+  text-shadow: 0 2px 0 #06222a;
+  border-color: #3f6670;
+  background: linear-gradient(to bottom, #000000 0%, #000000 40%, #0b0e4a 40%, #0b0e4a 60%, #000000 60%, #000000 100%);
+  box-shadow: inset 0 2px 0 #020d11, inset 0 -2px 0 #020d11;
+}
+
+/* ---------------------------------------------------------------------------
+   A IMAGEM DO QUADRINHO
+   --------------------------------------------------------------------------- */
+.comic-panel {
+  margin: 1em 0;
+  text-align: center;
+}
+
+.comic-panel a.comic-zoom {
+  display: inline-block;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.comic-panel .comic-img {
+  max-width: 100%;
+  height: auto;
+  /* O site deixa todas as imagens "pixeladas". Para um desenho comum, o normal (auto)
+     fica melhor ao reduzir. Se o seu quadrinho for pixel art, troque por: pixelated */
+  image-rendering: auto;
+  border: 2px solid #c8f4fc;
+  box-shadow: inset 0 0 0 2px #020d11, 0 0 14px rgba(200, 244, 252, 0.2);
+  background: #000;
+}
+
+/* sem imagem ainda: caixa tracejada avisando */
+.comic-panel.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  border: 2px dashed #3f6670;
+  color: #6c929c;
+}
+
+.comic-panel.is-empty p {
+  margin: 0;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   TÍTULO, RECADINHO E LINK DO ORIGINAL (página de um quadrinho)
+   --------------------------------------------------------------------------- */
+.comic-text {
+  margin: 0 0 1.2em;
+}
+
+.comic-title {
+  margin: 0 0 0.2em;
+  text-align: center;
+}
+
+.comic-meta {
+  margin: 0 0 1em;
+  text-align: center;
+}
+
+.comic-strip .comic-blurb {
+  text-align: justify;
+}
+
+.comic-original {
+  margin: 1em 0 0;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   PERSONAGENS
+   --------------------------------------------------------------------------- */
+.comic-characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.comic-char {
+  display: flex;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #000;
+  border: 2px solid #c8f4fc;
+  box-shadow: inset 0 0 0 2px #020d11;
+}
+
+.comic-char-link {
+  flex: 0 0 120px;
+  width: 120px;
+  align-self: flex-start;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+/* imagem inteira, sem cortar: a largura é fixa e a altura acompanha a proporção */
+.comic-char-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+  border: 1px solid #12306a;
+}
+
+.comic-char-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.comic-char-name {
+  margin: 0 0 0.3em;
+}
+
+.comic-char-facts {
+  margin: 0;
+  color: #c8f4fc;
+}
+
+.comic-char-facts div {
+  margin: 0;
+}
+
+.comic-char-facts dt,
+.comic-char-facts dd {
+  display: inline;
+  margin: 0;
+}
+
+.comic-char-facts dt {
+  font-family: var(--heading-font);
+  letter-spacing: 0.04em;
+  color: var(--gold-deep, #f2d246);
+}
+
+.comic-char-desc {
+  margin-top: 0.5em;
+  color: #c8f4fc;
+}
+
+.comic-char-desc p {
+  margin: 0.4em 0 0;
+}
+
+/* ---------------------------------------------------------------------------
+   LISTA DE TODOS OS QUADRINHOS (mesma aparência da tabela de projetos)
+   --------------------------------------------------------------------------- */
+.comic-latest {
+  margin: 0 0 1em;
+}
+
+.comic-archive-wrap {
+  overflow-x: auto;
+  border: 2px solid #c8f4fc;
+  box-shadow: inset 0 0 0 2px #020d11;
+  background: #000;
+}
+
+.comic-archive {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: #c8f4fc;
+}
+
+.comic-archive th,
+.comic-archive td {
+  padding: 6px 12px;
+  text-align: left;
+  vertical-align: middle;
+  border: 0;
+  border-top: 1px solid #12306a;
+}
+
+.comic-archive th {
+  font-family: var(--heading-font);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: #c8f4fc;
+  text-shadow: 0 2px 0 #0e4d5c;
+  border-top: 0;
+  border-bottom: 2px solid #c8f4fc;
+  background: linear-gradient(to bottom, #000000 0%, #000000 40%, #14199c 40%, #14199c 60%, #000000 60%, #000000 100%);
+}
+
+.comic-archive tbody tr:nth-child(even) {
+  background: rgba(200, 244, 252, 0.06);
+}
+
+.comic-archive .c-num {
+  width: 3em;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  color: var(--gold-deep, #f2d246);
+  text-shadow: 1px 1px 0 #150b00;
+}
+
+.comic-archive .c-date {
+  width: 8em;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   PÁGINA /quadrinhos/ (lista dos quadrinhos)
+   --------------------------------------------------------------------------- */
+.comic-card {
+  margin: 0 0 1em;
+  padding: 8px 14px;
+  background: #000;
+  border: 2px solid #c8f4fc;
+  box-shadow: inset 0 0 0 2px #020d11;
+}
+
+.comic-card.has-icon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.comic-card-icon {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.comic-card-icon img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #12306a;
+}
+
+.comic-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.comic-card h2 {
+  margin: 0.2em 0;
+}
+
+.comic-card p {
+  margin: 0.2em 0;
+}
+
+.comic-card-count {
+  color: #c8f4fc;
+}
+
+@media (max-width: 600px) {
+  /* celular: os 4 botões ficam sempre na mesma linha */
+  .comic-buttons {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .comic-page a.comic-btn,
+  .comic-page .comic-btn {
+    min-width: 2.6em;
+    font-size: 1.1em;
+    padding: 0.3em 0.45em;
+  }
+  .comic-char {
+    flex-direction: column;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   NOVIDADES NA PÁGINA INICIAL:  * DATA: texto
+   A data fica em negrito rosa; o primeiro parágrafo da novidade continua na mesma linha.
+   --------------------------------------------------------------------------- */
+.home-news {
+  margin: 0 0 1em;
+}
+
+.home-news li {
+  margin: 0 0 0.6em;
+}
+
+/* mesmo estilo dos títulos (degradê rosa/vermelho com contorno escuro) */
+.home-news .news-date-inline {
+  font-family: var(--heading-font);
+  font-weight: normal; /* sem negrito falso: ele fazia a letra passar da área do degradê */
+  padding-right: 0.15em;
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+.home-news li > p:first-of-type {
+  display: inline;
+  margin: 0;
+}
+/* ---------------------------------------------------------------------------
+   DESEMPENHO DA PÁGINA DE PROJETOS
+   - miniaturas do "Necrotério": sem filtro drop-shadow (pesado de redesenhar); usa sombra simples
+   - chuva de bolinhas verdes parada só nesta página (a animação do fundo é redesenhada a cada
+     quadro e deixava a rolagem pesada). Para voltar a animar aqui, apague a regra do body::before.
+   --------------------------------------------------------------------------- */
+.projects-page .morgue .m-cart img {
+  filter: none;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.7);
+}
+
+body:has(.projects-page)::before {
+  animation: none;
+}
+
+/* ---------------------------------------------------------------------------
+   TABELAS LEVES (principal causa da lentidão)
+   O tema aplica a TODA célula de tabela ("main td") um degradê recortado no texto + um filtro
+   com 8 sombras empilhadas. Numa tabela grande isso significa centenas de filtros que o navegador
+   redesenha a cada rolagem (e ainda por cima sobre as miniaturas). Aqui as células das tabelas do
+   site usam cor sólida + text-shadow simples, com quase o mesmo visual e sem filtro.
+   --------------------------------------------------------------------------- */
+.projects-page .morgue td,
+.team-page .morgue td,
+.comic-archive td {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #d6f6fd;
+  filter: none;
+  text-shadow: 1px 0 0 #08252d, -1px 0 0 #08252d, 0 1px 0 #08252d, 0 -1px 0 #08252d, 1px 1px 0 #020d11;
+}
+
+.projects-page .morgue td.m-title {
+  color: #d6f6fd;
+}
+
+.projects-page .morgue td.m-num {
+  color: var(--gold-deep);
+}
+
+.projects-page .morgue td.m-cart {
+  text-shadow: none;
+}
+
+/* links dentro das tabelas já têm o próprio degradê dourado + filtro; o text-shadow herdado da célula
+   cobria o degradê e escurecia o nome */
+.projects-page .morgue td a,
+.team-page .morgue td a,
+.comic-archive td a {
+  text-shadow: none;
+}

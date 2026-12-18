@@ -1,0 +1,53 @@
+{{/* PÁGINA DE UM QUADRINHO (ex.: /quadrinhos/mox/001/). Cada quadrinho é um arquivo .md em content/quadrinhos/mox/.
+     Campos do topo do arquivo (front matter):
+       title:        título do quadrinho
+       number:       número (define a ordem e quem é "anterior" / "próximo")
+       date:         data de publicação (AAAA-MM-DD)
+       image:        imagem do quadrinho (ex.: "/images/quadrinhos/mox/001.png"; arquivos ficam em static/images/...)
+       image_alt:    texto alternativo da imagem (opcional)
+       original_url: link do quadrinho original em que este se baseia (se faltar, usa o do _index.md)
+     O texto (Markdown) depois do "---" é o recadinho que aparece embaixo do título. */}}
+{{ define "main" }}
+{{- $section := .CurrentSection -}}
+{{- $strips := sort $section.RegularPages "Params.number" "asc" -}}
+{{- $idx := 0 -}}
+{{- range $i, $p := $strips }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end -}}
+{{- $lastIdx := sub (len $strips) 1 -}}
+{{- $first := "" }}{{ $prev := "" }}{{ $next := "" }}{{ $last := "" -}}
+{{- if gt $idx 0 }}{{ $first = index $strips 0 }}{{ $prev = index $strips (sub $idx 1) }}{{ end -}}
+{{- if lt $idx $lastIdx }}{{ $next = index $strips (add $idx 1) }}{{ $last = index $strips $lastIdx }}{{ end -}}
+{{- $nav := dict "first" $first "prev" $prev "info" $section "next" $next "last" $last -}}
+{{- $original := .Params.original_url | default $section.Params.original_url -}}
+
+<article class="comic-page comic-strip">
+  {{/* Título, data/número e recadinho: em cima da imagem */}}
+  <div class="comic-text gold-links">
+    <h1 class="comic-title">{{ .Title }}</h1>
+    <p class="comic-meta">#{{ .Params.number }} &middot; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "comicDateFormat") .Date }}</time></p>
+    {{ with .Content }}<div class="comic-blurb">{{ . }}</div>{{ end }}
+  </div>
+
+  {{/* Botões << < Info > >> (em cima da imagem) */}}
+  {{ partial "comic-nav.html" $nav }}
+
+  {{/* A imagem do quadrinho. Sem "image" no arquivo, aparece uma caixa avisando. */}}
+  <div class="comic-panel{{ if not .Params.image }} is-empty{{ end }}">
+    {{ with .Params.image }}
+      {{/* Clicar na imagem abre ela ampliada (veja partials/lightbox.html) */}}
+      <a class="zoomable comic-zoom" href="{{ . | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}">
+        <img class="comic-img" src="{{ . | absURL }}" alt="{{ $.Params.image_alt | default $.Title }}">
+      </a>
+    {{ else }}
+      <p>{{ i18n "comicNoImage" }}</p>
+    {{ end }}
+  </div>
+
+  {{/* Botões de novo, embaixo da imagem. Para tirar este segundo conjunto, apague a linha abaixo. */}}
+  {{ partial "comic-nav.html" $nav }}
+
+  {{/* Link do original, centralizado embaixo dos botões */}}
+  {{ with $original }}
+  <p class="comic-original gold-links"><a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "comicOriginal" }}</a></p>
+  {{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,108 @@
+{{/* PÁGINA PRINCIPAL DE UM QUADRINHO (ex.: /quadrinhos/mox/).
+     O que aparece aqui vem de content/quadrinhos/<nome>/_index.md:
+       - o texto (Markdown) depois do "---" do topo  = descrição do quadrinho
+       - characters:                                 = ficha de cada personagem
+       - original_url:                               = link do quadrinho original (opcional)
+     Cada quadrinho (tira) é um arquivo .md na mesma pasta, ordenado pelo campo "number". */}}
+{{ define "main" }}
+{{- /* A tabela mostra do último para o primeiro. Para inverter, troque "desc" por "asc". */ -}}
+{{- $order := "desc" -}}
+{{- $strips := sort .RegularPages "Params.number" "asc" -}}
+{{- $table := sort .RegularPages "Params.number" $order -}}
+
+<div class="comic-page comic-info">
+  <p class="comic-back gold-links"><a href="{{ "quadrinhos/" | relLangURL }}">{{ i18n "comicBackAll" | safeHTML }}</a></p>
+
+  <h1>{{ .Title }}</h1>
+
+  {{/* Frase curta ("description" do _index.md), logo abaixo do título */}}
+  {{ with .Params.description }}<p class="comic-tagline">{{ . }}</p>{{ end }}
+
+  {{/* ---------- Descrição (texto do _index.md) ---------- */}}
+  {{ with .Content }}
+  <section class="comic-desc gold-links">
+    {{ . }}
+  </section>
+  {{ end }}
+
+  {{ with .Params.original_url }}
+  <p class="comic-original-site gold-links">{{ i18n "comicOriginalSite" }} <a href="{{ . }}" target="_blank" rel="noopener">{{ $.Params.original_title | default . }}</a></p>
+  {{ end }}
+
+  {{/* Link para o quadrinho mais recente, depois da descrição */}}
+  {{ with $strips }}
+    {{ $latest := index . (sub (len .) 1) }}
+    <p class="comic-latest gold-links">
+      {{ i18n "comicLatest" }}
+      <a href="{{ $latest.RelPermalink }}">#{{ $latest.Params.number }} &ndash; {{ $latest.Title }}</a>
+      <span class="comic-date">({{ time.Format (i18n "comicDateFormat") $latest.Date }})</span>
+    </p>
+  {{ end }}
+
+{{ with .Params.characters }}
+  <h2 class="comic-h2">{{ i18n "comicCharacters" }}</h2>
+  <div class="comic-characters">
+    {{ range . }}
+      {{ $character := . }}
+      <article class="comic-char">
+        {{ with $character.image }}
+          {{/* Imagem inteira (sem corte); clicar abre ampliada (veja partials/lightbox.html) */}}
+          <a class="zoomable comic-char-link" href="{{ . | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}">
+            <img class="comic-char-img"
+                 src="{{ . | absURL }}"
+                 alt="{{ $character.name }}"
+                 loading="lazy">
+          </a>
+        {{ end }}
+
+        <div class="comic-char-body">
+          <h3 class="comic-char-name">{{ $character.name }}</h3>
+          <dl class="comic-char-facts">
+            {{ with $character.role }}<div><dt>{{ i18n "charRole" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+            {{ with $character.age }}<div><dt>{{ i18n "charAge" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+            {{ with $character.species }}<div><dt>{{ i18n "charSpecies" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+            {{ range $character.extra }}
+              {{ if .value }}
+                <div><dt>{{ .label }}:</dt> <dd>{{ .value }}</dd></div>
+              {{ end }}
+            {{ end }}
+          </dl>
+          {{ with $character.description }}
+            <div class="comic-char-desc">{{ . | markdownify }}</div>
+          {{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+{{ end }}
+
+
+  {{/* ---------- Último quadrinho + lista de todos ---------- */}}
+  <h2 class="comic-h2">{{ i18n "comicStrips" }}</h2>
+  {{ if $strips }}
+
+    <div class="comic-archive-wrap gold-links">
+      <table class="comic-archive">
+        <thead>
+          <tr>
+            <th class="c-num">{{ i18n "comicColNumber" }}</th>
+            <th>{{ i18n "comicColTitle" }}</th>
+            <th class="c-date">{{ i18n "comicColDate" }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $table }}
+          <tr>
+            <td class="c-num">{{ .Params.number }}</td>
+            <td class="c-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+            <td class="c-date">{{ time.Format (i18n "comicDateFormat") .Date }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  {{ else }}
+    <p>{{ i18n "comicNoStrips" }}</p>
+  {{ end }}
+</div>
+{{ end }}

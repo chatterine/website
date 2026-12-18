@@ -1,0 +1,14 @@
+{{/* Devolve a página do quadrinho (tira) mais recente de todos os webcomics, ou "" se não houver nenhum.
+     Em cada webcomic vale o maior "number"; entre webcomics diferentes vale a data mais nova.
+     Usado pelo link "Quadrinhos" do menu. */}}
+{{- $best := "" -}}
+{{- with site.GetPage "/quadrinhos" -}}
+  {{- range .Sections -}}
+    {{- $sorted := sort .RegularPages "Params.number" "desc" -}}
+    {{- with $sorted -}}
+      {{- $cand := index . 0 -}}
+      {{- if or (not $best) (gt $cand.Date.Unix $best.Date.Unix) -}}{{- $best = $cand -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $best -}}

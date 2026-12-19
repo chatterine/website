@@ -6,7 +6,7 @@
        image:        imagem do quadrinho (ex.: "/images/quadrinhos/mox/001.png"; arquivos ficam em static/images/...)
        image_alt:    texto alternativo da imagem (opcional)
        original_url: link do quadrinho original em que este se baseia (se faltar, usa o do _index.md)
-     O texto (Markdown) depois do "---" é o recadinho que aparece embaixo do título. */}}
+     O texto (Markdown) depois do "---" é o recadinho que aparece embaixo do quadrinho. */}}
 {{ define "main" }}
 {{- $section := .CurrentSection -}}
 {{- $strips := sort $section.RegularPages "Params.number" "asc" -}}
@@ -20,11 +20,10 @@
 {{- $original := .Params.original_url | default $section.Params.original_url -}}
 
 <article class="comic-page comic-strip">
-  {{/* Título, data/número e recadinho: em cima da imagem */}}
+  {{/* Título e data/número: em cima da imagem (o recadinho fica embaixo, veja mais abaixo) */}}
   <div class="comic-text gold-links">
     <h1 class="comic-title">{{ .Title }}</h1>
     <p class="comic-meta">#{{ .Params.number }} &middot; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "comicDateFormat") .Date }}</time></p>
-    {{ with .Content }}<div class="comic-blurb">{{ . }}</div>{{ end }}
   </div>
 
   {{/* Botões << < Info > >> (em cima da imagem) */}}
@@ -45,7 +44,15 @@
   {{/* Botões de novo, embaixo da imagem. Para tirar este segundo conjunto, apague a linha abaixo. */}}
   {{ partial "comic-nav.html" $nav }}
 
-  {{/* Link do original, centralizado embaixo dos botões */}}
+  {{/* Recadinho (texto do arquivo .md): embaixo do quadrinho, depois dos botões.
+       Para voltar para cima da imagem, mova este bloco de volta para dentro da div "comic-text" lá em cima. */}}
+  {{ with .Content }}
+  <div class="comic-text comic-text-below gold-links">
+    <div class="comic-blurb">{{ . }}</div>
+  </div>
+  {{ end }}
+
+  {{/* Link do original, centralizado embaixo do recadinho */}}
   {{ with $original }}
   <p class="comic-original gold-links"><a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "comicOriginal" }}</a></p>
   {{ end }}

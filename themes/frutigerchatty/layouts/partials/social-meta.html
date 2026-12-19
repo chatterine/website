@@ -31,14 +31,25 @@
 
 {{- $img := "images/social-card.png" -}}
 {{- $big := true -}}
+{{- $comic := false -}}
 {{- with .Params.social_image -}}
   {{- $img = strings.TrimPrefix "/" . -}}
 {{- else -}}
+  {{- with .Params.image -}}
+    {{- /* Páginas de quadrinho (content/quadrinhos/...): usa a imagem da própria página do quadrinho */ -}}
+    {{- if and $.IsPage (eq $.Section "quadrinhos") (not (hasSuffix (lower .) ".avif")) -}}
+      {{- $img = strings.TrimPrefix "/" . -}}
+      {{- $big = false -}}
+      {{- $comic = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $comic -}}
   {{- with .Params.box -}}
     {{- if not (hasSuffix (lower .) ".avif") -}}
       {{- $img = strings.TrimPrefix "/" . -}}
       {{- $big = false -}}
     {{- end -}}
+  {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- $imgURL := absURL $img -}}
@@ -59,9 +70,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   {{- end }}
-  <meta property="og:image:alt" content="{{ $title }}">
+  <meta property="og:image:alt" content="{{ if $comic }}{{ .Params.image_alt | default .Title }}{{ else }}{{ $title }}{{ end }}">
 
-  <meta name="twitter:card" content="{{ if $big }}summary_large_image{{ else }}summary{{ end }}">
+  <meta name="twitter:card" content="{{ if or $big $comic }}summary_large_image{{ else }}summary{{ end }}">
   <meta name="twitter:title" content="{{ $title }}">
   <meta name="twitter:description" content="{{ $desc }}">
   <meta name="twitter:image" content="{{ $imgURL }}">

@@ -2793,3 +2793,50 @@ body:has(.projects-page) .lightbox img {
   padding-top: 0.7em;
   border-top: 2px solid var(--gold-mid);
 }
+
+/* Individual comic pages have no footer: drop the empty footer row so the
+   content window fills the screen (same idea as the project pages). */
+@media (min-width: 801px) {
+  .layout.no-footer:has(.left-sidebar):has(.right-sidebar) {
+    grid-template-areas:
+      "header header header"
+      "leftSidebar main rightSidebar";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .layout.no-footer:has(.left-sidebar):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "leftSidebar main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .layout.no-footer:has(.right-sidebar):not(:has(.left-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "main rightSidebar";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .layout.no-footer:not(:has(.left-sidebar)):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header"
+      "main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .layout.no-footer {
+    grid-template:
+      "header" auto
+      "main" auto / minmax(0, 1fr);
+  }
+
+  .layout.no-footer:has(.project-info) {
+    grid-template:
+      "header" auto
+      "leftSidebar" auto
+      "main" auto / minmax(0, 1fr);
+  }
+}

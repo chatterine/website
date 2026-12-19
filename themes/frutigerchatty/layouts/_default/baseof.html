@@ -2,7 +2,9 @@
 <html>
   {{- partial "head.html" . -}}
   <body>
-    <div class="layout">
+    {{- /* Sem rodapé: seção de projetos e páginas individuais de quadrinhos */ -}}
+    {{- $noFooter := or (eq .Section "projects") (and .IsPage (eq .Section "quadrinhos")) -}}
+    <div class="layout{{ if $noFooter }} no-footer{{ end }}">
       {{- partial "header.html" . -}}
       <!-- LEFT SIDEBAR START -->
       {{- block "left-sidebar" . }}{{- end }}
@@ -11,7 +13,7 @@
       <main id="content">
       {{- block "main" . }}{{- end }}
       </main>
-      {{- if ne .Section "projects" }}{{ partial "footer.html" . }}{{ end -}}
+      {{- if not $noFooter }}{{ partial "footer.html" . }}{{ end -}}
     </div>
     {{- partial "lightbox.html" . -}}
   </body>

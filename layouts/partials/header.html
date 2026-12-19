@@ -29,6 +29,11 @@
               {{ with sort .RegularPages "Params.number" "desc" }}{{ $target = index . 0 }}{{ end }}
               <li><a href="{{ $target.RelPermalink }}">Mox</a></li>
             {{ end }}
+            {{ with site.GetPage "/quadrinhos/translatordude" }}
+              {{ $target := . }}
+              {{ with sort .RegularPages "Params.number" "desc" }}{{ $target = index . 0 }}{{ end }}
+              <li><a href="{{ $target.RelPermalink }}">Bróder da Tradução</a></li>
+            {{ end }}
           </ul>
         </li>
         <li>

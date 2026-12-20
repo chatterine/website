@@ -2,8 +2,9 @@
 <html>
   {{- partial "head.html" . -}}
   <body>
-    {{- /* Sem rodapé: seção de projetos e páginas individuais de quadrinhos */ -}}
-    {{- $noFooter := or (eq .Section "projects") (and .IsPage (eq .Section "quadrinhos")) -}}
+    {{- /* Sem rodapé: seção de projetos e páginas individuais de quadrinhos (menos as do xkcd, que têm rodapé) */ -}}
+    {{- $xkcd := in .RelPermalink "/quadrinhos/xkcd/" -}}
+    {{- $noFooter := or (eq .Section "projects") (and .IsPage (eq .Section "quadrinhos") (not $xkcd)) -}}
     <div class="layout{{ if $noFooter }} no-footer{{ end }}">
       {{- partial "header.html" . -}}
       <!-- LEFT SIDEBAR START -->

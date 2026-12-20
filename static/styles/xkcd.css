@@ -1,0 +1,871 @@
+/* ==========================================================
+   TEMA xkcd — só é carregado nas páginas de /quadrinhos/xkcd/
+   (veja layouts/partials/head.html). Vem DEPOIS do CSS do tema
+   e do quadrinhos.css, então sobrescreve o visual do site.
+
+   O layout copia o xkcd.com ao pixel (medidas tiradas do CSS original):
+     body ................... 780px de largura, centralizado, margem de 8px em cima
+     #topContainer .......... 2 caixas lado a lado: menu (200px + borda) e logo (572px + borda),
+                              4px entre elas, 226px de altura
+     #middleContainer ....... caixa de 780px + borda, padding 10px 0, 5px de distância das outras
+     #bottom ................ caixa de 750px + padding 15px + borda, padding-top/bottom 25px
+     fonte .................. Lucida/Helvetica 16px, peso 500, VERSALETE, centralizada
+     links .................. #96A8C8, negrito (800), sem sublinhado
+     caixas ................. fundo branco, borda 1.5px #071419, cantos de 12px
+     botões ................. #6E7B91, borda 1.5px #333, versalete
+
+   O CSS do tema pai usa texto com gradiente + sombras (filter /
+   text-shadow / background-clip:text). O bloco "RESET" abaixo
+   desliga tudo isso nas páginas xkcd.
+   ========================================================== */
+
+:root {
+  --x-page: #96A8C8;   /* fundo do xkcd.com */
+  --x-ink: #000000;    /* texto do xkcd.com (preto) */
+  --x-muted: #54595d;
+  --x-frame: #071419;  /* borda das caixas do xkcd.com */
+  --x-xlink: #96A8C8;  /* cor dos links do xkcd.com */
+  --x-dark: #282B30;   /* links do menu do xkcd.com */
+  --x-border: #a2a9b1;
+  --x-link: #0645ad;
+  --x-visited: #0b0080;
+  --x-btn: #6E7B91;
+  --x-btn-border: #333333;
+  --x-serif: 'Linux Libertine', 'Georgia', 'Times', 'Source Serif Pro', serif;
+  --x-sans: sans-serif;
+  --x-xfont: Lucida, Helvetica, sans-serif;  /* a fonte de TUDO no xkcd.com */
+
+  /* variáveis do tema do site, trocadas pelas do xkcd */
+  --background-color: var(--x-page);
+  --content-background-color: #ffffff;
+  --sidebar-background-color: #ffffff;
+  --text-color: var(--x-ink);
+  --sidebar-text-color: var(--x-ink);
+  --link-color: var(--x-link);
+  --link-color-visited: var(--x-visited);
+  --link-color-hover: var(--x-link);
+  --font: var(--x-xfont);
+  --heading-font: var(--x-serif);
+  --font-size: 16px;
+  --border: 1px solid var(--x-border);
+}
+
+/* ---------- RESET: desliga gradientes, sombras e efeitos do tema pai ---------- */
+html body :is(header, main, footer, aside),
+html body :is(header, main, footer, aside) * {
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  text-decoration-color: currentColor;
+  /* o tema desliga o versalete sintetizado (font-synthesis) e o suavizado das letras; o xkcd.com usa os padrões */
+  font-synthesis: weight style small-caps !important;
+  -webkit-font-smoothing: auto !important;
+}
+
+/* elementos de texto: sem o fundo em gradiente (era usado para pintar as letras) */
+html body main :is(h1, h2, h3, h4, h5, h6, p, a, li, span, time, dt, dd, summary),
+html body :is(header, footer) :is(a, strong, span, li, p) {
+  background-image: none !important;
+}
+
+/* bolinhas verdes caindo do tema pai */
+html body::before {
+  display: none !important;
+}
+
+/* ---------- página = <body> do xkcd.com ----------
+   xkcd.com: body com 780px, centralizado, margem padrão de 8px em cima.
+   A PÁGINA rola (o tema pai trava o body e rola só o <main>). */
+html,
+body {
+  background: var(--x-page);
+  color: var(--x-ink);
+  font-family: var(--x-xfont);
+  font-size: 16px;
+  font-weight: 500;
+  font-variant: small-caps;
+  line-height: normal;
+  scrollbar-color: #a2a9b1 #f6f6f6;
+  -webkit-font-smoothing: auto;
+}
+
+html body {
+  display: block;
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html body .layout {
+  display: block;            /* o tema usa grid; o xkcd.com é uma pilha de caixas */
+  width: 780px;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 8px 0 0;          /* margem de 8px do body; embaixo não sobra nada, como no xkcd.com */
+  gap: 0;
+  background: transparent;
+}
+
+::selection {
+  background: #3366cc;
+  color: #ffffff;
+}
+
+/* Links como no xkcd.com: #96A8C8, negrito (800), versalete, sem sublinhado;
+   sublinhado só ao passar o mouse. Visitados ficam iguais.
+   !important: o tema pai deixa links .gold-links com texto transparente (gradiente). */
+html body :is(main, footer, aside) a:is(:link, :visited) {
+  color: var(--x-xlink) !important;
+  font-family: var(--x-xfont);
+  font-weight: 800;
+  font-variant: small-caps;
+  text-decoration: none !important;   /* o tema pai força sublinhado em todo link */
+}
+
+html body :is(main, footer, aside) a:is(:hover, :focus) {
+  color: var(--x-xlink) !important;
+  background-color: transparent;
+  text-decoration: underline !important;
+}
+
+/* ---------- topo = #topContainer do xkcd.com ----------
+   Duas caixas de 226px de altura, lado a lado, com 4px entre elas:
+     esquerda = #topLeft/#bgLeft: 200px + borda, menu em LISTA VERTICAL (links de 21px, negrito, #282B30)
+     direita  = #topRight/#bgRight: 572px + borda, o logo
+   O HTML não muda: o menu já é a <ul> e o logo é o <a class="navbar-logo">; só trocamos a ordem. */
+html body header {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  background: transparent;
+  overflow: visible;
+}
+
+html body header nav.banner-navbar {
+  background: transparent;
+  border: 0;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+
+html body header .banner-navbar-inner {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  width: 780px;
+}
+
+/* menu vertical (caixa da esquerda) */
+html body header nav.banner-navbar > .banner-navbar-inner > ul {
+  order: 0;
+  display: block;
+  position: static;
+  flex: 0 0 202px;
+  box-sizing: border-box;
+  width: 202px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 16px 16px 56px;   /* 17px do #topLeft + 40px de recuo da <ul>, menos 1px de borda */
+  /* ALTURA: no xkcd.com a caixa é definida pelos 8 itens do menu (8 linhas + 17px de cima e de baixo).
+     Aqui o menu tem menos itens, então reservamos 8 linhas da MESMA fonte (1lh = altura da linha),
+     e a altura acompanha a fonte do computador de cada pessoa, igual ao original. */
+  font-size: 21px;
+  font-weight: 800;
+  font-variant: small-caps;
+  line-height: normal;
+  min-height: 226px;                          /* para navegadores sem a unidade lh */
+  min-height: calc(8lh + 34px);
+  overflow: visible;              /* o submenu abre para fora da caixa */
+  background: #ffffff;
+  border: 1.5px solid var(--x-frame);
+  border-radius: 12px !important;
+  list-style: none;
+  text-align: left;
+  scrollbar-color: auto;
+}
+
+html body header nav.banner-navbar > .banner-navbar-inner > ul > li {
+  display: block;
+  position: relative;             /* âncora do submenu */
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+html body header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+html body header nav.banner-navbar > .banner-navbar-inner > ul > li > strong {
+  display: inline;
+  padding: 0;
+  color: var(--x-dark);
+  font-family: var(--x-xfont);
+  font-size: 21px;
+  font-weight: 800;
+  font-variant: small-caps;
+  line-height: normal;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+
+html body header nav.banner-navbar > .banner-navbar-inner > ul > li > a:hover,
+html body header nav.banner-navbar > .banner-navbar-inner > ul > li > a:focus,
+html body header nav.banner-navbar > .banner-navbar-inner > ul > li:hover > strong,
+html body header nav.banner-navbar > .banner-navbar-inner > ul > li:focus-within > strong {
+  background: transparent;
+  color: var(--x-dark);
+  text-decoration: underline !important;
+}
+
+/* submenus abrem para a direita (a lista agora é vertical) */
+html body header nav.banner-navbar ul ul {
+  top: -1px;
+  left: 100%;
+  right: auto;
+  min-width: 190px;
+  margin: 0;
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 1.5px solid var(--x-frame);
+  border-radius: 12px !important;
+  box-shadow: none;
+}
+
+html body header nav.banner-navbar ul ul li a {
+  display: block;
+  padding: 0;
+  color: var(--x-dark);
+  font-family: var(--x-xfont);
+  font-size: 18px;
+  font-weight: 800;
+  font-variant: small-caps;
+  line-height: 1.8;
+  text-decoration: none !important;
+}
+
+html body header nav.banner-navbar ul ul li a:hover,
+html body header nav.banner-navbar ul ul li a:focus {
+  background: transparent;
+  color: var(--x-dark);
+  text-decoration: underline !important;
+}
+
+/* logo (caixa da direita). Fica 14px abaixo e 14px à direita da borda de cima/esquerda,
+   como o logo do xkcd.com; o xkcd.com tem 83px de altura e aqui a largura segue a imagem. */
+html body header .navbar-logo,
+html body header .navbar-logo:hover,
+html body header .navbar-logo:focus {
+  order: 1;
+  flex: 0 0 574px;
+  box-sizing: border-box;
+  width: 574px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 14px 13px;
+  background: #ffffff;
+  border: 1.5px solid var(--x-frame);
+  border-radius: 12px !important;
+}
+
+html body header .navbar-logo img {
+  display: block;
+  height: 83px;
+  max-width: 100%;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+/* ---------- caixa de conteúdo = #middleContainer do xkcd.com ----------
+   780px de conteúdo + 1.5px de borda de cada lado, padding 10px 0, 5px de distância das caixas vizinhas. */
+html body main {
+  box-sizing: content-box;
+  width: 780px;
+  height: auto;
+  margin: 5px 0;
+  padding: 10px 0;
+  overflow: visible;
+  align-self: start;
+  background: #ffffff;
+  color: var(--x-ink);
+  border: 1.5px solid var(--x-frame);
+  border-image: none;
+  border-radius: 12px !important;
+  font-family: var(--x-xfont);
+  font-size: 16px;
+  font-weight: 500;
+  font-variant: small-caps;
+  line-height: normal;
+  text-align: center;
+  scrollbar-color: #a2a9b1 #f6f6f6;
+}
+
+main p,
+main li,
+main dd,
+main dt,
+main td {
+  color: var(--x-ink);
+}
+
+/* ---------- página de uma tirinha = #ctitle, .comicNav e #comic do xkcd.com ---------- */
+main article.comic-strip {
+  display: flex;                  /* só para reordenar (veja "order" abaixo); as margens já vêm somadas */
+  flex-direction: column;
+  align-items: stretch;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  border: 0;
+  box-shadow: none;
+  color: var(--x-ink);
+  font: inherit;
+  text-align: center;
+}
+
+/* o bloco do título/data some como caixa ("contents") para que o título e a data
+   virem itens separados do flex e possam ser reordenados */
+main article.comic-strip .comic-text:not(.comic-text-below) {
+  display: contents;
+}
+
+/* título = #ctitle: 21px, negrito, versalete, margem de 10px */
+html body main article.comic-strip h1.comic-title {
+  order: 0;
+  margin: 10px 10px 0;            /* o 10px de baixo já está dentro dos 16px da .comicNav, como no xkcd.com */
+  padding: 0;
+  border: 0;
+  color: var(--x-ink);
+  font-family: var(--x-xfont);
+  font-size: 21px;
+  font-weight: 800;
+  font-variant: small-caps;
+  line-height: normal;
+  text-align: center;
+}
+
+/* botões  |<  < Prev  Random/Info  Next >  >|  = ul.comicNav do xkcd.com
+   Cada botão é um <a> em linha: borda 1.5px #333, cantos de 3px, sombra "0 0 5px gray",
+   margem 0 4px, padding 1.5px 12px, fonte 16px, negrito 600, versalete.
+   AS DUAS LINHAS (em cima e embaixo da imagem) ..... fundo #6E7B91, letras brancas
+   MOUSE EM CIMA ..... fundo branco, letras #6E7B91, sem sombra (as duas linhas) */
+main article.comic-strip .comic-buttons {
+  display: block !important;
+  margin: 16px 0;                 /* margem de 1em do <ul> */
+  padding: 0;
+  font-size: 16px;
+  line-height: normal;
+  text-align: center;
+}
+
+main article.comic-strip .comic-text + .comic-buttons {
+  order: 1;
+}
+
+html body main article.comic-strip :is(a.comic-btn:is(:link, :visited), span.comic-btn) {
+  display: inline !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  width: auto !important;
+  box-sizing: content-box !important;
+  vertical-align: baseline !important;
+  transform: none !important;
+  transition: none !important;
+  margin: 0 4px !important;
+  padding: 1.5px 12px;
+  background: var(--x-btn) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1.5px solid var(--x-btn-border) !important;
+  border-radius: 3px !important;
+  box-shadow: 0 0 5px 0 gray !important;
+  font-family: var(--x-xfont) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  font-variant: small-caps !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  line-height: normal !important;
+  text-align: center;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+/* mouse em cima (ou foco), nas duas linhas: fundo branco, letras #6E7B91, sem sombra */
+html body main article.comic-strip a.comic-btn:is(:hover, :focus, :focus-visible) {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: var(--x-btn) !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+/* Tamanhos dos botões = os do xkcd.com (as duas fileiras): em linha, margem 0 4px, padding 1.5px 12px,
+   sem largura mínima (regra base acima). */
+
+/* Fileira de baixo: todos os botões brancos (letras #6E7B91), como no explain xkcd.
+   Mouse em cima: fundo cinza-azulado bem claro, sem sombra. */
+html body main article.comic-strip .comic-panel ~ .comic-buttons :is(a.comic-btn:is(:link, :visited), span.comic-btn) {
+  background: #ffffff !important;
+  color: var(--x-btn) !important;
+}
+
+html body main article.comic-strip .comic-panel ~ .comic-buttons a.comic-btn:is(:hover, :focus, :focus-visible) {
+  background: #e8ecf2 !important;
+  color: var(--x-btn) !important;
+  box-shadow: 0 0 5px 0 gray !important;
+}
+
+/* botão apagado (sem link): não reage ao mouse */
+html body main article.comic-strip span.comic-btn.is-disabled {
+  opacity: 0.4;
+  box-shadow: none !important;
+  cursor: default;
+}
+
+/* imagem = #comic: a imagem fica numa linha de texto normal (por isso sobram uns 4px
+   embaixo dela, como no xkcd.com) e os 16px de margem vêm dos botões de cima e de baixo */
+main article.comic-strip .comic-panel {
+  order: 2;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-size: 16px;
+  line-height: normal;
+  text-align: center;
+}
+
+main article.comic-strip .comic-panel.is-empty {
+  display: block;
+  min-height: 0;
+  margin: 0 13px;
+  padding: 1em;
+  border: 1px dashed var(--x-border);
+  color: var(--x-muted);
+}
+
+main article.comic-strip .comic-panel a.comic-zoom {
+  display: inline;
+  margin: 0;                      /* o tema dá margem de 4px 8px 4px 0 aos links de imagem */
+  padding: 0;
+  vertical-align: baseline;
+  line-height: normal;
+  cursor: zoom-in;
+}
+
+main article.comic-strip .comic-img {
+  display: inline;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  image-rendering: auto;
+  vertical-align: baseline;
+}
+
+/* o segundo conjunto de botões (embaixo da imagem e do texto do título, como no explain xkcd) */
+main article.comic-strip .comic-panel ~ .comic-buttons {
+  order: 5;
+}
+
+/* Abaixo da imagem, no lugar do "Permanent link to this comic" / "Image URL" do xkcd.com:
+   uma linha em branco (o <br>) e depois duas linhas de 18px, centralizadas:
+   número e data, e o link do original. */
+html body main article.comic-strip .comic-meta {
+  order: 7;
+  margin: 18px 0 0;               /* o <br> do xkcd.com */
+  padding: 0;
+  text-align: center;
+}
+
+/* Número e data (#1 · 20/12/2026): do tamanho e do estilo do título da tirinha (21px, negrito 800, versalete,
+   mesma fonte) e na cor azul do "Original title: ..." (#3366BB, o azul do título original no explain xkcd).
+   Para usar o azul mais escuro do rótulo "Original title:" (#0645AD, o azul dos links), troque --x-orig-blue.
+   O seletor tem "#content" de propósito: assim nenhuma outra regra (do tema ou do quadrinhos.css)
+   consegue trocar a fonte do número. O número e a data usam a mesma fonte do título em tamanho cheio
+   (sem o truque do Arial Black / 0.75em que existia antes). */
+html body main#content article.comic-strip p.comic-meta {
+  --x-orig-blue: #3366BB;
+}
+
+html body main#content article.comic-strip p.comic-meta,
+html body main#content article.comic-strip p.comic-meta :is(.comic-meta-num, .comic-meta-dot, time) {
+  color: var(--x-orig-blue) !important;
+  font-family: var(--x-xfont) !important;
+  font-size: 21px !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  font-variant: small-caps !important;
+  letter-spacing: normal !important;
+  line-height: normal !important;
+  text-transform: none !important;
+}
+
+/* Transcrição, como no xkcd.ru: a caixa fica colada embaixo da imagem (antes do texto do título),
+   com 7px de distância de cada lado da borda da caixa branca (o padding de 7px do div.main do xkcd.ru),
+   sem padding por dentro, borda de 1px cinza, texto à esquerda, fonte padrão do navegador (serifada).
+   O botão ("Mostrar transcrição" / "Ocultar transcrição") é um botão comum do navegador com borda
+   de 1px #888 e padding de 2px, como o <input type=submit> do xkcd.ru, e fica embaixo da fileira de baixo. */
+html body main article.comic-strip .transcript {
+  order: 3;
+  /* Medidas tiradas do xkcd.ru (div.main: borda 1px + padding 7px; div.transcription: sem margem, sem padding):
+       esquerda/direita ... 7px entre a borda da caixa branca e a borda da transcrição (largura 766px de 780px)
+       em cima ............ 0 (a caixa encosta na imagem; veja a regra do .comic-panel logo abaixo)
+       embaixo ............ 16px até o texto do título (no xkcd.ru é a margem de 1em do div.comics_text);
+                            o .comic-text-below já tem 0.9em x 14.8px = 13.32px de margem em cima, então faltam 2.68px */
+  margin: 0 7px 2.68px;
+  padding: 0;                    /* texto colado na borda, como no xkcd.ru */
+  white-space: normal;
+  border: 1px solid grey;
+  background: transparent;
+  text-align: left;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-variant: normal;
+  line-height: normal;
+  color: #000000;
+}
+
+html body main article.comic-strip .transcript[hidden] { display: none; }
+
+/* No xkcd.ru a caixa encosta na imagem (0px). Aqui a imagem fica numa linha de texto e sobram uns 4px embaixo dela;
+   com a transcrição aberta, a imagem passa a ficar alinhada pela base da linha e esses 4px somem. */
+html body main article.comic-strip .comic-panel:has(+ .transcript:not([hidden])) .comic-img {
+  vertical-align: bottom;
+}
+
+/* Como no xkcd.ru: parágrafos com margem de 1em em cima e embaixo (16px). O xkcd.ru separa as linhas de um parágrafo
+   com <br>; aqui o markdownify deixa só um \n no texto, e "pre-line" faz cada \n virar uma quebra de linha.
+   O pre-line fica só no <p> (e não na caixa) para que os espaços e quebras de linha do template entre os <p>
+   não virem linhas em branco. */
+html body main article.comic-strip .transcript p {
+  margin: 1em 0;
+  white-space: pre-line;
+}
+
+html body main article.comic-strip .comic-transcript-toggle {
+  order: 6;
+  margin: 10px 0 0;
+  text-align: center;
+}
+
+html body main article.comic-strip .comic-transcript-toggle button {
+  appearance: auto;
+  margin: 0;
+  padding: 2px 6px;
+  border: 1px solid #888;
+  border-radius: 0;
+  background: #efefef;
+  color: #000000;
+  font-family: Arial, sans-serif;
+  font-size: 13.3333px;
+  font-weight: 400;
+  font-variant: normal;
+  line-height: normal;
+  text-shadow: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+html body main article.comic-strip .comic-transcript-toggle button:hover { background: #e5e5e5; }
+
+main article.comic-strip .comic-original {
+  order: 8;
+  margin: 0;
+  font-size: 16px;
+  line-height: normal;
+  text-align: center;
+}
+
+/* "Link para o quadrinho original: https://xkcd.com/N/" como o "Permanent link to this comic:" do xkcd.com:
+   o rótulo em letra normal da página (versalete, cor do texto) e o endereço como link. */
+html body main#content article.comic-strip p.comic-original {
+  color: var(--x-ink) !important;
+  font-family: var(--x-xfont) !important;
+  font-weight: 500 !important;
+  font-variant: small-caps !important;
+  padding: 0 1em;
+  overflow-wrap: anywhere;
+}
+
+main article.comic-strip .comic-original a {
+  font-size: inherit;
+}
+
+/* Texto do título (o texto do mouse-over do xkcd): igual ao explain xkcd, logo embaixo da imagem
+   (antes dos botões de baixo), centralizado, sem caixa, um pouco maior (120%) e em letras normais
+   (sem versalete), com o rótulo em negrito. Margens do explain xkcd: 0.9em em cima, 0.5em embaixo e
+   1.6em dos lados. */
+main article.comic-strip .comic-text-below {
+  order: 4;
+  max-width: none;
+  font-size: 14.8px;              /* explain xkcd: 14px x 88% (tabela) x 120% (texto do título) */
+  margin: 0.9em 1.6em 0.5em;
+  text-align: center;
+}
+
+main article.comic-strip .comic-blurb {
+  display: block;
+  margin: 0;
+  font-family: var(--x-sans);     /* a fonte normal do explain xkcd, não a do xkcd.com */
+  font-size: 1em;                 /* 14.8px, definido em .comic-text-below acima */
+  font-weight: 400;
+  font-variant: normal;
+  line-height: 1.25;              /* ~18.5px, como no explain xkcd */
+  text-align: center;
+  color: var(--x-ink);
+}
+
+html body main article.comic-strip :is(.comic-text-below, .comic-blurb, .comic-blurb p) {
+  text-align: center !important;
+}
+
+main article.comic-strip .comic-blurb p {
+  margin: 0;
+  font-variant: normal;
+}
+
+/* mais de um parágrafo: uma linha em branco entre eles (o "<br><br>" do explain xkcd) */
+main article.comic-strip .comic-blurb p + p {
+  margin-top: 1.5em;
+}
+
+/* rótulo "Texto do título:" */
+html body main article.comic-strip .comic-blurb p:first-child::before {
+  content: "Texto do título: ";
+  font-weight: 700;
+  font-variant: normal;
+  color: #0645ad;                 /* azul dos links do explain xkcd ("Title text:") */
+}
+
+/* títulos das outras páginas: serifa, como no Vector */
+html body main :is(h1, h2, h3, h4, h5, h6):not(.comic-title) {
+  font-family: var(--x-serif);
+  font-weight: normal;
+  font-variant: normal;
+  color: var(--x-ink);
+  line-height: 1.375;
+  margin-bottom: 0.25em;
+  padding: 0;
+}
+
+html body main h1:not(.comic-title) {
+  font-size: 1.8em;
+  border-bottom: 1px solid var(--x-border);
+  padding-bottom: 0.1em;
+  margin-bottom: 0.5em;
+  text-align: left;
+}
+
+html body main h2 {
+  font-size: 1.5em;
+  border-bottom: 1px solid var(--x-border);
+  margin-top: 1em;
+  margin-bottom: 0.6em;
+  text-align: left;
+}
+
+html body main :is(h3, h4, h5, h6) {
+  font-weight: bold;
+  margin-top: 0.8em;
+}
+
+main h3 { font-size: 1.2em; }
+
+/* ---------- lista de tirinhas (/quadrinhos/xkcd/): conteúdo em estilo de página de texto ----------
+   Só a caixa de fora é igual à do xkcd.com; aqui dentro o texto fica à esquerda e com margem. */
+html body main:not(:has(> article.comic-strip)) {
+  width: 744px;
+  padding: 10px 18px;
+  font-variant: normal;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+html body main:not(:has(> article.comic-strip)) :is(p, li, dd, dt, td) {
+  font-family: var(--x-sans);
+}
+
+/* ---------- página principal do xkcd (/quadrinhos/xkcd/) ---------- */
+main .comic-info .comic-back {
+  margin: 0 0 0.6em;
+  font-size: 0.95em;
+}
+
+main .comic-info .comic-tagline {
+  margin: 0 0 0.8em;
+  font-style: italic;
+  color: var(--x-muted);
+  text-align: left;
+}
+
+main .comic-info .comic-desc {
+  max-width: none;
+  margin: 0 0 1em;
+  color: var(--x-ink);
+}
+
+main .comic-info .comic-original-site,
+main .comic-info .comic-latest {
+  margin: 0.5em 0;
+  text-align: left;
+}
+
+main .comic-info .comic-date {
+  color: var(--x-muted);
+}
+
+/* lista de tirinhas: igual a uma tabela "wikitable" */
+main .comic-archive-wrap {
+  overflow-x: auto;
+  margin: 0.8em 0;
+  max-width: none;
+  background: transparent;
+  border: 0;
+}
+
+main table.comic-archive {
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--x-border);
+  border-collapse: collapse;
+  background: #f8f9fa;
+  color: var(--x-ink);
+}
+
+main table.comic-archive th {
+  padding: 0.2em 0.4em;
+  background: #eaecf0;
+  color: var(--x-ink);
+  border: 1px solid var(--x-border);
+  font-family: var(--x-sans);
+  font-weight: bold;
+  text-align: center;
+}
+
+main table.comic-archive td {
+  padding: 0.2em 0.4em;
+  background: #f8f9fa;
+  color: var(--x-ink);
+  border: 1px solid var(--x-border);
+}
+
+main table.comic-archive tbody tr:hover td {
+  background: #eaf3ff;
+}
+
+html body main table.comic-archive :is(th, td) {
+  color: var(--x-ink) !important;
+  font-family: var(--x-sans) !important;
+  font-size: 14px !important;
+  letter-spacing: normal !important;
+}
+
+html body main table.comic-archive td {
+  font-weight: normal !important;
+}
+
+html body main table.comic-archive th {
+  font-weight: bold !important;
+}
+
+main table.comic-archive .c-num,
+main table.comic-archive .c-date {
+  text-align: center;
+  white-space: nowrap;
+}
+
+main table.comic-archive td.c-title {
+  text-align: left;
+}
+
+
+/* ---------- rodapé = #bottom do xkcd.com ----------
+   caixa branca arredondada: 750px de conteúdo + padding 25px 15px + borda, 5px abaixo da caixa de cima.
+   Texto centralizado em versalete, 16px, linhas de altura normal; grupos separados por uma linha em branco. */
+html body footer {
+  box-sizing: content-box;
+  display: block;
+  width: 750px;
+  margin: 0;
+  padding: 25px 15px;
+  overflow: visible;
+  background: #ffffff;
+  color: var(--x-ink);
+  border: 1.5px solid var(--x-frame);
+  border-image: none;
+  border-radius: 12px !important;
+  box-shadow: none;
+  font-family: var(--x-xfont);
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  font-variant: small-caps;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+}
+
+/* O CSS do tema pinta cada <div> do rodapé com um gradiente prateado: aqui ele é desligado. */
+html body footer div {
+  width: auto;
+  margin: 0;
+  background: none !important;
+  background-image: none !important;
+  color: var(--x-ink);
+  font: inherit;
+  text-align: center;
+}
+
+html body footer div + div {
+  margin-top: 18px;               /* o <br> entre os grupos de links do xkcd.com */
+}
+
+html body footer :is(p, li, span) {
+  color: var(--x-ink);
+  font-variant: small-caps;
+}
+
+html body aside {
+  background: #ffffff;
+  color: var(--x-ink);
+  border: 1.5px solid var(--x-frame);
+  border-image: none;
+  border-radius: 12px !important;
+  box-shadow: none;
+}
+
+/* ---------- celular ----------
+   O xkcd.com tem largura fixa de 780px (o celular diminui a página inteira).
+   Aqui, em telas estreitas, as caixas ocupam a largura da tela e o menu fica em cima do logo. */
+@media (max-width: 800px) {
+  html body .layout { width: auto; margin: 0 8px; }
+  html body header .banner-navbar-inner { width: auto; flex-direction: column; min-height: 0; }
+  html body header nav.banner-navbar > .banner-navbar-inner > ul { flex: 0 0 auto; width: auto; }
+  html body header .navbar-logo,
+  html body header .navbar-logo:hover,
+  html body header .navbar-logo:focus { order: 0; flex: 0 0 auto; width: auto; }
+  html body header nav.banner-navbar ul ul { position: static; margin-left: 12px; border: 0; padding: 0 0 0 12px; }
+  html body main,
+  html body main:not(:has(> article.comic-strip)) { width: auto; padding: 10px 8px; }
+  html body footer { width: auto; }
+  main article.comic-strip .comic-buttons { line-height: 2.2; }
+  html body main article.comic-strip :is(a.comic-btn, span.comic-btn) { padding: 1.5px 8px; }
+  main article.comic-strip .comic-text-below { margin: 0.9em 0.6em 0.5em; }
+  /* no celular a caixa branca já tem 8px de padding dos lados, parecido com os 7px do xkcd.ru */
+  html body main article.comic-strip .transcript { margin-left: 0; margin-right: 0; }
+}

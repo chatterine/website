@@ -34,6 +34,11 @@
               {{ with sort .RegularPages "Params.number" "desc" }}{{ $target = index . 0 }}{{ end }}
               <li><a href="{{ $target.RelPermalink }}">Bróder da Tradução</a></li>
             {{ end }}
+            {{ with site.GetPage "/quadrinhos/xkcd" }}
+              {{ $target := . }}
+              {{ with sort .RegularPages "Params.number" "desc" }}{{ $target = index . 0 }}{{ end }}
+              <li><a href="{{ $target.RelPermalink }}">xkcd</a></li>
+            {{ end }}
           </ul>
         </li>
         <li>

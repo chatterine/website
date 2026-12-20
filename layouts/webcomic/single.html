@@ -6,6 +6,9 @@
        image:        imagem do quadrinho (ex.: "/images/quadrinhos/mox/001.png"; arquivos ficam em static/images/...)
        image_alt:    texto alternativo da imagem (opcional)
        original_url: link do quadrinho original em que este se baseia (se faltar, usa o do _index.md)
+       transcript:   transcrição (opcional, aceita Markdown; use  |  e várias linhas). Se existir, aparece um botão
+                     "Mostrar transcrição" embaixo dos botões de baixo e a caixa da transcrição (escondida)
+                     aparece logo embaixo da imagem; sem ela, nada disso aparece.
      O texto (Markdown) depois do "---" é o recadinho que aparece embaixo do quadrinho. */}}
 {{ define "main" }}
 {{- $section := .CurrentSection -}}
@@ -17,13 +20,15 @@
 {{- if gt $idx 0 }}{{ $first = index $strips 0 }}{{ $prev = index $strips (sub $idx 1) }}{{ end -}}
 {{- if lt $idx $lastIdx }}{{ $next = index $strips (add $idx 1) }}{{ $last = index $strips $lastIdx }}{{ end -}}
 {{- $nav := dict "first" $first "prev" $prev "info" $section "next" $next "last" $last -}}
+{{- /* o segundo conjunto de botões (embaixo da imagem) recebe "bottom" (as páginas do xkcd mostram os mesmos botões nas duas fileiras; os outros quadrinhos usam isso para mostrar "Info") */ -}}
+{{- $navBottom := dict "first" $first "prev" $prev "info" $section "next" $next "last" $last "bottom" true -}}
 {{- $original := .Params.original_url | default $section.Params.original_url -}}
 
 <article class="comic-page comic-strip">
   {{/* Título e data/número: em cima da imagem (o recadinho fica embaixo, veja mais abaixo) */}}
   <div class="comic-text gold-links">
     <h1 class="comic-title">{{ .Title }}</h1>
-    <p class="comic-meta">#{{ .Params.number }} &middot; <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "comicDateFormat") .Date }}</time></p>
+    <p class="comic-meta"><span class="comic-meta-num">#{{ .Params.number }}</span> <span class="comic-meta-dot">&middot;</span> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format (i18n "comicDateFormat") .Date }}</time></p>
   </div>
 
   {{/* Botões << < Info > >> (em cima da imagem) */}}
@@ -41,8 +46,34 @@
     {{ end }}
   </div>
 
+  {{/* Transcrição (escondida até apertar o botão lá embaixo): logo embaixo da imagem, antes do texto do título, como no xkcd.ru */}}
+  {{ with .Params.transcript }}
+  <div class="transcript" id="comic-transcript" hidden>
+    {{ $.RenderString (dict "display" "block") . }}
+  </div>
+  {{ end }}
+
   {{/* Botões de novo, embaixo da imagem. Para tirar este segundo conjunto, apague a linha abaixo. */}}
-  {{ partial "comic-nav.html" $nav }}
+  {{ partial "comic-nav.html" $navBottom }}
+
+  {{/* Botão da transcrição, embaixo da fileira de botões de baixo */}}
+  {{ if .Params.transcript }}
+  <div class="comic-transcript-toggle">
+    <button type="button" id="comic-transcript-button" aria-controls="comic-transcript" aria-expanded="false" data-show="Mostrar transcrição" data-hide="Ocultar transcrição">Mostrar transcrição</button>
+  </div>
+  <script>
+    (function () {
+      var b = document.getElementById('comic-transcript-button'), t = document.getElementById('comic-transcript');
+      if (!b || !t) return;
+      b.addEventListener('click', function () {
+        var open = t.hidden;
+        t.hidden = !open;
+        b.textContent = open ? b.dataset.hide : b.dataset.show;
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+  </script>
+  {{ end }}
 
   {{/* Recadinho (texto do arquivo .md): embaixo do quadrinho, depois dos botões.
        Para voltar para cima da imagem, mova este bloco de volta para dentro da div "comic-text" lá em cima. */}}
@@ -52,9 +83,10 @@
   </div>
   {{ end }}
 
-  {{/* Link do original, centralizado embaixo do recadinho */}}
+  {{/* Links embaixo do recadinho, centralizados: o do original e o permanente desta tirinha */}}
   {{ with $original }}
-  <p class="comic-original gold-links"><a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "comicOriginal" }}</a></p>
+  <p class="comic-original gold-links">Link para o quadrinho original: <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></p>
   {{ end }}
+  <p class="comic-original comic-permalink gold-links">Link permanente para esta tirinha: <a href="{{ .Permalink }}">{{ .Permalink }}</a></p>
 </article>
 {{ end }}

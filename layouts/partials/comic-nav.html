@@ -2,16 +2,33 @@
      Recebe um dict com as páginas "first", "prev", "info", "next" e "last" (use "" quando não existir:
      o botão aparece apagado, sem link). O botão do meio (Info) leva à página do quadrinho.
      Para mudar o texto de um botão, edite o "sym" abaixo. */}}
+{{- /* xkcd (só as páginas de /quadrinhos/xkcd/): botões iguais aos do xkcd.com:  |<  < Prev  Random  Next >  >|
+         Em cima: "Random" sorteia uma tirinha da lista (via onclick); sem JavaScript ele leva à página do xkcd.
+         Embaixo (quando o dict recebe "bottom"): no lugar do "Random" fica o botão "Info", que leva à página do quadrinho. */ -}}
+{{- $xkcd := in .info.RelPermalink "/quadrinhos/xkcd/" -}}
+{{- $strips := slice -}}
+{{- if $xkcd }}{{ range .info.RegularPages }}{{ $strips = $strips | append .RelPermalink }}{{ end }}{{ end -}}
+{{- $randomTitle := cond (eq site.Language.Lang "pt") "Quadrinho aleatório" "Random comic" -}}
 {{- $items := slice
     (dict "sym" "&lt;&lt;" "page" .first "label" (i18n "comicFirst") "rel" "")
     (dict "sym" "&lt;"     "page" .prev  "label" (i18n "comicPrev")  "rel" "prev")
     (dict "sym" "Info"     "page" .info  "label" (i18n "comicInfoTitle") "rel" "")
     (dict "sym" "&gt;"     "page" .next  "label" (i18n "comicNext")  "rel" "next")
     (dict "sym" "&gt;&gt;" "page" .last  "label" (i18n "comicLast")  "rel" "") -}}
+{{- if $xkcd -}}
+{{- $items = slice
+    (dict "sym" "|&lt;"                "page" .first "label" (i18n "comicFirst") "rel" "")
+    (dict "sym" "&lt;&nbsp;Prev"       "page" .prev  "label" (i18n "comicPrev")  "rel" "prev")
+    (cond .bottom
+      (dict "sym" "Info"               "page" .info  "label" (i18n "comicInfoTitle") "rel" "")
+      (dict "sym" "Random"             "page" .info  "label" $randomTitle        "rel" "" "random" true))
+    (dict "sym" "Next&nbsp;&gt;"       "page" .next  "label" (i18n "comicNext")  "rel" "next")
+    (dict "sym" "&gt;|"                "page" .last  "label" (i18n "comicLast")  "rel" "") -}}
+{{- end -}}
 <div class="comic-buttons" role="navigation" aria-label="{{ i18n "comicNavLabel" }}">
   {{- range $items }}
     {{- if .page }}
-  <a class="comic-btn" href="{{ .page.RelPermalink }}"{{ with .rel }} rel="{{ . }}"{{ end }} title="{{ .label }}" aria-label="{{ .label }}">{{ .sym | safeHTML }}</a>
+  <a class="comic-btn" href="{{ .page.RelPermalink }}"{{ with .rel }} rel="{{ . }}"{{ end }}{{ if .random }} data-strips="{{ delimit $strips " " }}" onclick="var l=this.dataset.strips.split(' ').filter(function(u){return u!==location.pathname});if(l.length){location.href=l[Math.floor(Math.random()*l.length)];return false;}"{{ end }} title="{{ .label }}" aria-label="{{ .label }}">{{ .sym | safeHTML }}</a>
     {{- else }}
   <span class="comic-btn is-disabled" aria-disabled="true" title="{{ .label }}" aria-label="{{ .label }}">{{ .sym | safeHTML }}</span>
     {{- end }}

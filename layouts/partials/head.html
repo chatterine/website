@@ -10,6 +10,10 @@
   <link rel="stylesheet" type="text/css" href="{{ absURL `styles/styles_old.min.css` }}?v={{ now.Unix }}">
   {{/* CSS dos quadrinhos: static/styles/quadrinhos.css (fica separado do CSS principal para ser fácil de editar). */}}
   <link rel="stylesheet" type="text/css" href="{{ absURL `styles/quadrinhos.css` }}?v={{ now.Unix }}">
+  {{/* Tema xkcd: só as páginas de /quadrinhos/xkcd/ (lista e tirinhas) carregam static/styles/xkcd.css, que vem depois dos outros CSS para sobrescrevê-los. */}}
+  {{ if in .RelPermalink "/quadrinhos/xkcd/" }}
+  <link rel="stylesheet" type="text/css" href="{{ absURL `styles/xkcd.css` }}?v={{ now.Unix }}">
+  {{ end }}
   <link rel="alternate" type="application/rss+xml" title="{{ i18n "navRssPosts" }}" href="{{ "posts/index.xml" | absLangURL }}">
   <link rel="alternate" type="application/rss+xml" title="{{ i18n "navRssNews" }}" href="{{ "news/index.xml" | absLangURL }}">
 </head>

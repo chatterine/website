@@ -13,8 +13,6 @@ cascade:
 # Frase curta (aparece na página /quadrinhos/ e na prévia do link em redes sociais)
 description: "O freelancer que está lutando a luta diária de todo tradutor freelance"
 
-# Quadrinho original em que o Mox se baseia (opcional). Aparece abaixo da descrição
-# e também é usado nos quadrinhos que não tiverem o próprio "original_url".
 original_url: "https://translatordude.com/"
 original_title: "Translator Dude"
 

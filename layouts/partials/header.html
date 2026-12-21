@@ -1,10 +1,35 @@
 <header>
+  {{/* Só nas páginas de /quadrinhos/mox/: caixa de cabeçalho do site original (título "mox" + frase).
+       Fica ACIMA do menu (o menu vem logo abaixo dela). O CSS (static/styles/mox.css) a estiliza; nas outras páginas ela nem aparece.
+       Para mudar os textos, edite aqui. */}}
+  {{ if in .RelPermalink "/quadrinhos/mox/" }}
+  <div class="mox-header">
+    <div class="mox-header-inner">
+      <a class="mox-title" href="{{ "quadrinhos/mox/" | relLangURL }}">mox</a>
+      <p class="mox-description">Mox is a young but well educated translator. Two PhDs, six languages...<br>and he hardly earns the minimum wage.</p>
+    </div>
+  </div>
+  {{ end }}
+
   <!-- NAVBAR WITH BANNER LOGO ON THE LEFT -->
   <nav class="banner-navbar" aria-label="{{ i18n "navLabel" }}">
     <div class="banner-navbar-inner">
       <a class="navbar-logo" href="{{ "" | relLangURL }}" aria-label="{{ i18n "navHomeLabel" }}">
         <img src="{{ absURL "images/banner.png" }}" alt="{{ i18n "logoAlt" }}" />
       </a>
+
+      {{/* Só nas páginas de /quadrinhos/translatordude/: identidade do cabeçalho do site original
+           (personagem + título amarelo + frase). O CSS (static/styles/translatordude.css) esconde o logo do Famitino
+           nessas páginas e mostra este bloco; nas outras páginas ele nem aparece. Para mudar os textos, edite aqui. */}}
+      {{ if in .RelPermalink "/quadrinhos/translatordude/" }}
+      <a class="td-brand" href="{{ "" | relLangURL }}" aria-label="{{ i18n "navHomeLabel" }}">
+        <img class="td-brand-logo" src="{{ absURL "images/translatordude/logo.png" }}" alt="Bróder da Tradução" />
+        <span class="td-brand-text">
+          <span class="td-brand-title">Bróder da Tradução</span>
+          <span class="td-brand-tagline">Pois o mundo corporativo precisa de heróis</span>
+        </span>
+      </a>
+      {{ end }}
 
       <ul>
         {{/* Menu "Posts": o link principal leva ao blog; o submenu tem Blog e Novidades. */}}

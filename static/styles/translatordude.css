@@ -1,0 +1,762 @@
+/* =====================================================================
+   TEMA TRANSLATOR DUDE (Bróder da Tradução)
+   Só as páginas de /quadrinhos/translatordude/ (lista e tirinhas) carregam este arquivo
+   (veja layouts/partials/head.html). Ele vem DEPOIS dos outros CSS para sobrescrevê-los,
+   igual ao static/styles/xkcd.css.
+
+   Todos os valores abaixo foram MEDIDOS no site original (translatordude.com, tema
+   WordPress "Kidspress"), não estimados:
+     - fundo da página ................ #e0f1ff
+     - cabeçalho ...................... #299ADC, sem borda e sem sombra
+     - título do site / descrição ..... Fredoka One, amarelo #eeee22
+     - menu ........................... Fredoka One 16px, MAIÚSCULAS, branco, sombra de texto,
+                                        coral (#f97755) ao passar o mouse
+     - títulos ........................ Fredoka One 32px, #201f20 (títulos de caixa: coral)
+     - texto corrido .................. Lato 16px / 28px, #787878 (parágrafos: #82868b)
+     - links .......................... coral #f97755, sublinhados; ao passar o mouse: #201f20
+     - caixas ("widgets") ............. brancas, cantos de 10px, 30px de espaço interno, sem borda
+     - botões (".btn") ................ coral cheio, texto branco, Fredoka One 18px,
+                                        MAIÚSCULAS, cantos de 50px; ao passar o mouse: fundo #201f20
+     - transições ..................... 0.3s ease-in-out
+
+   Para mudar o visual, mexa primeiro nas variáveis logo abaixo.
+   ===================================================================== */
+
+:root {
+  --td-blue:        #299ADC;   /* cabeçalho */
+  --td-sky:         #e0f1ff;   /* fundo da página */
+  --td-coral:       #f97755;   /* links, títulos de caixa, botões */
+  --td-yellow:      #eeee22;   /* título do site */
+  --td-ink:         #201f20;   /* títulos / hover dos links e botões */
+  --td-text:        #787878;   /* texto padrão da página */
+  --td-text-entry:  #82868b;   /* texto dos parágrafos */
+  --td-navy:        #1c2b42;   /* links dos submenus */
+  --td-line:        #e4e4e4;   /* linhas de tabela */
+  --td-white:       #ffffff;
+  --td-radius:      10px;      /* cantos das caixas */
+  --td-radius-btn:  50px;      /* cantos dos botões */
+  --td-pad:         30px;      /* espaço interno das caixas */
+  --td-ease:        0.3s ease-in-out;
+  --td-font-title:  'Fredoka One', cursive;
+  --td-font-body:   Lato, sans-serif;
+}
+
+/* ---------- Página ---------- */
+body:not(#td1):not(#td2) {
+  background: var(--td-sky) !important;
+  color: var(--td-text) !important;
+  font-family: var(--td-font-body) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 28px !important;
+}
+
+/* ---------- Barra de menu do site (= cabeçalho azul do original) ---------- */
+body:not(#td1):not(#td2) .banner-navbar {
+  background: var(--td-blue) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body:not(#td1):not(#td2) .banner-navbar a,
+body:not(#td1):not(#td2) .banner-navbar strong {
+  font-family: var(--td-font-title) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  color: var(--td-white) !important;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3) !important;
+  transition: all var(--td-ease) !important;
+}
+body:not(#td1):not(#td2) .banner-navbar a:hover,
+body:not(#td1):not(#td2) .banner-navbar a:focus-visible { color: var(--td-coral); }
+
+/* submenus (Posts, Quadrinhos, RSS): caixa branca lisa, links azul-marinho, coral ao passar o mouse */
+body:not(#td1):not(#td2) .banner-navbar ul ul {
+  background: var(--td-white) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body:not(#td1):not(#td2) .banner-navbar ul ul a,
+body:not(#td1):not(#td2) .banner-navbar ul ul strong {
+  color: var(--td-navy) !important;
+  padding: 15px !important;
+  text-shadow: none !important;
+}
+body:not(#td1):not(#td2) .banner-navbar ul ul a:hover,
+body:not(#td1):not(#td2) .banner-navbar ul ul a:focus-visible {
+  color: var(--td-coral) !important;
+  background: transparent !important;
+}
+
+/* ---------- Barra lateral (se a página mostrar) = "widget" do original ---------- */
+body:not(#td1):not(#td2) .left-sidebar .sidebar-section {
+  background: var(--td-white) !important;
+  border: 0 !important;
+  border-radius: var(--td-radius) !important;
+  color: var(--td-text) !important;
+  padding: var(--td-pad) !important;
+}
+body:not(#td1):not(#td2) .left-sidebar .sidebar-title {
+  background: transparent !important;
+  color: var(--td-coral) !important;
+  font-family: var(--td-font-title) !important;
+  font-size: 32px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: normal !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 20px !important;
+}
+body:not(#td1):not(#td2) .left-sidebar a {
+  color: var(--td-text) !important;
+  text-decoration: underline !important;
+  transition: all 0.3s !important;
+}
+body:not(#td1):not(#td2) .left-sidebar a:hover,
+body:not(#td1):not(#td2) .left-sidebar a:focus-visible { color: var(--td-coral); }
+
+/* ---------- Área principal: no original o conteúdo fica direto sobre o fundo azul clarinho ---------- */
+body:not(#td1):not(#td2) .comic-page {
+  background: transparent !important;
+  color: var(--td-text-entry) !important;
+  font-family: var(--td-font-body) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: var(--td-pad) 0 !important;
+}
+
+/* Títulos: Fredoka One, #201f20, 32px (= .entry-title do original) */
+body:not(#td1):not(#td2) .comic-page h1,
+body:not(#td1):not(#td2) .comic-page h2,
+body:not(#td1):not(#td2) .comic-page h3,
+body:not(#td1):not(#td2) .comic-page .comic-title {
+  font-family: var(--td-font-title) !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: var(--td-ink) !important;
+  text-shadow: none !important;
+  letter-spacing: normal !important;
+  clear: both !important;
+}
+body:not(#td1):not(#td2) .comic-page h1,
+body:not(#td1):not(#td2) .comic-page .comic-title {
+  font-size: 32px !important;
+  margin: 0 0 16px !important;
+  text-align: center !important;
+}
+
+/* Subtítulos das seções (Quadrinhos, Personagens): coral, como os títulos de caixa do original */
+body:not(#td1):not(#td2) .comic-page .comic-h2 {
+  color: var(--td-coral) !important;
+  font-size: 32px !important;
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* "#1 · 19 de fevereiro de 2027" */
+body:not(#td1):not(#td2) .comic-page .comic-meta {
+  text-align: center !important;
+  color: var(--td-text) !important;
+  font-weight: 400 !important;
+  margin: 0 0 16px !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-meta-num {
+  font-family: var(--td-font-title) !important;
+  font-weight: 400 !important;
+  color: var(--td-coral) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-meta-dot { color: var(--td-text); }
+
+/* ---------- Links ("gold-links" é a classe que o site usa nos links do texto) ---------- */
+body:not(#td1):not(#td2) .comic-page a,
+body:not(#td1):not(#td2) .gold-links a {
+  color: var(--td-coral) !important;
+  text-decoration: underline !important;
+  text-decoration-color: currentColor !important;
+  text-underline-offset: auto !important;
+  transition: all 0.3s !important;
+}
+body:not(#td1):not(#td2) .comic-page a:hover,
+body:not(#td1):not(#td2) .comic-page a:focus-visible,
+body:not(#td1):not(#td2) .gold-links a:hover,
+body:not(#td1):not(#td2) .gold-links a:focus-visible {
+  color: var(--td-ink) !important;
+  text-decoration-color: currentColor !important;
+}
+
+/* ---------- Botões de navegação:  <<  <  Info  >  >>  (= ".btn" do original) ---------- */
+body:not(#td1):not(#td2) .comic-page .comic-buttons {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin: 16px 0 !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-btn {
+  display: inline-block !important;
+  position: relative !important;
+  min-width: 0 !important;
+  padding: 16px 40px !important;
+  text-align: center !important;
+  font-family: var(--td-font-title) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 28px !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  color: var(--td-white) !important;
+  background: var(--td-coral) !important;
+  border: 0 !important;
+  border-radius: var(--td-radius-btn) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: all var(--td-ease) !important;
+}
+body:not(#td1):not(#td2) .comic-page a.comic-btn:hover,
+body:not(#td1):not(#td2) .comic-page a.comic-btn:focus-visible {
+  background: var(--td-ink) !important;
+  color: var(--td-white) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-btn.is-disabled {
+  opacity: 0.35 !important;
+  cursor: default !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* ---------- A tirinha: sem caixa branca, a imagem fica direto sobre o fundo azul clarinho ---------- */
+body:not(#td1):not(#td2) .comic-page .comic-panel {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-panel.is-empty {
+  background: var(--td-white) !important;
+  border-radius: var(--td-radius) !important;
+  color: var(--td-coral) !important;
+  font-family: var(--td-font-title) !important;
+  padding: 2rem var(--td-pad) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-img {
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- Recadinho embaixo da tirinha ---------- */
+body:not(#td1):not(#td2) .comic-page .comic-text-below {
+  background: var(--td-white) !important;
+  border: 0 !important;
+  border-radius: var(--td-radius) !important;
+  margin: 16px 0 !important;
+  padding: var(--td-pad) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-blurb p { color: var(--td-text-entry); margin: 0 0 16px; }
+body:not(#td1):not(#td2) .comic-page .comic-blurb p:last-child { margin-bottom: 0; }
+
+/* ---------- Transcrição (botão + caixa escondida) ---------- */
+body:not(#td1):not(#td2) .comic-page .comic-transcript-toggle { text-align: center; margin: 16px 0; }
+body:not(#td1):not(#td2) .comic-page .comic-transcript-toggle button {
+  padding: 16px 40px !important;
+  font-family: var(--td-font-title) !important;
+  font-size: 18px !important;
+  line-height: 28px !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  color: var(--td-white) !important;
+  background: var(--td-coral) !important;
+  border: 0 !important;
+  border-radius: var(--td-radius-btn) !important;
+  cursor: pointer !important;
+  transition: all var(--td-ease) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-transcript-toggle button:hover,
+body:not(#td1):not(#td2) .comic-page .comic-transcript-toggle button:focus-visible {
+  background: var(--td-ink) !important;
+  color: var(--td-white) !important;
+}
+body:not(#td1):not(#td2) .comic-page .transcript {
+  background: var(--td-white) !important;
+  color: var(--td-text-entry) !important;
+  border: 0 !important;
+  border-radius: var(--td-radius) !important;
+  margin: 16px 0 !important;
+  padding: var(--td-pad) !important;
+}
+body:not(#td1):not(#td2) .comic-page .transcript[hidden] { display: none; }
+
+/* ---------- Links de baixo (original / permanente) ---------- */
+body:not(#td1):not(#td2) .comic-page .comic-original {
+  text-align: center !important;
+  font-size: 16px !important;
+  color: var(--td-text) !important;
+  word-break: break-word !important;
+}
+
+/* ---------- Página principal do quadrinho (/quadrinhos/translatordude/) ---------- */
+body:not(#td1):not(#td2) .comic-page .comic-back { margin-top: 0; }
+body:not(#td1):not(#td2) .comic-page .comic-tagline {
+  text-align: center !important;
+  font-family: var(--td-font-title) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  color: var(--td-blue) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-desc { color: var(--td-text-entry); }
+body:not(#td1):not(#td2) .comic-page .comic-desc h2 {
+  font-size: 32px !important;
+  color: var(--td-coral) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-latest {
+  background: var(--td-white) !important;
+  border: 0 !important;
+  border-radius: var(--td-radius) !important;
+  padding: 0.4rem 1.25rem !important;
+  text-align: center !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-date { color: var(--td-text); }
+
+/* ---------- Tabela com a lista de tirinhas (tabela do original: linhas de #e4e4e4, células com 10px) ---------- */
+body:not(#td1):not(#td2) .comic-page .comic-archive-wrap {
+  overflow-x: auto !important;
+  background: var(--td-white) !important;
+  border: 0 !important;
+  border-radius: var(--td-radius) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-archive {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: var(--td-white) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-archive th {
+  background: transparent !important;
+  color: #2a3235 !important;
+  font-family: var(--td-font-title) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  padding: 10px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--td-line) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-archive td {
+  padding: 10px !important;
+  border: 0 !important;
+  border-top: 1px solid var(--td-line) !important;
+  color: var(--td-text) !important;
+  font-weight: 400 !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-archive tbody tr,
+body:not(#td1):not(#td2) .comic-page .comic-archive tbody tr:nth-child(even),
+body:not(#td1):not(#td2) .comic-page .comic-archive tbody tr:hover { background: transparent; }
+body:not(#td1):not(#td2) .comic-page .comic-archive .c-num {
+  font-family: var(--td-font-title) !important;
+  color: var(--td-coral) !important;
+  text-align: center !important;
+}
+
+/* ---------- Personagens (caso o _index.md tenha "characters:") ---------- */
+body:not(#td1):not(#td2) .comic-page .comic-char {
+  background: var(--td-white) !important;
+  border: 0 !important;
+  border-radius: var(--td-radius) !important;
+  padding: var(--td-pad) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-char-name {
+  font-family: var(--td-font-title) !important;
+  color: var(--td-coral) !important;
+}
+body:not(#td1):not(#td2) .comic-page .comic-char-facts dt { font-weight: 700; color: var(--td-ink); }
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 600px) {
+  body:not(#td1):not(#td2) .comic-page { padding: 15px 0; }
+  body:not(#td1):not(#td2) .comic-page .comic-text-below,
+body:not(#td1):not(#td2) .comic-page .transcript,
+body:not(#td1):not(#td2) .comic-page .comic-char { padding: 15px; }
+  body:not(#td1):not(#td2) .comic-page .comic-btn,
+body:not(#td1):not(#td2) .comic-page .comic-transcript-toggle button { padding: 10px 22px; font-size: 16px; }
+}
+
+/* ---------- Quem pede menos movimento não ganha animações ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body:not(#td1):not(#td2) .banner-navbar a,
+body:not(#td1):not(#td2) .banner-navbar strong,
+body:not(#td1):not(#td2) .left-sidebar a,
+body:not(#td1):not(#td2) .comic-page .comic-btn,
+body:not(#td1):not(#td2) .comic-page a,
+body:not(#td1):not(#td2) .comic-page .comic-transcript-toggle button { transition: none; }
+}
+
+/* =====================================================================
+   REFORÇOS: o CSS antigo (styles_old.css) usa seletores fortes (main h1, header nav.banner-navbar ...)
+   e até "border-radius: 0 !important" em tudo. Por isso as regras acima usam !important e aqui
+   ficam os elementos que o tema antigo enfeita e que precisam ser desligados.
+   ===================================================================== */
+
+/* Fundo da página: azul clarinho, sem a "chuva de bolinhas verdes" (body::before) */
+html:not(#td1),
+body:not(#td1):not(#td2) { background: var(--td-sky) !important; background-image: none !important; color: var(--td-text) !important; }
+body:not(#td1):not(#td2)::before { display: none !important; background: none !important; animation: none !important; }
+
+/* Janela principal <main>: sem a moldura de asteriscos, sem o fundo escuro translúcido.
+   (a rolagem é da PÁGINA inteira, veja o bloco "ROLAGEM DA PÁGINA" no fim deste arquivo) */
+body:not(#td1):not(#td2) main#content,
+body:not(#td1):not(#td2) main {
+  border: 0 !important;
+  border-image: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--td-text) !important;
+  scrollbar-color: var(--td-coral) var(--td-sky) !important;
+}
+body:not(#td1):not(#td2) main::-webkit-scrollbar { width: 12px !important; }
+body:not(#td1):not(#td2) main::-webkit-scrollbar-track { background: var(--td-sky) !important; border: 0 !important; }
+body:not(#td1):not(#td2) main::-webkit-scrollbar-thumb,
+body:not(#td1):not(#td2) main::-webkit-scrollbar-thumb:hover { background: var(--td-coral) !important; border: 0 !important; }
+
+/* Rodapé (aparece na lista de tirinhas): branco liso, como o rodapé do original */
+body:not(#td1):not(#td2) footer {
+  border: 0 !important;
+  border-image: none !important;
+  background: var(--td-white) !important;
+  color: var(--td-text) !important;
+  box-shadow: none !important;
+}
+body:not(#td1):not(#td2) footer a,
+body:not(#td1):not(#td2) footer a:visited { color: var(--td-text) !important; text-decoration: underline !important; }
+body:not(#td1):not(#td2) footer a:hover,
+body:not(#td1):not(#td2) footer a:focus { color: var(--td-coral) !important; background: transparent !important; }
+
+/* Barra lateral (se alguma página mostrar): caixa branca como os widgets do original */
+body:not(#td1):not(#td2) aside {
+  border: 0 !important;
+  border-image: none !important;
+  background: var(--td-white) !important;
+  color: var(--td-text) !important;
+  box-shadow: none !important;
+  scrollbar-color: var(--td-coral) var(--td-sky) !important;
+}
+
+/* Barra de menu: sem a listra azul/preta, sem as bordas e sombras internas do tema antigo */
+body:not(#td1):not(#td2) header,
+body:not(#td1):not(#td2) header nav.banner-navbar,
+body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner,
+body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner > ul {
+  background: var(--td-blue) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar ul li { background: transparent !important; }
+body:not(#td1):not(#td2) header nav.banner-navbar .navbar-logo { border: 0 !important; background: transparent !important; }
+body:not(#td1):not(#td2) header nav.banner-navbar a,
+body:not(#td1):not(#td2) header nav.banner-navbar strong {
+  font-family: var(--td-font-title) !important;
+  font-size: 16px !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  color: var(--td-white) !important;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3) !important;
+  background: transparent !important;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > a:hover,
+body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > a:focus,
+body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li:hover > strong,
+body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li:focus-within > strong {
+  color: var(--td-coral) !important;
+  background: transparent !important;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3) !important;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar ul ul {
+  background: var(--td-white) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar ul ul li a {
+  color: var(--td-navy) !important;
+  text-shadow: none !important;
+  padding: 15px !important;
+  background: transparent !important;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar ul ul li a:hover,
+body:not(#td1):not(#td2) header nav.banner-navbar ul ul li a:focus {
+  color: var(--td-coral) !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+
+/* Títulos: o tema antigo pinta h1/h2/h3 com degradê rosa recortado no texto + filtro de contorno + faixa de asteriscos embaixo */
+body:not(#td1):not(#td2) main .comic-page h1,
+body:not(#td1):not(#td2) main .comic-page h2,
+body:not(#td1):not(#td2) main .comic-page h3 {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  filter: none !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  color: var(--td-ink) !important;
+  padding-bottom: 0 !important;
+  text-align: left !important;
+}
+body:not(#td1):not(#td2) main .comic-page h1,
+body:not(#td1):not(#td2) main .comic-page .comic-title { text-align: center !important; font-size: 32px !important; }
+body:not(#td1):not(#td2) main .comic-page h2.comic-h2,
+body:not(#td1):not(#td2) main .comic-page .comic-desc h2,
+body:not(#td1):not(#td2) main .comic-page .comic-char-name { color: var(--td-coral) !important; }
+body:not(#td1):not(#td2) main .comic-page .comic-meta,
+body:not(#td1):not(#td2) main .comic-page .comic-meta * { filter: none !important; text-shadow: none !important; }
+body:not(#td1):not(#td2) main .comic-page .comic-meta-num { color: var(--td-coral) !important; }
+body:not(#td1):not(#td2) main .comic-page p,
+body:not(#td1):not(#td2) main .comic-page li { text-align: left !important; color: var(--td-text-entry) !important; }
+body:not(#td1):not(#td2) main .comic-page .comic-meta,
+body:not(#td1):not(#td2) main .comic-page .comic-original,
+body:not(#td1):not(#td2) main .comic-page .comic-tagline,
+body:not(#td1):not(#td2) main .comic-page .comic-latest { text-align: center !important; }
+body:not(#td1):not(#td2) main .comic-page p.comic-meta,
+body:not(#td1):not(#td2) main .comic-page p.comic-original { color: var(--td-text) !important; }
+body:not(#td1):not(#td2) main .comic-page p.comic-tagline { color: var(--td-blue) !important; }
+
+/* Links (o tema antigo pinta de azul/lilás com :visited) */
+body:not(#td1):not(#td2) main .comic-page a,
+body:not(#td1):not(#td2) main .comic-page a:visited,
+body:not(#td1):not(#td2) main .gold-links a,
+body:not(#td1):not(#td2) main .gold-links a:visited { color: var(--td-coral) !important; background: transparent !important; }
+body:not(#td1):not(#td2) main .comic-page a:hover,
+body:not(#td1):not(#td2) main .comic-page a:focus,
+body:not(#td1):not(#td2) main .gold-links a:hover,
+body:not(#td1):not(#td2) main .gold-links a:focus { color: var(--td-ink) !important; text-decoration: underline !important; }
+
+/* Botões de navegação (inclusive os apagados) */
+body:not(#td1):not(#td2) main .comic-page .comic-btn,
+body:not(#td1):not(#td2) main .comic-page .comic-btn:visited,
+body:not(#td1):not(#td2) main .comic-page .comic-btn.is-disabled {
+  background: var(--td-coral) !important;
+  background-image: none !important;
+  color: var(--td-white) !important;
+  border: 0 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  border-radius: var(--td-radius-btn) !important;
+  text-decoration: none !important;
+}
+body:not(#td1):not(#td2) main .comic-page a.comic-btn:hover,
+body:not(#td1):not(#td2) main .comic-page a.comic-btn:focus { background: var(--td-ink) !important; color: var(--td-white) !important; }
+body:not(#td1):not(#td2) main .comic-page .comic-btn.is-disabled { opacity: 0.35 !important; }
+
+/* Tabela da lista de tirinhas: o tema antigo põe borda branca e cabeçalho branco */
+body:not(#td1):not(#td2) main .comic-page .comic-archive th { background: transparent !important; color: #2a3235 !important; margin: 0 !important; padding: 10px !important; border: 0 !important; border-bottom: 1px solid var(--td-line) !important; }
+body:not(#td1):not(#td2) main .comic-page .comic-archive td { border: 0 !important; border-top: 1px solid var(--td-line) !important; padding: 10px !important; color: var(--td-text) !important; }
+body:not(#td1):not(#td2) main .comic-page .comic-archive .c-num { color: var(--td-coral) !important; }
+
+/* Marcadores de lista em forma de asterisco do tema antigo */
+body:not(#td1):not(#td2) main .comic-page ul li::before { display: none !important; }
+
+/* Cantos arredondados: o tema antigo tem "* { border-radius: 0 !important }"; estas regras são mais específicas e ganham */
+body:not(#td1):not(#td2) main .comic-page .comic-panel.is-empty,
+body:not(#td1):not(#td2) main .comic-page .comic-text-below,
+body:not(#td1):not(#td2) main .comic-page .transcript,
+body:not(#td1):not(#td2) main .comic-page .comic-latest,
+body:not(#td1):not(#td2) main .comic-page .comic-char,
+body:not(#td1):not(#td2) main .comic-page .comic-archive-wrap { border-radius: var(--td-radius) !important; }
+body:not(#td1):not(#td2) main .comic-page .comic-transcript-toggle button { border-radius: var(--td-radius-btn) !important; }
+
+/* Texto: o tema antigo põe degradê recortado no texto (background-clip: text) e filtros de contorno/sombra
+   em parágrafos, links e menu. Aqui tudo vira texto normal. */
+body:not(#td1):not(#td2) header nav.banner-navbar *,
+body:not(#td1):not(#td2) main .comic-page *:not(img):not(.comic-btn):not(.comic-panel):not(.comic-text-below):not(.transcript):not(.comic-latest):not(.comic-char):not(.comic-archive-wrap) {
+  filter: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-stroke: 0 !important;
+}
+body:not(#td1):not(#td2) main .comic-page p,
+body:not(#td1):not(#td2) main .comic-page li,
+body:not(#td1):not(#td2) main .comic-page span,
+body:not(#td1):not(#td2) main .comic-page time,
+body:not(#td1):not(#td2) main .comic-page a,
+body:not(#td1):not(#td2) main .comic-page .comic-blurb,
+body:not(#td1):not(#td2) main .comic-page .comic-text,
+body:not(#td1):not(#td2) main .comic-page .comic-original,
+body:not(#td1):not(#td2) footer *,
+body:not(#td1):not(#td2) main .comic-page .comic-btn { text-shadow: none !important; }
+body:not(#td1):not(#td2) main .comic-page p,
+body:not(#td1):not(#td2) main .comic-page li,
+body:not(#td1):not(#td2) main .comic-page span,
+body:not(#td1):not(#td2) main .comic-page time { background-image: none !important; }
+body:not(#td1):not(#td2) header nav.banner-navbar ul ul li a { text-shadow: none !important; }
+
+/* Textura do cabeçalho do original (header-bg.png): trama de tracinhos diagonais mais claros sobre o azul #299ADC */
+body:not(#td1):not(#td2) header nav.banner-navbar,
+body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner,
+body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner > ul {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cg stroke='%23ffffff' stroke-opacity='.11' stroke-width='2' stroke-linecap='round' fill='none'%3E%3Cpath d='M1.5 1.5L8.5 8.5M1.5 5.5L4.5 8.5M5.5 1.5L8.5 4.5'/%3E%3Cpath d='M18.5 1.5L11.5 8.5M18.5 5.5L15.5 8.5M14.5 1.5L11.5 4.5'/%3E%3Cpath d='M1.5 18.5L8.5 11.5M1.5 14.5L4.5 11.5M5.5 18.5L8.5 15.5'/%3E%3Cpath d='M18.5 18.5L11.5 11.5M18.5 14.5L15.5 11.5M14.5 18.5L11.5 15.5'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-repeat: repeat !important;
+  background-size: 20px 20px !important;
+}
+
+/* =====================================================================
+   RECADINHO EM CIMA DO QUADRINHO (só as tirinhas de /quadrinhos/translatordude/)
+   Ordem na tela: título + data, botões, recadinho, tirinha, transcrição, botões, botão da transcrição, links.
+   Só reordena na tela (o HTML continua igual); para voltar o texto para baixo, apague este bloco.
+   ===================================================================== */
+body:not(#td1):not(#td2) main .comic-page.comic-strip {
+  display: flex !important;
+  flex-direction: column !important;
+}
+body:not(#td1):not(#td2) main .comic-page.comic-strip > .comic-text:not(.comic-text-below) { order: 1; }
+body:not(#td1):not(#td2) main .comic-page.comic-strip > .comic-text + .comic-buttons        { order: 2; }
+body:not(#td1):not(#td2) main .comic-page.comic-strip > .comic-text-below                   { order: 3; margin: 0 0 16px !important; }
+body:not(#td1):not(#td2) main .comic-page.comic-strip > .comic-panel                        { order: 4; }
+body:not(#td1):not(#td2) main .comic-page.comic-strip > .transcript                         { order: 5; }
+body:not(#td1):not(#td2) main .comic-page.comic-strip > .comic-panel ~ .comic-buttons       { order: 6; }
+body:not(#td1):not(#td2) main .comic-page.comic-strip > .comic-transcript-toggle            { order: 7; }
+body:not(#td1):not(#td2) main .comic-page.comic-strip > .comic-original                     { order: 8; }
+
+/* =====================================================================
+   CABEÇALHO IGUAL AO DO ORIGINAL (translatordude.com)
+   150px de altura (17px de espaço em cima e embaixo + 116px de conteúdo), conteúdo com no máximo 1200px,
+   personagem + título amarelo (Fredoka One 32px) + frase amarela (16px) à esquerda, menu branco à direita.
+   O bloco ".td-brand" vem de layouts/partials/header.html (só aparece nas páginas do Translator Dude).
+   ===================================================================== */
+body:not(#td1):not(#td2) header nav.banner-navbar { padding: 0 !important; }
+body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner {
+  background: transparent !important;
+  background-image: none !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 17px 15px !important;
+  min-height: 150px !important;
+  align-items: center !important;
+  box-sizing: border-box;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner > ul {
+  background: transparent !important;
+  background-image: none !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  align-items: stretch !important;
+}
+/* logo do Famitino sai; entra o personagem com título e frase */
+body:not(#td1):not(#td2) header nav.banner-navbar .navbar-logo { display: none !important; }
+body:not(#td1):not(#td2) header nav.banner-navbar a.td-brand {
+  display: flex !important;
+  align-items: center;
+  gap: 20px;
+  padding: 0 !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar .td-brand-logo {
+  display: block;
+  height: 85px;
+  width: auto;
+  max-width: none;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar .td-brand-text { display: block; }
+body:not(#td1):not(#td2) header nav.banner-navbar .td-brand-title,
+body:not(#td1):not(#td2) header nav.banner-navbar .td-brand-tagline {
+  display: block;
+  font-family: var(--td-font-title) !important;
+  color: var(--td-yellow) !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+body:not(#td1):not(#td2) header nav.banner-navbar .td-brand-title { font-size: 32px !important; line-height: 41.6px !important; letter-spacing: normal !important; }
+body:not(#td1):not(#td2) header nav.banner-navbar .td-brand-tagline { font-size: 16px !important; line-height: 24px !important; font-weight: 500 !important; letter-spacing: normal !important; }
+/* itens do menu: 44px de espaço em cima e embaixo, 15px dos lados (o submenu abre embaixo do cabeçalho) */
+body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > strong {
+  display: block !important;
+  padding: 44px 15px !important;
+  line-height: 28px !important;
+}
+@media (max-width: 800px) {
+  body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner { flex-wrap: wrap; min-height: 0 !important; justify-content: center; }
+  body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner > ul { margin: 0 !important; justify-content: center; flex-wrap: wrap; }
+  body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+  body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > strong { padding: 12px 15px !important; }
+  body:not(#td1):not(#td2) header nav.banner-navbar .td-brand-title { font-size: 26px !important; line-height: 1.2 !important; }
+}
+
+/* Sem a faixa vazia em cima do cabeçalho: o espaço de 16px vem do padding do .layout do tema antigo */
+body:not(#td1):not(#td2) .layout { padding-top: 0 !important; }
+body:not(#td1):not(#td2) header { margin-top: 0 !important; }
+
+/* Sem borda/contorno em volta da imagem do quadrinho (nem no link que a envolve) */
+body:not(#td1):not(#td2) main .comic-page .comic-panel img,
+body:not(#td1):not(#td2) main .comic-page .comic-img,
+body:not(#td1):not(#td2) main .comic-page a.comic-zoom,
+body:not(#td1):not(#td2) main .comic-page a.comic-zoom:hover,
+body:not(#td1):not(#td2) main .comic-page a.comic-zoom:focus {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+  padding: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-decoration: none !important;
+}
+body:not(#td1):not(#td2) main .comic-page a.comic-zoom { display: block !important; line-height: 0 !important; }
+
+/* =====================================================================
+   ROLAGEM DA PÁGINA
+   O tema antigo prende a página na altura da janela e deixa só o <main> rolar. Aqui é o contrário:
+   nada tem altura fixa nem rolagem própria, então quem rola é a página inteira (barra de rolagem da janela).
+   ===================================================================== */
+html:not(#td1) {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-color: var(--td-coral) var(--td-sky);
+}
+body:not(#td1):not(#td2) {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body:not(#td1):not(#td2) .layout,
+body:not(#td1):not(#td2) main#content,
+body:not(#td1):not(#td2) main {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body:not(#td1):not(#td2) .layout { align-items: flex-start !important; }
+body:not(#td1):not(#td2) aside {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  align-self: flex-start !important;
+}
+/* barra de rolagem da janela (no lugar da do <main>) */
+html:not(#td1)::-webkit-scrollbar { width: 12px; }
+html:not(#td1)::-webkit-scrollbar-track { background: var(--td-sky); }
+html:not(#td1)::-webkit-scrollbar-thumb,
+html:not(#td1)::-webkit-scrollbar-thumb:hover { background: var(--td-coral); border: 0; }

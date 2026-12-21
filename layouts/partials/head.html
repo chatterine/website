@@ -14,6 +14,18 @@
   {{ if in .RelPermalink "/quadrinhos/xkcd/" }}
   <link rel="stylesheet" type="text/css" href="{{ absURL `styles/xkcd.css` }}?v={{ now.Unix }}">
   {{ end }}
+  {{/* Tema Translator Dude: só as páginas de /quadrinhos/translatordude/ (lista e tirinhas) carregam static/styles/translatordude.css.
+       Também vem depois dos outros CSS para sobrescrevê-los. As fontes do site original (Fredoka One e Lato) são carregadas só aqui. */}}
+  {{ if in .RelPermalink "/quadrinhos/translatordude/" }}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" type="text/css" href="{{ absURL `styles/translatordude.css` }}?v={{ now.Unix }}">
+  {{ end }}
+  {{/* Tema Mox: só as páginas de /quadrinhos/mox/ (lista e tirinhas) carregam static/styles/mox.css.
+       Também vem depois dos outros CSS para sobrescrevê-los. Usa só fontes do sistema (Georgia e Trebuchet MS),
+       como o site original, então não carrega nenhuma fonte extra. */}}
+  {{ if in .RelPermalink "/quadrinhos/mox/" }}
+  <link rel="stylesheet" type="text/css" href="{{ absURL `styles/mox.css` }}?v={{ now.Unix }}">
+  {{ end }}
   <link rel="alternate" type="application/rss+xml" title="{{ i18n "navRssPosts" }}" href="{{ "posts/index.xml" | absLangURL }}">
   <link rel="alternate" type="application/rss+xml" title="{{ i18n "navRssNews" }}" href="{{ "news/index.xml" | absLangURL }}">
 </head>

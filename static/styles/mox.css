@@ -1,0 +1,856 @@
+/* =====================================================================
+   TEMA MOX (quadrinho "Mox", mox.ingenierotraductor.com)
+   Só as páginas de /quadrinhos/mox/ (lista e tirinhas) carregam este arquivo
+   (veja layouts/partials/head.html). Ele vem DEPOIS dos outros CSS para sobrescrevê-los,
+   igual ao static/styles/translatordude.css e ao xkcd.css.
+
+   O site original é o modelo "Minima" do Blogger, sem personalização de cores. Valores tirados
+   do CSS do próprio site (não estimados):
+     - fundo da página ................ branco #ffffff
+     - texto .......................... Georgia, #333333, 13px, entrelinha 1.6
+     - links .......................... #5588aa, sem sublinhado; ao passar o mouse: #8c4600 sublinhado;
+                                        já visitados: #999999
+     - cabeçalho ...................... caixa centralizada de 836px, borda #cccccc de 1px e outra borda
+                                        igual 5px por dentro; título "MOX" Georgia 200%, MAIÚSCULAS,
+                                        espaçamento .2em, #666666; frase Trebuchet 78%, MAIÚSCULAS, #999999
+     - datas e subtítulos ............. Trebuchet 78%, MAIÚSCULAS, espaçamento .2em, #7f7f7f
+     - título da tirinha .............. Georgia 140%, normal, #8c4600 (ao passar o mouse: #333333)
+     - separadores .................... linha pontilhada 1px #cccccc
+     - imagem da tirinha .............. contorno fino #cccccc (no original tem 4px de folga branca;
+                                        aqui a folga é 0, mude --mx-img-pad para trazê-la de volta)
+
+   Para mudar o visual, mexa primeiro nas variáveis logo abaixo.
+   ===================================================================== */
+
+:root {
+  --mx-bg:          #ffffff;   /* fundo da página */
+  --mx-text:        #333333;   /* texto */
+  --mx-side:        #4c4c4c;   /* texto da barra lateral */
+  --mx-link:        #5588aa;   /* links */
+  --mx-visited:     #999999;   /* links já visitados */
+  --mx-hover:       #8c4600;   /* links ao passar o mouse */
+  --mx-title:       #8c4600;   /* título da tirinha */
+  --mx-title-hover: #333333;
+  --mx-muted:       #7f7f7f;   /* datas, subtítulos, rodapé */
+  --mx-page-title:  #666666;   /* "MOX" no cabeçalho */
+  --mx-desc:        #999999;   /* frase do cabeçalho */
+  --mx-line:        #cccccc;   /* bordas e separadores */
+  --mx-font-body:   Georgia, Serif;
+  --mx-font-ui:     'Trebuchet MS', Trebuchet, Arial, Verdana, sans-serif;
+  --mx-size:        13px;      /* tamanho do texto (o original é "small") */
+  --mx-width:       836px;     /* largura do cabeçalho e do conteúdo */
+  --mx-img-pad:     0px;       /* folga entre o contorno e a tirinha (original: 4px) */
+}
+
+/* ---------- Página ---------- */
+body:not(#mx1):not(#mx2) {
+  background: var(--mx-bg) !important;
+  color: var(--mx-text) !important;
+  font-family: var(--mx-font-body) !important;
+  font-size: var(--mx-size) !important;
+  font-weight: 400 !important;
+  line-height: 1.6em !important;
+}
+
+/* ---------- Barra lateral (se a página mostrar) ---------- */
+body:not(#mx1):not(#mx2) .left-sidebar .sidebar-section {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+  border-radius: 0 !important;
+  color: var(--mx-side) !important;
+  padding: 0 0 1.5em !important;
+  margin: 0 0 1.5em !important;
+}
+body:not(#mx1):not(#mx2) .left-sidebar .sidebar-title {
+  background: transparent !important;
+  color: var(--mx-muted) !important;
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  font-weight: 400 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  line-height: 1.4em !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 1.5em 0 .75em !important;
+}
+body:not(#mx1):not(#mx2) .left-sidebar a { color: var(--mx-link) !important; text-decoration: none !important; }
+body:not(#mx1):not(#mx2) .left-sidebar a:hover,
+body:not(#mx1):not(#mx2) .left-sidebar a:focus-visible { color: var(--mx-hover) !important; text-decoration: underline !important; }
+
+/* ---------- Área principal: conteúdo direto sobre o fundo branco ---------- */
+body:not(#mx1):not(#mx2) .comic-page {
+  background: transparent !important;
+  color: var(--mx-text) !important;
+  font-family: var(--mx-font-body) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 10px 0 !important;
+  width: 100% !important;
+  max-width: var(--mx-width) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Título da tirinha (= "post-title" do Blogger): Georgia 140%, marrom, sem negrito */
+body:not(#mx1):not(#mx2) .comic-page h1,
+body:not(#mx1):not(#mx2) .comic-page h2,
+body:not(#mx1):not(#mx2) .comic-page h3,
+body:not(#mx1):not(#mx2) .comic-page .comic-title {
+  font-family: var(--mx-font-body) !important;
+  font-weight: 400 !important;
+  line-height: 1.4em !important;
+  color: var(--mx-title) !important;
+  text-shadow: none !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  clear: both !important;
+}
+body:not(#mx1):not(#mx2) .comic-page h1,
+body:not(#mx1):not(#mx2) .comic-page .comic-title {
+  font-size: 140% !important;
+  margin: .25em 0 0 !important;
+  padding: 0 0 4px !important;
+  text-align: left !important;
+}
+
+/* Subtítulos das seções (Quadrinhos, Personagens) = "h2" do Blogger */
+body:not(#mx1):not(#mx2) .comic-page .comic-h2,
+body:not(#mx1):not(#mx2) .comic-page h2.comic-h2 {
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  line-height: 1.4em !important;
+  color: var(--mx-muted) !important;
+  margin: 1.5em 0 .75em !important;
+  display: block !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* "#1 · 19 de fevereiro de 2027" = "date-header" do Blogger */
+body:not(#mx1):not(#mx2) .comic-page .comic-meta {
+  text-align: left !important;
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  font-weight: 400 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  line-height: 1.4em !important;
+  color: var(--mx-muted) !important;
+  margin: 1.5em 0 .5em !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-meta-num { font-family: var(--mx-font-ui) !important; font-weight: 400 !important; color: var(--mx-muted) !important; }
+body:not(#mx1):not(#mx2) .comic-page .comic-meta-dot { color: var(--mx-muted); }
+
+/* ---------- Links ---------- */
+body:not(#mx1):not(#mx2) .comic-page a,
+body:not(#mx1):not(#mx2) .gold-links a {
+  color: var(--mx-link) !important;
+  text-decoration: none !important;
+}
+body:not(#mx1):not(#mx2) .comic-page a:visited,
+body:not(#mx1):not(#mx2) .gold-links a:visited { color: var(--mx-visited) !important; }
+body:not(#mx1):not(#mx2) .comic-page a:hover,
+body:not(#mx1):not(#mx2) .comic-page a:focus-visible,
+body:not(#mx1):not(#mx2) .gold-links a:hover,
+body:not(#mx1):not(#mx2) .gold-links a:focus-visible { color: var(--mx-hover) !important; text-decoration: underline !important; }
+
+/* ---------- Botões de navegação:  <<  <  Info  >  >>  (links simples com contorno, como "Older Posts") ---------- */
+body:not(#mx1):not(#mx2) .comic-page .comic-buttons {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 16px 0 !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-btn {
+  display: inline-block !important;
+  position: relative !important;
+  min-width: 0 !important;
+  padding: 6px 16px !important;
+  text-align: center !important;
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  font-weight: 400 !important;
+  line-height: 1.4em !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  color: var(--mx-link) !important;
+  background: var(--mx-bg) !important;
+  border: 1px solid var(--mx-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body:not(#mx1):not(#mx2) .comic-page a.comic-btn:hover,
+body:not(#mx1):not(#mx2) .comic-page a.comic-btn:focus-visible {
+  background: var(--mx-bg) !important;
+  color: var(--mx-hover) !important;
+  border-color: var(--mx-hover) !important;
+  text-decoration: none !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-btn.is-disabled { opacity: 0.4 !important; cursor: default !important; }
+
+/* ---------- A tirinha: sem caixa branca, só a imagem com contorno fino ---------- */
+body:not(#mx1):not(#mx2) .comic-page .comic-panel {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-panel.is-empty {
+  color: var(--mx-muted) !important;
+  font-family: var(--mx-font-ui) !important;
+  border: 1px dotted var(--mx-line) !important;
+  padding: 2rem !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-img {
+  display: block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- Recadinho / transcrição ---------- */
+body:not(#mx1):not(#mx2) .comic-page .comic-text-below,
+body:not(#mx1):not(#mx2) .comic-page .transcript {
+  background: transparent !important;
+  color: var(--mx-text) !important;
+  border: 0 !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+  border-radius: 0 !important;
+  margin: 16px 0 !important;
+  padding: 0 0 1em !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-blurb p { color: var(--mx-text); margin: 0 0 .75em; }
+body:not(#mx1):not(#mx2) .comic-page .comic-blurb p:last-child { margin-bottom: 0; }
+body:not(#mx1):not(#mx2) .comic-page .comic-transcript-toggle { text-align: center; margin: 16px 0; }
+body:not(#mx1):not(#mx2) .comic-page .comic-transcript-toggle button {
+  padding: 6px 16px !important;
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  line-height: 1.4em !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: var(--mx-link) !important;
+  background: var(--mx-bg) !important;
+  border: 1px solid var(--mx-line) !important;
+  border-radius: 0 !important;
+  cursor: pointer !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-transcript-toggle button:hover,
+body:not(#mx1):not(#mx2) .comic-page .comic-transcript-toggle button:focus-visible {
+  color: var(--mx-hover) !important;
+  border-color: var(--mx-hover) !important;
+  background: var(--mx-bg) !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .transcript[hidden] { display: none; }
+
+/* ---------- Links de baixo (original / permanente) ---------- */
+body:not(#mx1):not(#mx2) .comic-page .comic-original {
+  text-align: center !important;
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  color: var(--mx-muted) !important;
+  word-break: break-word !important;
+}
+
+/* ---------- Página principal do quadrinho (/quadrinhos/mox/) ---------- */
+body:not(#mx1):not(#mx2) .comic-page .comic-back { margin-top: 0; }
+body:not(#mx1):not(#mx2) .comic-page .comic-tagline {
+  text-align: center !important;
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  font-weight: 400 !important;
+  color: var(--mx-desc) !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-desc { color: var(--mx-text); }
+body:not(#mx1):not(#mx2) .comic-page .comic-desc h2 {
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  color: var(--mx-muted) !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-latest {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px dotted var(--mx-line) !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+  border-radius: 0 !important;
+  padding: .4rem 1.25rem !important;
+  text-align: center !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-date { color: var(--mx-muted); }
+
+/* ---------- Tabela com a lista de tirinhas ---------- */
+body:not(#mx1):not(#mx2) .comic-page .comic-archive-wrap {
+  overflow-x: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-archive {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: transparent !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-archive th {
+  background: transparent !important;
+  color: var(--mx-muted) !important;
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  font-weight: 400 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-archive td {
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+  color: var(--mx-text) !important;
+  font-weight: 400 !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-archive tbody tr,
+body:not(#mx1):not(#mx2) .comic-page .comic-archive tbody tr:nth-child(even),
+body:not(#mx1):not(#mx2) .comic-page .comic-archive tbody tr:hover { background: transparent; }
+body:not(#mx1):not(#mx2) .comic-page .comic-archive .c-num {
+  font-family: var(--mx-font-ui) !important;
+  color: var(--mx-muted) !important;
+  text-align: center !important;
+}
+
+/* ---------- Personagens (caso o _index.md tenha "characters:") ---------- */
+body:not(#mx1):not(#mx2) .comic-page .comic-char {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+  border-radius: 0 !important;
+  padding: 0 0 1.5em !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-char-name {
+  font-family: var(--mx-font-body) !important;
+  color: var(--mx-title) !important;
+}
+body:not(#mx1):not(#mx2) .comic-page .comic-char-facts dt { font-weight: 700; color: var(--mx-text); }
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 600px) {
+  body:not(#mx1):not(#mx2) .comic-page { padding: 8px 0; }
+  body:not(#mx1):not(#mx2) .comic-page .comic-btn,
+  body:not(#mx1):not(#mx2) .comic-page .comic-transcript-toggle button { padding: 6px 12px; }
+}
+
+/* =====================================================================
+   REFORÇOS: o CSS antigo (styles_old.css) usa seletores fortes (main h1, header nav.banner-navbar ...)
+   e até "border-radius: 0 !important" em tudo. Por isso as regras acima usam !important e aqui
+   ficam os elementos que o tema antigo enfeita e que precisam ser desligados.
+   ===================================================================== */
+
+/* Fundo da página: branco liso, sem a "chuva de bolinhas verdes" (body::before) */
+html:not(#mx1),
+body:not(#mx1):not(#mx2) { background: var(--mx-bg) !important; background-image: none !important; color: var(--mx-text) !important; }
+body:not(#mx1):not(#mx2)::before { display: none !important; background: none !important; animation: none !important; }
+
+/* Janela principal <main>: sem a moldura de asteriscos, sem o fundo escuro translúcido */
+body:not(#mx1):not(#mx2) main#content,
+body:not(#mx1):not(#mx2) main {
+  border: 0 !important;
+  border-image: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--mx-text) !important;
+}
+
+/* Rodapé: linha pontilhada em cima, MAIÚSCULAS espaçadas, centralizado (= "#footer" do Blogger) */
+body:not(#mx1):not(#mx2) footer {
+  border: 0 !important;
+  border-image: none !important;
+  border-top: 1px dotted var(--mx-line) !important;
+  background: transparent !important;
+  color: var(--mx-muted) !important;
+  box-shadow: none !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  letter-spacing: .1em !important;
+  line-height: 1.6em !important;
+}
+body:not(#mx1):not(#mx2) footer a,
+body:not(#mx1):not(#mx2) footer a:visited { color: var(--mx-link) !important; text-decoration: none !important; }
+body:not(#mx1):not(#mx2) footer a:hover,
+body:not(#mx1):not(#mx2) footer a:focus { color: var(--mx-hover) !important; text-decoration: underline !important; background: transparent !important; }
+
+/* Barra lateral (se alguma página mostrar) */
+body:not(#mx1):not(#mx2) aside {
+  border: 0 !important;
+  border-image: none !important;
+  background: transparent !important;
+  color: var(--mx-side) !important;
+  box-shadow: none !important;
+}
+
+/* =====================================================================
+   MENU DO SITE = lista "Pages" do original (Posts, Projetos, Equipe...)
+   Georgia, texto normal (sem MAIÚSCULAS nem espaçamento), links azuis e cinza nos já visitados,
+   sem linhas em volta, alinhado à esquerda logo abaixo da caixa do cabeçalho "mox".
+   ===================================================================== */
+body:not(#mx1):not(#mx2) header,
+body:not(#mx1):not(#mx2) header nav.banner-navbar,
+body:not(#mx1):not(#mx2) header nav.banner-navbar .banner-navbar-inner,
+body:not(#mx1):not(#mx2) header nav.banner-navbar .banner-navbar-inner > ul {
+  background: var(--mx-bg) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+}
+body:not(#mx1):not(#mx2) header { margin-top: 0 !important; }
+body:not(#mx1):not(#mx2) header nav.banner-navbar { padding: 0 !important; }
+body:not(#mx1):not(#mx2) header nav.banner-navbar .navbar-logo { display: none !important; }
+body:not(#mx1):not(#mx2) header nav.banner-navbar .banner-navbar-inner {
+  max-width: var(--mx-width);
+  margin: 0 auto !important;
+  padding: 10px 0 !important;
+  justify-content: flex-start !important;
+  align-items: baseline !important;
+  box-sizing: border-box;
+}
+body:not(#mx1):not(#mx2) header nav.banner-navbar .banner-navbar-inner > ul {
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  flex-wrap: wrap;
+  justify-content: flex-start !important;
+}
+body:not(#mx1):not(#mx2) header nav.banner-navbar ul li { background: transparent !important; }
+
+/* texto dos itens e links */
+body:not(#mx1):not(#mx2) header nav.banner-navbar a,
+body:not(#mx1):not(#mx2) header nav.banner-navbar strong {
+  font-family: var(--mx-font-body) !important;
+  font-size: 100% !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  color: var(--mx-link) !important;
+  background: transparent !important;
+}
+body:not(#mx1):not(#mx2) header nav.banner-navbar a:visited { color: var(--mx-visited) !important; }
+body:not(#mx1):not(#mx2) header nav.banner-navbar a:hover,
+body:not(#mx1):not(#mx2) header nav.banner-navbar a:focus,
+body:not(#mx1):not(#mx2) header nav.banner-navbar li:hover > strong,
+body:not(#mx1):not(#mx2) header nav.banner-navbar li:focus-within > strong {
+  color: var(--mx-hover) !important;
+  text-decoration: underline !important;
+  background: transparent !important;
+}
+body:not(#mx1):not(#mx2) header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+body:not(#mx1):not(#mx2) header nav.banner-navbar > .banner-navbar-inner > ul > li > strong {
+  display: block !important;
+  padding: 6px 17px !important;
+  line-height: 1.6em !important;
+}
+
+/* submenus (Posts, Quadrinhos, RSS): caixa branca com contorno fino */
+body:not(#mx1):not(#mx2) header nav.banner-navbar ul ul {
+  background: var(--mx-bg) !important;
+  border: 1px solid var(--mx-line) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+body:not(#mx1):not(#mx2) header nav.banner-navbar ul ul li a {
+  padding: 6px 15px !important;
+  background: transparent !important;
+}
+@media (max-width: 800px) {
+  body:not(#mx1):not(#mx2) header nav.banner-navbar .banner-navbar-inner { flex-wrap: wrap; }
+}
+
+/* Títulos: o tema antigo pinta h1/h2/h3 com degradê recortado no texto + filtro de contorno + faixa de asteriscos embaixo */
+body:not(#mx1):not(#mx2) main .comic-page h1,
+body:not(#mx1):not(#mx2) main .comic-page h2,
+body:not(#mx1):not(#mx2) main .comic-page h3 {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  filter: none !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  padding-bottom: 0 !important;
+  text-align: left !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page h1,
+body:not(#mx1):not(#mx2) main .comic-page .comic-title { color: var(--mx-title) !important; font-size: 140% !important; padding-bottom: 4px !important; }
+body:not(#mx1):not(#mx2) main .comic-page h2.comic-h2,
+body:not(#mx1):not(#mx2) main .comic-page .comic-desc h2 { color: var(--mx-muted) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-char-name { color: var(--mx-title) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-meta,
+body:not(#mx1):not(#mx2) main .comic-page .comic-meta * { filter: none !important; text-shadow: none !important; }
+body:not(#mx1):not(#mx2) main .comic-page p,
+body:not(#mx1):not(#mx2) main .comic-page li { text-align: left !important; color: var(--mx-text) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-original,
+body:not(#mx1):not(#mx2) main .comic-page .comic-tagline,
+body:not(#mx1):not(#mx2) main .comic-page .comic-latest { text-align: center !important; }
+body:not(#mx1):not(#mx2) main .comic-page p.comic-meta { color: var(--mx-muted) !important; text-align: left !important; }
+body:not(#mx1):not(#mx2) main .comic-page p.comic-original { color: var(--mx-muted) !important; }
+body:not(#mx1):not(#mx2) main .comic-page p.comic-tagline { color: var(--mx-desc) !important; }
+
+/* Links (o tema antigo pinta de azul/lilás com :visited) */
+body:not(#mx1):not(#mx2) main .comic-page a,
+body:not(#mx1):not(#mx2) main .gold-links a { color: var(--mx-link) !important; background: transparent !important; }
+body:not(#mx1):not(#mx2) main .comic-page a:visited,
+body:not(#mx1):not(#mx2) main .gold-links a:visited { color: var(--mx-visited) !important; background: transparent !important; }
+body:not(#mx1):not(#mx2) main .comic-page a:hover,
+body:not(#mx1):not(#mx2) main .comic-page a:focus,
+body:not(#mx1):not(#mx2) main .gold-links a:hover,
+body:not(#mx1):not(#mx2) main .gold-links a:focus { color: var(--mx-hover) !important; text-decoration: underline !important; }
+
+/* Botões de navegação (inclusive os apagados e os já visitados) */
+body:not(#mx1):not(#mx2) main .comic-page .comic-btn,
+body:not(#mx1):not(#mx2) main .comic-page .comic-btn:visited,
+body:not(#mx1):not(#mx2) main .comic-page .comic-btn.is-disabled {
+  background: var(--mx-bg) !important;
+  background-image: none !important;
+  color: var(--mx-link) !important;
+  border: 1px solid var(--mx-line) !important;
+  text-shadow: none !important;
+  filter: none !important;
+  border-radius: 0 !important;
+  text-decoration: none !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page a.comic-btn:hover,
+body:not(#mx1):not(#mx2) main .comic-page a.comic-btn:focus { background: var(--mx-bg) !important; color: var(--mx-hover) !important; border-color: var(--mx-hover) !important; text-decoration: none !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-btn.is-disabled { opacity: 0.4 !important; }
+
+/* Tabela da lista de tirinhas: o tema antigo põe borda branca e cabeçalho branco */
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive th { background: transparent !important; color: var(--mx-muted) !important; margin: 0 !important; padding: 6px 10px !important; border: 0 !important; border-bottom: 1px dotted var(--mx-line) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive td { border: 0 !important; border-bottom: 1px dotted var(--mx-line) !important; padding: 6px 10px !important; color: var(--mx-text) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive .c-num { color: var(--mx-muted) !important; }
+
+/* Marcadores de lista em forma de asterisco do tema antigo */
+body:not(#mx1):not(#mx2) main .comic-page ul li::before { display: none !important; }
+
+/* Texto: o tema antigo põe degradê recortado no texto (background-clip: text) e filtros de contorno/sombra
+   em parágrafos, links e menu. Aqui tudo vira texto normal. */
+body:not(#mx1):not(#mx2) header nav.banner-navbar *,
+body:not(#mx1):not(#mx2) main .comic-page *:not(img):not(.comic-btn):not(.comic-panel):not(.comic-text-below):not(.transcript):not(.comic-latest):not(.comic-char):not(.comic-archive-wrap) {
+  filter: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-stroke: 0 !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page p,
+body:not(#mx1):not(#mx2) main .comic-page li,
+body:not(#mx1):not(#mx2) main .comic-page span,
+body:not(#mx1):not(#mx2) main .comic-page time,
+body:not(#mx1):not(#mx2) main .comic-page a,
+body:not(#mx1):not(#mx2) main .comic-page .comic-blurb,
+body:not(#mx1):not(#mx2) main .comic-page .comic-text,
+body:not(#mx1):not(#mx2) main .comic-page .comic-original,
+body:not(#mx1):not(#mx2) footer *,
+body:not(#mx1):not(#mx2) main .comic-page .comic-btn { text-shadow: none !important; }
+body:not(#mx1):not(#mx2) main .comic-page p,
+body:not(#mx1):not(#mx2) main .comic-page li,
+body:not(#mx1):not(#mx2) main .comic-page span,
+body:not(#mx1):not(#mx2) main .comic-page time { background-image: none !important; }
+
+/* =====================================================================
+   CABEÇALHO DA MOX (= "#header-wrapper" do Blogger)
+   Caixa centralizada com duas bordas finas, título "mox" e a frase embaixo.
+   O bloco ".mox-header" vem de layouts/partials/header.html (só aparece nas páginas da Mox).
+   ===================================================================== */
+body:not(#mx1):not(#mx2) .mox-header {
+  width: 100%;
+  max-width: var(--mx-width);
+  box-sizing: border-box;
+  margin: 10px auto;
+  border: 1px solid var(--mx-line);
+  background: var(--mx-bg);
+}
+body:not(#mx1):not(#mx2) .mox-header-inner {
+  margin: 5px;
+  border: 1px solid var(--mx-line);
+  text-align: center;
+  color: var(--mx-page-title);
+}
+body:not(#mx1):not(#mx2) .mox-header a.mox-title,
+body:not(#mx1):not(#mx2) .mox-header a.mox-title:visited,
+body:not(#mx1):not(#mx2) .mox-header a.mox-title:hover {
+  display: block;
+  margin: 5px 5px 0;
+  padding: 15px 20px .25em;
+  font-family: var(--mx-font-body) !important;
+  font-size: 200% !important;
+  font-weight: 400 !important;
+  line-height: 1.2em;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  color: var(--mx-page-title) !important;
+}
+body:not(#mx1):not(#mx2) .mox-header .mox-description {
+  margin: 0 auto 5px;
+  padding: 0 20px 15px;
+  max-width: 700px;
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  line-height: 1.4em;
+  text-align: center !important;
+  color: var(--mx-desc) !important;
+}
+
+/* Contorno fino em volta da imagem da tirinha (= ".post img" do Blogger), sem a folga branca */
+body:not(#mx1):not(#mx2) main .comic-page .comic-panel img,
+body:not(#mx1):not(#mx2) main .comic-page .comic-img {
+  border: 1px solid var(--mx-line) !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+  padding: var(--mx-img-pad) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page a.comic-zoom,
+body:not(#mx1):not(#mx2) main .comic-page a.comic-zoom:hover,
+body:not(#mx1):not(#mx2) main .comic-page a.comic-zoom:focus {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+  padding: 0 !important;
+  text-decoration: none !important;
+  display: block !important;
+  line-height: 0 !important;
+}
+
+/* =====================================================================
+   "ÚLTIMO QUADRINHO" E PERSONAGENS (página /quadrinhos/mox/)
+   O tema antigo enfeita estas caixas com moldura grossa (de asteriscos), sombras e textos coloridos,
+   e a regra de limpeza geral lá em cima as deixa de fora de propósito. Aqui elas (e tudo que
+   há dentro delas) são limpas de verdade e ganham o visual da Mox: linhas pontilhadas finas e texto normal.
+   ===================================================================== */
+body:not(#mx1):not(#mx2) main .comic-page .comic-latest,
+body:not(#mx1):not(#mx2) main .comic-page .comic-char,
+body:not(#mx1):not(#mx2) main .comic-page .comic-latest *,
+body:not(#mx1):not(#mx2) main .comic-page .comic-char * {
+  filter: none !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background-image: none !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-latest::before,
+body:not(#mx1):not(#mx2) main .comic-page .comic-latest::after { content: none !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-char::before,
+body:not(#mx1):not(#mx2) main .comic-page .comic-char::after {
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  filter: none !important;
+}
+
+/* barra "Último quadrinho: #8 – ...": só duas linhas pontilhadas finas */
+body:not(#mx1):not(#mx2) main .comic-page .comic-latest {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px dotted var(--mx-line) !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+  padding: .4rem 1.25rem !important;
+  margin: 1.5em 0 !important;
+  color: var(--mx-text) !important;
+  text-align: center !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-latest * {
+  background: transparent !important;
+  border: 0 !important;
+  color: inherit !important;
+}
+
+/* cartões de personagem: sem moldura, só uma linha pontilhada embaixo; texto normal */
+body:not(#mx1):not(#mx2) main .comic-page .comic-char {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+  padding: 0 0 1.5em !important;
+  color: var(--mx-text) !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-char *:not(img) {
+  background: transparent !important;
+  border: 0 !important;
+  color: inherit !important;
+  font-family: var(--mx-font-body) !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-char strong,
+body:not(#mx1):not(#mx2) main .comic-page .comic-char b { color: var(--mx-text) !important; font-weight: 700 !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-char em,
+body:not(#mx1):not(#mx2) main .comic-page .comic-char i { color: var(--mx-text) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-char p,
+body:not(#mx1):not(#mx2) main .comic-page .comic-char li,
+body:not(#mx1):not(#mx2) main .comic-page .comic-char dd { color: var(--mx-text) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-char dt { color: var(--mx-text) !important; font-weight: 700 !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-char .comic-char-name {
+  color: var(--mx-title) !important;
+  font-size: 140% !important;
+  line-height: 1.4em !important;
+  margin: 0 0 .25em !important;
+  text-align: left !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-char a { color: var(--mx-link) !important; text-decoration: none !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-char a:visited { color: var(--mx-visited) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-char a:hover,
+body:not(#mx1):not(#mx2) main .comic-page .comic-char a:focus { color: var(--mx-hover) !important; text-decoration: underline !important; }
+/* a imagem do personagem: contorno fino cinza, como as imagens do original */
+body:not(#mx1):not(#mx2) main .comic-page .comic-char img {
+  border: 1px solid var(--mx-line) !important;
+  padding: var(--mx-img-pad) !important;
+  background: none !important;
+  box-sizing: border-box !important;
+}
+
+/* =====================================================================
+   TABELA DA LISTA DE TIRINHAS E RODAPÉ
+   O tema antigo põe moldura grossa na tabela e contorno + sombra grossos nos textos (números, datas,
+   cabeçalho da tabela e rodapé). A regra de limpeza geral deixa a tabela de fora, então aqui ela
+   (e tudo que há dentro dela) e o rodapé são limpos de verdade.
+   ===================================================================== */
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive-wrap,
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive-wrap *,
+body:not(#mx1):not(#mx2) footer,
+body:not(#mx1):not(#mx2) footer * {
+  filter: none !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  -webkit-text-fill-color: currentcolor !important;
+  paint-order: normal !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  border-image: none !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background-image: none !important;
+}
+
+/* tabela: sem moldura em volta, só as linhas pontilhadas entre as linhas */
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive-wrap,
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive,
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive thead,
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive tbody,
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive tr {
+  border: 0 !important;
+  background: transparent !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive th,
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive td {
+  font-family: var(--mx-font-body) !important;
+  font-size: 100% !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  color: var(--mx-text) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px dotted var(--mx-line) !important;
+  padding: 6px 10px !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive th {
+  font-family: var(--mx-font-ui) !important;
+  font-size: 78% !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  color: var(--mx-muted) !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive td.c-num,
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive .c-num {
+  font-family: var(--mx-font-ui) !important;
+  color: var(--mx-muted) !important;
+  text-align: center !important;
+}
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive td:last-child { color: var(--mx-muted) !important; white-space: nowrap; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive a { color: var(--mx-link) !important; text-decoration: none !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive a:visited { color: var(--mx-visited) !important; }
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive a:hover,
+body:not(#mx1):not(#mx2) main .comic-page .comic-archive a:focus { color: var(--mx-hover) !important; text-decoration: underline !important; }
+
+/* rodapé: texto normal em MAIÚSCULAS espaçadas, centralizado (= "#footer" do Blogger) */
+body:not(#mx1):not(#mx2) footer,
+body:not(#mx1):not(#mx2) footer * {
+  font-family: var(--mx-font-body) !important;
+  font-size: 100% !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+  line-height: 1.6em !important;
+  text-align: center !important;
+}
+body:not(#mx1):not(#mx2) footer,
+body:not(#mx1):not(#mx2) footer p,
+body:not(#mx1):not(#mx2) footer span,
+body:not(#mx1):not(#mx2) footer div,
+body:not(#mx1):not(#mx2) footer li { color: var(--mx-muted) !important; background: transparent !important; }
+body:not(#mx1):not(#mx2) footer a { color: var(--mx-link) !important; text-decoration: none !important; background: transparent !important; }
+body:not(#mx1):not(#mx2) footer a:visited { color: var(--mx-visited) !important; }
+body:not(#mx1):not(#mx2) footer a:hover,
+body:not(#mx1):not(#mx2) footer a:focus { color: var(--mx-hover) !important; text-decoration: underline !important; }
+
+/* =====================================================================
+   ROLAGEM DA PÁGINA
+   O tema antigo prende a página na altura da janela e deixa só o <main> rolar. Aqui é o contrário:
+   nada tem altura fixa nem rolagem própria, então quem rola é a página inteira (barra de rolagem da janela).
+   ===================================================================== */
+html:not(#mx1) {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-color: var(--mx-line) var(--mx-bg);
+}
+body:not(#mx1):not(#mx2) {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body:not(#mx1):not(#mx2) .layout,
+body:not(#mx1):not(#mx2) main#content,
+body:not(#mx1):not(#mx2) main {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body:not(#mx1):not(#mx2) .layout { padding-top: 0 !important; align-items: flex-start !important; }
+body:not(#mx1):not(#mx2) aside {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  align-self: flex-start !important;
+}

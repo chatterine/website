@@ -2,7 +2,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Homepage de Famitino Retraduções</title>
-  {{ partial "social-meta.html" . }}
+  {{/* Tirinhas: o corpo do .md (recadinho / texto do título) vira a descrição da prévia do link (Discord etc.). */}}
+  {{- $social := partial "social-meta.html" . -}}
+  {{- $text := "" -}}
+  {{- if and .IsPage (eq .Section "quadrinhos") -}}
+    {{- $text = trim (replaceRE `\s+` " " (.Content | plainify | htmlUnescape)) " " -}}
+  {{- end -}}
+  {{- with $text }}
+  {{/* tira as descrições que o social-meta.html já tenha posto, para não ficarem duplicadas */}}
+  {{ replaceRE `<meta\s[^>]*(name|property)=["']?(og:|twitter:)?description\b[^>]*>` "" $social | safeHTML }}
+  <meta name="description" content="{{ . }}">
+  <meta property="og:description" content="{{ . }}">
+  <meta name="twitter:description" content="{{ . }}">
+  {{- else }}
+  {{ $social }}
+  {{- end }}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

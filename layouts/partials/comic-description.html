@@ -1,0 +1,8 @@
+{{- /* Devolve o texto do título (o recadinho embaixo da tirinha) em texto puro,
+       para a prévia do link nas redes sociais. Fora das tirinhas, devolve "". */ -}}
+{{- $text := "" -}}
+{{- if and .IsPage (eq .Section "quadrinhos") -}}
+  {{- $text = .Content | plainify | htmlUnescape -}}
+  {{- $text = trim (replaceRE `\s+` " " $text) " " -}}
+{{- end -}}
+{{- return $text -}}

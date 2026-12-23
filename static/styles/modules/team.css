@@ -1,0 +1,92 @@
+/* Módulo: team (separado de styles_old.css / quadrinhos.css) */
+
+/* Time page (/team/): same look as the "Necrotério" table. */
+.team-page .morgue-wrap {
+  margin-top: 1em;
+  overflow-x: auto;
+  border: 2px solid #c8f4fc;
+  box-shadow: inset 0 0 0 2px #020d11;
+  background: #000;
+}
+
+.team-page table.morgue {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: #c8f4fc;
+}
+
+.team-page .morgue th,
+.team-page .morgue td {
+  padding: 6px 12px;
+  text-align: left;
+  vertical-align: middle;
+  border: 0;
+  border-top: 1px solid #12306a;
+}
+
+.team-page .morgue th {
+  font-family: var(--heading-font);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: #c8f4fc;
+  text-shadow: 0 2px 0 #0e4d5c;
+  border-top: 0;
+  border-bottom: 2px solid #c8f4fc;
+  background: linear-gradient(to bottom, #000000 0%, #000000 40%, #14199c 40%, #14199c 60%, #000000 60%, #000000 100%);
+}
+
+.team-page .morgue tbody tr:nth-child(even) {
+  background: rgba(200, 244, 252, 0.06);
+}
+
+/* name cell: plain gold-white text, or a link (the cell must not carry the blue text gradient, or the link would double up) */
+.team-page .morgue td.t-name {
+  font-family: var(--font);
+  font-weight: normal;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff9b8;
+  filter: none;
+}
+
+.team-page .team-empty {
+  margin-top: 1em;
+}
+
+.team-page h2.team-section-title {
+  margin: 1.8em 0 0;
+  padding-bottom: 0.2em;
+  font-size: 1.5em;
+  text-align: left;
+  border-bottom: 2px solid var(--gold-mid);
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+/* ---------------------------------------------------------------------------
+   TABELAS LEVES (principal causa da lentidão)
+   O tema aplica a TODA célula de tabela ("main td") um degradê recortado no texto + um filtro
+   com 8 sombras empilhadas. Numa tabela grande isso significa centenas de filtros que o navegador
+   redesenha a cada rolagem (e ainda por cima sobre as miniaturas). Aqui as células das tabelas do
+   site usam cor sólida + text-shadow simples, com quase o mesmo visual e sem filtro.
+   --------------------------------------------------------------------------- */
+.team-page .morgue td {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #d6f6fd;
+  filter: none;
+  text-shadow: 1px 0 0 #08252d, -1px 0 0 #08252d, 0 1px 0 #08252d, 0 -1px 0 #08252d, 1px 1px 0 #020d11;
+}
+
+/* links dentro das tabelas já têm o próprio degradê dourado + filtro; o text-shadow herdado da célula
+   cobria o degradê e escurecia o nome */
+.team-page .morgue td a {
+  text-shadow: none;
+}

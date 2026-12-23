@@ -1,0 +1,324 @@
+/* Módulo: header (separado de styles_old.css / quadrinhos.css) */
+
+/* -------------------------------------------------------- */
+/* HEADER                                                   */
+/* -------------------------------------------------------- */
+header {
+  grid-area: header;
+  margin: 0 calc(-1 * var(--margin));
+  font-size: 1.2em;
+  border: none;
+  background: var(--sidebar-background-color);
+  color: var(--sidebar-text-color);
+  overflow: visible;
+  position: relative;
+}
+
+/* -------------------------------------------------------- */
+/* RETRO SHADED NAVBAR WITH EMBEDDED LOGO                   */
+/* -------------------------------------------------------- */
+header nav.banner-navbar {
+  width: 100%;
+  margin-bottom: 0;
+  padding: 0;
+  border: solid #c8f4fc;
+  border-width: 2px 0;
+  box-shadow:
+    inset 0 2px 0 #020d11,
+    inset 0 -2px 0 #020d11;
+  /* Black background with horizontal deep blue line across the middle */
+  background: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 40%,
+    #14199c 40%,
+    #14199c 60%,
+    #000000 60%,
+    #000000 100%
+  );
+}
+
+.banner-navbar-inner {
+  display: flex;
+  align-items: stretch;
+  min-height: 44px;
+  width: 100%;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 2px 10px;
+  margin-right: 12px;
+  border-right: 1px solid #000000;
+  text-decoration: none;
+  background: transparent;
+}
+
+.navbar-logo:hover,
+.navbar-logo:focus {
+  background: transparent;
+}
+
+.navbar-logo img {
+  height: 38px;
+  max-width: 180px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  border: none;
+}
+
+header nav.banner-navbar > .banner-navbar-inner > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 4px 10px 4px 0;
+  list-style: none;
+  user-select: none;
+}
+
+header nav.banner-navbar ul li {
+  position: relative;
+}
+
+/* Shaded text styling */
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > strong {
+  color: #c8f4fc;
+  text-shadow: 0 2px 0 #0e4d5c;
+  text-decoration: none;
+  font-weight: normal;
+  font-family: var(--heading-font);
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a:hover,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a:focus,
+header nav.banner-navbar > .banner-navbar-inner > ul > li:hover > strong,
+header nav.banner-navbar > .banner-navbar-inner > ul > li:focus-within > strong {
+  background: #14199c;
+  color: #ffffff;
+  text-shadow: 0 2px 0 #000000;
+  text-decoration: none;
+}
+
+/* Subnavigation (Drop-Down): */
+header nav.banner-navbar ul ul {
+  background: #000000;
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding: 0.5em;
+  z-index: 20;
+  border: 1px solid #c8f4fc;
+  box-shadow: 0 2px 0 #020d11;
+  min-width: 160px;
+  list-style: none;
+  margin: 0;
+}
+
+header nav.banner-navbar ul li:hover ul,
+header nav.banner-navbar ul li:focus-within ul {
+  display: block;
+}
+
+header nav.banner-navbar ul ul li a {
+  display: block;
+  padding: 3px 6px;
+  color: #c8f4fc;
+  text-shadow: 0 1px 0 #0e4d5c;
+  text-decoration: none;
+}
+
+header nav.banner-navbar ul ul li a:hover,
+header nav.banner-navbar ul ul li a:focus {
+  background: #14199c;
+  color: #ffffff;
+  text-shadow: none;
+}
+
+/* -------------------------------------------------------- */
+/* SIDEBAR NAVIGATION                                       */
+/* -------------------------------------------------------- */
+nav {
+  margin-bottom: 3em;
+}
+
+nav .sidebar-title {
+  margin-bottom: 0.5em;
+}
+
+nav ul {
+  margin: 0 -5px;
+  padding: 0;
+  list-style: none;
+  user-select: none;
+}
+
+nav ul li {
+  margin-bottom: 0;
+}
+
+nav > ul li > a,
+nav > ul li > strong {
+  display: inline-block;
+}
+
+nav > ul li > a,
+nav > ul li > details summary,
+nav > ul li > strong {
+  padding: 3px 6px;
+}
+
+nav > ul li > a.active,
+nav > ul li > details.active summary {
+  background: #ffffff;
+  color: #000000;
+  font-weight: normal;
+}
+
+nav ul summary {
+  cursor: pointer;
+}
+
+nav ul ul li > a {
+  padding-left: 30px;
+}
+
+@media (max-width: 800px) {
+nav {
+    padding: 0;
+  }
+nav > ul {
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.2;
+    align-content: center;
+  }
+nav > ul li > a,
+nav > ul li > details summary,
+nav > ul li > strong {
+    padding: 0.5em;
+  }
+.banner-navbar-inner {
+    min-width: 0;
+  }
+header nav.banner-navbar > .banner-navbar-inner > ul {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0;
+  }
+header nav.banner-navbar > .banner-navbar-inner > ul > li {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    position: static;
+  }
+header nav.banner-navbar ul ul {
+    left: 0;
+    right: 0;
+  }
+}
+
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > strong,
+header nav.banner-navbar ul ul li a {
+  text-shadow: 1px 1px 0 #136b80, 2px 2px 0 #136b80, 3px 3px 0 #136b80, 4px 4px 0 #136b80;
+}
+
+header {
+  background-color: transparent;
+}
+
+/* Silver-plated navbar scrollbar */
+header nav.banner-navbar > .banner-navbar-inner > ul {
+  scrollbar-color: #f1f3f5 #0f1012;
+}
+
+@supports selector(::-webkit-scrollbar) {
+header nav.banner-navbar > .banner-navbar-inner > ul {
+    scrollbar-color: auto;
+  }
+header nav.banner-navbar > .banner-navbar-inner > ul::-webkit-scrollbar {
+    height: 14px;
+  }
+header nav.banner-navbar > .banner-navbar-inner > ul::-webkit-scrollbar-track {
+    background: #0f1012;
+  }
+header nav.banner-navbar > .banner-navbar-inner > ul::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ffffff 0%, #f1f3f5 38%, #e0e3e7 62%, #d2d6db 100%);
+    border: 1px solid #2b2d31;
+  }
+}
+
+/* No black line beside the logo */
+.navbar-logo {
+  border-right: none;
+}
+
+.navbar-logo,
+.navbar-logo:hover,
+.navbar-logo:focus {
+  text-decoration: none !important;
+}
+
+/* -------------------------------------------------------- */
+/* THICKER DOTGOTHIC16 TEXT                                 */
+/* -------------------------------------------------------- */
+/* DotGothic16 only ships a regular weight, so "bold" makes the browser
+   thicken the strokes itself. Applies to everything using --heading-font. */
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > strong {
+  font-weight: bold;
+  font-synthesis: weight;
+}
+
+/* -------------------------------------------------------- */
+/* NAVBAR TEXT: SAME SOFT GRADIENT + VERY DARK OUTLINE      */
+/* -------------------------------------------------------- */
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > strong,
+header nav.banner-navbar ul ul li a {
+  background-color: transparent;
+  background-image: var(--blue-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: var(--blue-shadow);
+  line-height: 1.5;
+}
+
+/* Hover / focus: keep the deep blue highlight behind the text. Two background
+   layers: the gradient is clipped to the letters, the highlight fills the box. */
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a:hover,
+header nav.banner-navbar > .banner-navbar-inner > ul > li > a:focus,
+header nav.banner-navbar > .banner-navbar-inner > ul > li:hover > strong,
+header nav.banner-navbar > .banner-navbar-inner > ul > li:focus-within > strong,
+header nav.banner-navbar ul ul li a:hover,
+header nav.banner-navbar ul ul li a:focus {
+  background-color: transparent;
+  background-image: var(--blue-gradient), linear-gradient(#14199c, #14199c);
+  -webkit-background-clip: text, border-box;
+  background-clip: text, border-box;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(1px 0 0 var(--blue-mid)) drop-shadow(-1px 0 0 var(--blue-mid)) drop-shadow(0 1px 0 var(--blue-mid)) drop-shadow(0 -1px 0 var(--blue-mid));
+}
+
+@supports not selector(::-webkit-scrollbar) {
+header nav.banner-navbar > .banner-navbar-inner > ul {
+    scrollbar-color: #f1f3f5 #0f1012;
+  }
+}

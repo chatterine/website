@@ -1,0 +1,97 @@
+{{ define "main" }}
+
+<div class="gold-links loc-page">
+  <h1>{{ .Title }}</h1>
+  <p class="loc-intro">{{ i18n "locListIntro" }}</p>
+  {{ .Content }}
+
+  {{/* A lista vem de data/localizacoes.yaml (veja os comentários no arquivo). */}}
+  {{ $franchises := slice }}
+  {{ with hugo.Data.localizacoes }}{{ $franchises = .franquias | default slice }}{{ end }}
+
+  {{ $areas := slice }}
+  {{ with hugo.Data.localizacoes }}{{ $areas = .areas | default slice }}{{ end }}
+
+  {{ $ids := slice }}
+  {{ range $areas }}{{ $ids = $ids | append .id }}{{ end }}
+
+  {{/* jogos sem área (ou com um id que não existe) */}}
+  {{ $pending := false }}
+  {{ range $franchises }}
+    {{ range .jogos }}
+      {{ if not (in $ids (.area | default "")) }}
+        {{ $pending = true }}
+        {{ with .area }}{{ warnf "Área desconhecida: %q (data/localizacoes.yaml)" . }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if $pending }}
+    {{ $areas = $areas | append (dict "id" "" "titulo" (i18n "locUnsorted")) }}
+  {{ end }}
+
+  <p class="loc-index">
+    {{ range $areas }}<a href="#{{ .titulo | anchorize }}">{{ .titulo }}</a> {{ end }}
+  </p>
+
+  {{ range $area := $areas }}
+    <section id="{{ $area.titulo | anchorize }}">
+      <h2 class="loc-section-title">{{ $area.titulo }}</h2>
+      {{ with $area.descricao }}<div>{{ . | markdownify }}</div>{{ end }}
+
+      {{ $empty := true }}
+      {{ range $franchises }}
+        {{ $games := slice }}
+        {{ range .jogos }}
+          {{ $id := .area | default "" }}
+          {{ if not (in $ids $id) }}{{ $id = "" }}{{ end }}
+          {{ if eq $id $area.id }}{{ $games = $games | append . }}{{ end }}
+        {{ end }}
+        {{ if $games }}
+          {{ $empty = false }}
+          <h3 class="loc-franchise">{{ .franquia }}</h3>
+    <div class="loc-wrap">
+      <table class="loc-list">
+        <thead>
+          <tr>
+            <th>{{ i18n "locGame" }}</th>
+            <th>{{ i18n "morgueConsole" }}</th>
+            <th>{{ i18n "projectStatus" }}</th>
+            <th>{{ i18n "locNames" }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range $games }}
+            {{ $project := false }}
+            {{ with .projeto }}
+              {{ $project = site.GetPage (printf "/projects/%s" .) }}
+              {{ if not $project }}{{ warnf "Projeto não encontrado: %q (data/localizacoes.yaml)" . }}{{ end }}
+            {{ end }}
+            {{ $title := .titulo }}{{ $console := .console }}{{ $status := .status }}
+            {{ with $project }}
+              {{ $title = $title | default .Title }}
+              {{ $console = $console | default .Params.console }}
+              {{ $status = $status | default .Params.status | default (cond (eq .Params.category "concluido") "Concluído" "Em andamento") }}
+            {{ end }}
+            {{ $names := false }}
+            {{ with .nomes }}
+              {{ $names = site.GetPage (printf "/localizacoes/%s" .) }}
+              {{ if not $names }}{{ warnf "Página de nomes não encontrada: content/localizacoes/%s.md" . }}{{ end }}
+            {{ end }}
+            <tr>
+              <td>{{ with $project }}<a href="{{ .RelPermalink }}">{{ $title }}</a>{{ else }}{{ $title | default "??" }}{{ end }}{{ with .ingles }}<br><i lang="en">({{ . }})</i>{{ end }}</td>
+              <td>{{ $console | default "??" }}</td>
+              <td>{{ $status | default "??" }}</td>
+              <td>{{ with $names }}<a href="{{ .RelPermalink }}">{{ i18n "locSeeNames" }}</a>{{ else }}{{ i18n "teamEmpty" }}{{ end }}</td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+        {{ end }}
+      {{ end }}
+      {{ if $empty }}<p>{{ i18n "teamEmpty" }}</p>{{ end }}
+    </section>
+  {{ end }}
+</div>
+
+{{ end }}

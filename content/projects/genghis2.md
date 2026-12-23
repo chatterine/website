@@ -2,9 +2,9 @@
 title: "Genghis 2"
 weight: 29
 category: "abandonado"
-cart: "/images/genghis2/genghis2_cart.png"
-box: "/images/genghis2/genghsi2_box.jpg"
-# title_screen: "/images/genghis2/genghis2_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/genghis2/genghis2_cart.png"
+box: "/images/projects/genghis2/genghsi2_box.jpg"
+# title_screen: "/images/projects/genghis2/genghis2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "蒼き狼と白き牝鹿 元朝秘史"

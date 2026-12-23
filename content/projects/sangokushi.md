@@ -2,9 +2,9 @@
 title: "Sangokushi III: Chuugen no Haja"
 weight: 24
 category: "abandonado"
-cart: "/images/sangokushi/sangokushi_cart.jpg"
-box: "/images/sangokushi/sangokushi_box.jpg"
-# title_screen: "/images/sangokushi/sangokushi_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/sangokushi/sangokushi_cart.jpg"
+box: "/images/projects/sangokushi/sangokushi_box.jpg"
+# title_screen: "/images/projects/sangokushi/sangokushi_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "三國志III 中原の覇者"

@@ -2,9 +2,9 @@
 title: "Nekketsu Hockey-bu"
 weight: 22
 category: "abandonado"
-cart: "/images/nekketsuhockey/nekketsuhockey_cart.webp"
-box: "/images/nekketsuhockey/nekketsuhockey_box.jpg"
-# title_screen: "/images/nekketsuhockey/nekketsuhockey_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/nekketsuhockey/nekketsuhockey_cart.webp"
+box: "/images/projects/nekketsuhockey/nekketsuhockey_box.jpg"
+# title_screen: "/images/projects/nekketsuhockey/nekketsuhockey_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "熱血ホッケー部 すべってころんで大乱闘"

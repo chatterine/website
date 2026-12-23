@@ -2,9 +2,9 @@
 title: "Chu Han Zheng Ba"
 weight: 22
 category: "abandonado"
-cart: "/images/chuhanzhengba/chuhanzhengba_cart.jpg"
-box: "/images/chuhanzhengba/chuhanzhengba_box.jpg"
-# title_screen: "/images/chuhanzhengba/chuhanzhengba_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/chuhanzhengba/chuhanzhengba_cart.jpg"
+box: "/images/projects/chuhanzhengba/chuhanzhengba_box.jpg"
+# title_screen: "/images/projects/chuhanzhengba/chuhanzhengba_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "ZH"   # JP = japonês, EN = inglês, ZH = chinês
 original: "楚漢爭霸 (The War Between Chu & Han)"

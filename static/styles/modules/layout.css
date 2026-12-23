@@ -1,0 +1,106 @@
+/* Módulo: layout (separado de styles_old.css / quadrinhos.css) */
+
+/* -------------------------------------------------------- */
+/* LAYOUT                                                   */
+/* -------------------------------------------------------- */
+.layout {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  gap: var(--margin);
+  padding: var(--margin);
+  height: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+@media (min-width: 801px) {
+/* Both sidebars */
+.layout:has(.left-sidebar):has(.right-sidebar) {
+    grid-template-areas:
+      "header header header"
+      "leftSidebar main rightSidebar"
+      "footer footer footer";
+    grid-template-columns: var(--sidebar-width) 1fr var(--sidebar-width);
+  }
+/* Only left */
+.layout:has(.left-sidebar):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "leftSidebar main"
+      "leftSidebar footer";
+    grid-template-columns: var(--sidebar-width) 1fr;
+  }
+/* Only right */
+.layout:has(.right-sidebar):not(:has(.left-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "main rightSidebar"
+      "footer rightSidebar";
+    grid-template-columns: 1fr var(--sidebar-width);
+  }
+/* No sidebars */
+.layout:not(:has(.left-sidebar)):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+.layout {
+    grid-template:
+      "header" auto
+      "main" minmax(0, 1fr)
+      "footer" auto / minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+.layout {
+    height: auto;
+    grid-template:
+      "header" auto
+      "main" auto
+      "footer" auto / minmax(0, 1fr);
+  }
+}
+
+/* Individual comic pages have no footer: drop the empty footer row so the
+   content window fills the screen (same idea as the project pages). */
+@media (min-width: 801px) {
+.layout.no-footer:has(.left-sidebar):has(.right-sidebar) {
+    grid-template-areas:
+      "header header header"
+      "leftSidebar main rightSidebar";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+.layout.no-footer:has(.left-sidebar):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "leftSidebar main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+.layout.no-footer:has(.right-sidebar):not(:has(.left-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "main rightSidebar";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+.layout.no-footer:not(:has(.left-sidebar)):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header"
+      "main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+.layout.no-footer {
+    grid-template:
+      "header" auto
+      "main" auto / minmax(0, 1fr);
+  }
+}

@@ -2,9 +2,9 @@
 title: "Downtown Special: Kunio-kun no Jidaigeki da yo Zenin Shuugou!"
 weight: 6
 category: "abandonado"
-cart: "/images/jidaigeki/jidaigeki_cart.jpg"
-box: "/images/jidaigeki/jidaigeki_box.jpg"
-# title_screen: "/images/jidaigeki/jidaigeki_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/jidaigeki/jidaigeki_cart.jpg"
+box: "/images/projects/jidaigeki/jidaigeki_box.jpg"
+# title_screen: "/images/projects/jidaigeki/jidaigeki_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "ダウンタウンスペシャル くにおくんの時代劇だよ全員集合！"
@@ -70,6 +70,6 @@ Este projeto levou **XYZ anos**, muitos cafés e uma quantidade vergonhosa de Ku
 
 Aqui entra a história do projeto: de onde veio a ideia, quem ajudou, o que deu errado e o que deu certo.
 
-![Screenshot](/images/jidaigeki/jidaigeki1.png)
-![Screenshot](/images/jidaigeki/jidaigeki2.png)
-![Screenshot](/images/jidaigeki/jidaigeki3.png)
+![Screenshot](/images/projects/jidaigeki/jidaigeki1.png)
+![Screenshot](/images/projects/jidaigeki/jidaigeki2.png)
+![Screenshot](/images/projects/jidaigeki/jidaigeki3.png)

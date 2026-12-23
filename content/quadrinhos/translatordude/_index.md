@@ -8,6 +8,7 @@
 title: "Bróder da Tradução"
 type: "webcomic"            # <- não mexa: faz esta pasta usar o layout de quadrinho
 cascade:
+  styles: ["default", "lightbox", "comics", "translatordude"]
   type: "webcomic"          # <- idem, vale para todos os quadrinhos desta pasta
 
 # Frase curta (aparece na página /quadrinhos/ e na prévia do link em redes sociais)
@@ -18,6 +19,7 @@ original_title: "Translator Dude"
 
 # Ordem da lista de quadrinhos: "asc" = do primeiro para o último | "desc" = do último para o primeiro
 archive_order: "asc"
+styles: ["default", "lightbox", "comics", "translatordude"]
 ---
 
 ## Disclaimer

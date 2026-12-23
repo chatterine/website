@@ -2,9 +2,9 @@
 title: "Esporte do Bairro Fluminense - Alê e os Moleques"
 weight: 5
 category: "atual"
-cart: "/images/koushinkyoku/koushinkyoku_cart.webp"
-box: "/images/koushinkyoku/koushinkyoku_box.jpg"
-title_screen: "/images/koushinkyoku/koushinkyoku1.png"
+cart: "/images/projects/koushinkyoku/koushinkyoku_cart.webp"
+box: "/images/projects/koushinkyoku/koushinkyoku_box.jpg"
+title_screen: "/images/projects/koushinkyoku/koushinkyoku1.png"
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "Downtown Nekketsu Koushinkyoku"
@@ -70,6 +70,6 @@ Esta tradução levou **XYZ anos** para ficar pronta. Blablabla, um inserter pr�
 
 Aqui entra a história de como o projeto começou, quem ajudou e o que foi mais difícil. Escreva à vontade: esta é a metade "blablabla" da página.
 
-![Screenshot](/images/koushinkyoku/koushinkyoku1.png)
-![Screenshot](/images/koushinkyoku/koushinkyoku2.png)
-![Screenshot](/images/koushinkyoku/koushinkyoku3.png)
+![Screenshot](/images/projects/koushinkyoku/koushinkyoku1.png)
+![Screenshot](/images/projects/koushinkyoku/koushinkyoku2.png)
+![Screenshot](/images/projects/koushinkyoku/koushinkyoku3.png)

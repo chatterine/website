@@ -2,9 +2,9 @@
 title: "Metal Gear 2"
 weight: 21
 category: "abandonado"
-cart: "/images/mg2/mg2cart.jpg"
-box: "/images/mg2/mg2box.jpg"
-# title_screen: "/images/mg2/mg2_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/mg2/mg2cart.jpg"
+box: "/images/projects/mg2/mg2box.jpg"
+# title_screen: "/images/projects/mg2/mg2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: ""

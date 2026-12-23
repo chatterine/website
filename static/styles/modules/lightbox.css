@@ -1,0 +1,83 @@
+/* Módulo: lightbox (separado de styles_old.css / quadrinhos.css) */
+
+/* -------------------------------------------------------- */
+/* IMAGES IN THE TEXT: SMALL THUMBNAILS, FULL SIZE ON CLICK */
+/* -------------------------------------------------------- */
+/* The link around each image is not a text link: no gold plating, no underline */
+main a.zoomable,
+main a.zoomable:visited,
+main a.zoomable:hover,
+main a.zoomable:focus,
+main a.zoomable:active {
+  display: inline-block;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  filter: none;
+  line-height: 0;
+  margin: 4px 8px 4px 0;
+  vertical-align: top;
+  text-decoration: none !important;
+  cursor: zoom-in;
+}
+
+main img.inline-img {
+  display: block;
+  height: 140px;
+  width: auto;
+  max-width: 100%;
+  border: 1px solid var(--pink);
+  /* scaled DOWN, so smooth scaling looks better than the pixelated default */
+  image-rendering: auto;
+}
+
+main a.zoomable:hover img.inline-img,
+main a.zoomable:focus-visible img.inline-img {
+  border-color: var(--gold);
+}
+
+/* Full-size view */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  display: block;
+  max-width: 96vw;
+  max-height: 96vh;
+  border: 2px solid var(--pink);
+  box-shadow: 0 0 0 2px var(--pink-mid);
+}
+
+/* No pink border around the screenshots on project pages, nor around the
+   enlarged picture in the lightbox opened from them or from the gallery */
+.project-babble img.inline-img,
+.project-babble a.zoomable:hover img.inline-img,
+.project-babble a.zoomable:focus-visible img.inline-img {
+  border: 0 !important;
+}
+
+body:has(.project-info) .lightbox img {
+  border: 0;
+  box-shadow: none;
+}
+
+.project-shots a.zoomable {
+  display: inline-block;
+}
+
+/* visualizador (antes ficava num <style> dentro de partials/lightbox.html) */
+  .lightbox.lb-ctl { overflow: hidden; cursor: default; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .lightbox.lb-ctl img { position: absolute; left: 0; top: 0; max-width: none; max-height: none; transform-origin: 0 0; cursor: grab; will-change: transform; -webkit-user-drag: none; }
+  .lightbox.lb-ctl.is-dragging img { cursor: grabbing; }
+  .lb-bar { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 6px; }
+  .lb-bar button { min-width: 38px; height: 34px; padding: 0 8px; font: inherit; line-height: 1; color: #c8f4fc; background: #000; border: 2px solid #c8f4fc; box-shadow: inset 0 0 0 2px #020d11; cursor: pointer; }
+  .lb-bar button:hover, .lb-bar button:focus-visible { background: #14199c; outline: none; }

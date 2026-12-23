@@ -8,6 +8,7 @@
 title: "Mox, o Engenheiro Tradutor"
 type: "webcomic"            # <- não mexa: faz esta pasta usar o layout de quadrinho
 cascade:
+  styles: ["default", "lightbox", "comics", "mox"]
   type: "webcomic"          # <- idem, vale para todos os quadrinhos desta pasta
 
 # Frase curta (aparece na página /quadrinhos/ e na prévia do link em redes sociais)
@@ -56,6 +57,7 @@ characters:
     description: 'Freelancers frequentemente possuem animais de estimação. Estes bichos são os únicos caras sanos no mundo. Seus donos provavelmente ficariam surpresos ao perceberem que são capazes de ler os pensamentos dos seus bichinhos...'
   - name: "Crados"
     description: '**Crados** é a ferramenta de tradução assistida por computadores mais amplamente utilizada no universo do Mox. O Crados é pesado, complexo e bugado. Qualquer semelhança com ferramentas CAT existentes é mera coincidência.'
+styles: ["default", "lightbox", "comics", "mox"]
 ---
 
 ## Disclaimer

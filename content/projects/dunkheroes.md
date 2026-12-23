@@ -2,9 +2,9 @@
 title: "Nekketsu! Street Basket: Ganbare Dunk Heroes"
 weight: 20
 category: "abandonado"
-cart: "/images/dunkheroes/dunkheroes_cart.jpg"
-box: "/images/dunkheroes/dunkheroes_box.jpg"
-# title_screen: "/images/dunkheroes/dunkheroes_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/dunkheroes/dunkheroes_cart.jpg"
+box: "/images/projects/dunkheroes/dunkheroes_box.jpg"
+# title_screen: "/images/projects/dunkheroes/dunkheroes_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "熱血!ストリートバスケット ガンバレダンクヒーローズ"

@@ -2,9 +2,9 @@
 title: "Strider Hiryu"
 weight: 13
 category: "abandonado"
-cart: "/images/strider/strider_cart.webp"
-box: "/images/strider/strider_box.jpg"
-# title_screen: "/images/strider/strider_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/strider/strider_cart.webp"
+box: "/images/projects/strider/strider_box.jpg"
+# title_screen: "/images/projects/strider/strider_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "ストライダー飛竜 (Strider Hiryu)"

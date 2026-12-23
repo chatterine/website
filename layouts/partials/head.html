@@ -20,26 +20,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" type="text/css" href="{{ absURL `styles/styles_old.min.css` }}?v={{ now.Unix }}">
-  {{/* CSS dos quadrinhos: static/styles/quadrinhos.css (fica separado do CSS principal para ser fácil de editar). */}}
-  <link rel="stylesheet" type="text/css" href="{{ absURL `styles/quadrinhos.css` }}?v={{ now.Unix }}">
-  {{/* Tema xkcd: só as páginas de /quadrinhos/xkcd/ (lista e tirinhas) carregam static/styles/xkcd.css, que vem depois dos outros CSS para sobrescrevê-los. */}}
-  {{ if in .RelPermalink "/quadrinhos/xkcd/" }}
-  <link rel="stylesheet" type="text/css" href="{{ absURL `styles/xkcd.css` }}?v={{ now.Unix }}">
-  {{ end }}
-  {{/* Tema Translator Dude: só as páginas de /quadrinhos/translatordude/ (lista e tirinhas) carregam static/styles/translatordude.css.
-       Também vem depois dos outros CSS para sobrescrevê-los. As fontes do site original (Fredoka One e Lato) são carregadas só aqui. */}}
-  {{ if in .RelPermalink "/quadrinhos/translatordude/" }}
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" type="text/css" href="{{ absURL `styles/translatordude.css` }}?v={{ now.Unix }}">
-  {{ end }}
-  {{/* Tema Mox: só as páginas de /quadrinhos/mox/ (lista e tirinhas) carregam static/styles/mox.css.
-       Também vem depois dos outros CSS para sobrescrevê-los. Usa só fontes do sistema (Georgia e Trebuchet MS),
-       como o site original, então não carrega nenhuma fonte extra. */}}
-  {{ if in .RelPermalink "/quadrinhos/mox/" }}
-  <link rel="stylesheet" type="text/css" href="{{ absURL `styles/mox.css` }}?v={{ now.Unix }}">
-  {{ end }}
+  {{/* CSS: só o que a página pediu em "styles" (veja data/styles.yaml). */}}
+  {{- $modules := partial "styles.html" . }}
+  {{- if not $modules }}{{ warnf "Página sem \"styles\": %s" .RelPermalink }}{{ end }}
+  {{- range $modules }}
+  {{- with .fonts }}
+  <link rel="stylesheet" href="{{ . }}">
+  {{- end }}
+  {{- $file := .file | default (printf "styles/modules/%s.css" .name) }}
+  {{- if not (fileExists (printf "static/%s" $file)) }}{{ errorf "CSS não encontrado: static/%s (veja data/styles.yaml)" $file }}{{ end }}
+  <link rel="stylesheet" type="text/css" href="{{ $file | absURL }}?v={{ now.Unix }}">
+  {{- end }}
   <link rel="alternate" type="application/rss+xml" title="{{ i18n "navRssPosts" }}" href="{{ "posts/index.xml" | absLangURL }}">
   <link rel="alternate" type="application/rss+xml" title="{{ i18n "navRssNews" }}" href="{{ "news/index.xml" | absLangURL }}">
 </head>

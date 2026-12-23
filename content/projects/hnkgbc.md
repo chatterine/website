@@ -2,9 +2,9 @@
 title: "Hiryu no Ken Retsuden GB"
 weight: 28
 category: "futuro"
-cart: "/images/hnkgbc/hnkgbc_cart.png"
-box: "/images/hnkgbc/hnkgbc_box.jpg"
-# title_screen: "/images/hnkgbc/hnkgbc_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/hnkgbc/hnkgbc_cart.png"
+box: "/images/projects/hnkgbc/hnkgbc_box.jpg"
+# title_screen: "/images/projects/hnkgbc/hnkgbc_title.png"   # <- tela de título (opcional)
 console: "Game Boy Color"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "飛龍の拳 烈伝GB"

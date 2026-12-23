@@ -2,9 +2,9 @@
 title: "Aladdin (Game Gear)"
 weight: 20
 category: "concluido"
-cart: "/images/aladdin_gg/aladdin_gg_cart.jpg"
-box: "/images/aladdin_gg/aladdin_gg_box.jpg"
-# title_screen: "/images/aladdin_gg/aladdin_gg_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/aladdin_gg/aladdin_gg_cart.jpg"
+box: "/images/projects/aladdin_gg/aladdin_gg_box.jpg"
+# title_screen: "/images/projects/aladdin_gg/aladdin_gg_title.png"   # <- tela de título (opcional)
 console: "Game Gear"
 source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: "アラジン (Disney's Aladdin)"

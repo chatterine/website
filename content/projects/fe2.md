@@ -2,9 +2,9 @@
 title: "Emblema Flamejante 2 - Em Paralelo"
 weight: 2
 category: "atual"
-cart: "/images/fe2/fe2_cart.jpg"
-box: "/images/fe2/fe2_box.jpg"
-# title_screen: "/images/fe2/fe2_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/fe2/fe2_cart.jpg"
+box: "/images/projects/fe2/fe2_box.jpg"
+# title_screen: "/images/projects/fe2/fe2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: "ファイアーエムブレム外伝"
@@ -143,5 +143,5 @@ Acredito que a transparência seja importante, especialmente em projetos de pres
 
 -->
 
-![Screenshot](/images/fe2/fe2_1.png)
-![Screenshot](/images/fe2/fe2_2.png)
+![Screenshot](/images/projects/fe2/fe2_1.png)
+![Screenshot](/images/projects/fe2/fe2_2.png)

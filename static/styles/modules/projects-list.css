@@ -1,0 +1,350 @@
+/* Módulo: projects-list (separado de styles_old.css / quadrinhos.css) */
+
+/* -------------------------------------------------------- */
+/* PROJECTS PAGE: CARTRIDGE GALLERY                         */
+/* -------------------------------------------------------- */
+.projects-page .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px 24px;
+  margin: 1.4em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* no gold asterisk bullet, no gradient text on the list item itself */
+.projects-page .gallery li.gallery-item {
+  padding: 0;
+  background: none;
+  filter: none;
+  color: inherit;
+}
+
+.projects-page .gallery li.gallery-item::before {
+  display: none;
+}
+
+/* the link wraps a whole card, so it must not get the gold text plating */
+.gold-links a.gallery-link,
+.gold-links a.gallery-link:visited,
+.gold-links a.gallery-link:hover,
+.gold-links a.gallery-link:focus,
+.gold-links a.gallery-link:active {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  filter: none;
+  text-decoration: none;
+  transition: transform 0.12s steps(3);
+}
+
+a.gallery-link:hover,
+a.gallery-link:focus-visible {
+  transform: translateY(-4px);
+}
+
+/* Future / graveyard projects: same card, but it is not a link (no hover lift, no colour on hover) */
+.gallery-locked {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: default;
+}
+
+/* The "display case": gold bevelled frame around a spotlit dark backdrop */
+.gallery-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 18px;
+  background:
+    radial-gradient(ellipse at 50% 38%, #2a2a33 0%, #101015 55%, #050507 100%);
+  border: 0;
+}
+
+.gallery-img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  /* scaled DOWN, so smooth scaling looks better than the pixelated default */
+  image-rendering: auto;
+  /* grayscale until hovered */
+  filter: grayscale(1) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.75));
+  transition: transform 0.12s steps(3), filter 0.25s ease;
+}
+
+a.gallery-link:hover .gallery-img,
+a.gallery-link:focus-visible .gallery-img {
+  transform: scale(1.06) rotate(-1.5deg);
+  filter: grayscale(0) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.75));
+}
+
+/* touch screens have no hover, so keep the cartridges in colour there */
+@media (hover: none) {
+.gallery-img {
+    filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.75));
+  }
+}
+
+/* little museum-style number in the corner */
+.gallery-number {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  left: 10px;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  color: var(--gold-deep);
+  text-shadow: 1px 1px 0 #150b00;
+}
+
+/* The name plate under the frame (same gold as the info panel) */
+.gallery-plate {
+  display: block;
+  flex: 1 1 auto;
+  margin: 10px 6px 0;
+  padding: 8px 10px 9px;
+  text-align: center;
+  background: linear-gradient(180deg, #fff9b8 0%, #fbea78 45%, #f2d246 100%);
+  border: 2px solid #3a2100;
+  /* the site resets every border-radius to 0 with !important, so this needs it too */
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 1px #fffbd0, 3px 3px 0 var(--gold-dark);
+}
+
+.gallery-title {
+  display: block;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  line-height: 1.2;
+  color: #3a2100;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.gallery-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  color: #874800;
+}
+
+/* never underlined, not even on hover (the site's global link rules would add it) */
+.gallery-link,
+.gallery-link *,
+a.gallery-link:hover,
+a.gallery-link:hover *,
+a.gallery-link:focus-visible,
+a.gallery-link:focus-visible * {
+  text-decoration: none !important;
+}
+
+/* Section headings on the projects page (Concluídos / Atuais / Futuros / Necrotério) */
+.projects-page h2.gallery-section-title {
+  margin: 1.8em 0 0;
+  padding-bottom: 0.2em;
+  font-size: 1.5em;
+  text-align: left;
+  border-bottom: 2px solid var(--gold-mid);
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+.projects-page h2.gallery-section-title + .gallery {
+  margin-top: 1em;
+}
+
+/* Empty section: one placeholder slot the size of a cartridge card */
+.projects-page .gallery-empty {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.gallery-empty .gallery-frame {
+  border: 2px dashed var(--gold-mid);
+}
+
+.gallery-empty-mark {
+  font-family: var(--heading-font);
+  font-weight: bold;
+  font-size: 4em;
+  line-height: 1;
+  color: var(--gold-deep);
+  text-shadow: 2px 2px 0 #150b00;
+}
+
+body:has(.projects-page) .lightbox img {
+  border: 0;
+  box-shadow: none;
+}
+
+.projects-page .morgue tbody tr:nth-child(even) {
+  background: rgba(200, 244, 252, 0.06);
+}
+
+body:has(.projects-page)::before {
+  animation: none;
+}
+
+/* "Necrotério de Projetos": a plain table instead of the cartridge gallery.
+   Header row = the same black / cyan / deep-blue band as the top bar. */
+.projects-page .morgue-wrap {
+  margin-top: 1em;
+  overflow-x: auto;
+  border: 2px solid #c8f4fc;
+  box-shadow: inset 0 0 0 2px #020d11;
+  background: #000;
+}
+
+.projects-page table.morgue {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: #c8f4fc;
+}
+
+.projects-page .morgue th,
+.projects-page .morgue td {
+  padding: 6px 12px;
+  text-align: left;
+  vertical-align: middle;
+  border: 0;
+  border-top: 1px solid #12306a;
+}
+
+.projects-page .morgue th {
+  font-family: var(--heading-font);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: #c8f4fc;
+  text-shadow: 0 2px 0 #0e4d5c;
+  border-top: 0;
+  border-bottom: 2px solid #c8f4fc;
+  background: linear-gradient(to bottom, #000000 0%, #000000 40%, #14199c 40%, #14199c 60%, #000000 60%, #000000 100%);
+}
+
+.projects-page .morgue .m-num {
+  width: 3em;
+  font-family: var(--heading-font);
+  font-weight: bold;
+  color: var(--gold-deep);
+  text-shadow: 1px 1px 0 #150b00;
+}
+
+.projects-page .morgue .m-cart {
+  width: 84px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.projects-page .morgue .m-cart img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 72px;
+  max-height: 48px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.7));
+  transition: transform 0.12s steps(3);
+}
+
+/* the thumbnail opens the full-size picture (the site's lightbox) */
+.projects-page .morgue a.morgue-zoom,
+.projects-page .morgue a.morgue-zoom:visited,
+.projects-page .morgue a.morgue-zoom:hover,
+.projects-page .morgue a.morgue-zoom:focus-visible {
+  display: block;
+  margin: 0;
+  background: none;
+  filter: none;
+  line-height: 0;
+  text-decoration: none !important;
+  cursor: zoom-in;
+}
+
+.projects-page .morgue a.morgue-zoom:hover img,
+.projects-page .morgue a.morgue-zoom:focus-visible img {
+  transform: scale(1.12) rotate(-1.5deg);
+}
+
+.projects-page .morgue .m-title {
+  font-family: var(--font);
+  font-weight: normal;
+  color: #fff9b8;
+}
+
+.projects-page .morgue .m-src {
+  font-family: var(--heading-font);
+  letter-spacing: 0.08em;
+}
+
+.projects-page .morgue .m-orig {
+  opacity: 0.8;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   DESEMPENHO DA PÁGINA DE PROJETOS
+   - miniaturas do "Necrotério": sem filtro drop-shadow (pesado de redesenhar); usa sombra simples
+   - chuva de bolinhas verdes parada só nesta página (a animação do fundo é redesenhada a cada
+     quadro e deixava a rolagem pesada). Para voltar a animar aqui, apague a regra do body::before.
+   --------------------------------------------------------------------------- */
+.projects-page .morgue .m-cart img {
+  filter: none;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------------------------------------------------------------------------
+   TABELAS LEVES (principal causa da lentidão)
+   O tema aplica a TODA célula de tabela ("main td") um degradê recortado no texto + um filtro
+   com 8 sombras empilhadas. Numa tabela grande isso significa centenas de filtros que o navegador
+   redesenha a cada rolagem (e ainda por cima sobre as miniaturas). Aqui as células das tabelas do
+   site usam cor sólida + text-shadow simples, com quase o mesmo visual e sem filtro.
+   --------------------------------------------------------------------------- */
+.projects-page .morgue td {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #d6f6fd;
+  filter: none;
+  text-shadow: 1px 0 0 #08252d, -1px 0 0 #08252d, 0 1px 0 #08252d, 0 -1px 0 #08252d, 1px 1px 0 #020d11;
+}
+
+.projects-page .morgue td.m-title {
+  color: #d6f6fd;
+}
+
+.projects-page .morgue td.m-num {
+  color: var(--gold-deep);
+}
+
+.projects-page .morgue td.m-cart {
+  text-shadow: none;
+}
+
+/* links dentro das tabelas já têm o próprio degradê dourado + filtro; o text-shadow herdado da célula
+   cobria o degradê e escurecia o nome */
+.projects-page .morgue td a {
+  text-shadow: none;
+}

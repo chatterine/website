@@ -2,9 +2,9 @@
 title: "Ys II"
 weight: 27
 category: "futuro"
-cart: "/images/ys2/ys2cart.jpg"
-box: "/images/ys2/ys2box.jpg"
-# title_screen: "/images/ys2/ys2_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/ys2/ys2cart.jpg"
+box: "/images/projects/ys2/ys2box.jpg"
+# title_screen: "/images/projects/ys2/ys2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "イースII"

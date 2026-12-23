@@ -1,0 +1,30 @@
+/* Módulo: home (separado de styles_old.css / quadrinhos.css) */
+
+/* ---------------------------------------------------------------------------
+   NOVIDADES NA PÁGINA INICIAL:  * DATA: texto
+   A data fica em negrito rosa; o primeiro parágrafo da novidade continua na mesma linha.
+   --------------------------------------------------------------------------- */
+.home-news {
+  margin: 0 0 1em;
+}
+
+.home-news li {
+  margin: 0 0 0.6em;
+}
+
+/* mesmo estilo dos títulos (degradê rosa/vermelho com contorno escuro) */
+.home-news .news-date-inline {
+  font-family: var(--heading-font);
+  font-weight: normal; /* sem negrito falso: ele fazia a letra passar da área do degradê */
+  padding-right: 0.15em;
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+.home-news li > p:first-of-type {
+  display: inline;
+  margin: 0;
+}

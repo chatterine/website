@@ -2,9 +2,9 @@
 title: "Kujaku Ou"
 weight: 7
 category: "atual"
-cart: "/images/kujaku/kujaku_cart.jpg"
-box: "/images/kujaku/kujaku_box.jpg"
-# title_screen: "/images/kujaku/kujaku_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/kujaku/kujaku_cart.jpg"
+box: "/images/projects/kujaku/kujaku_box.jpg"
+# title_screen: "/images/projects/kujaku/kujaku_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "孔雀王"
@@ -70,5 +70,5 @@ Esta tradução levou **XYZ anos** para ser concluída. Blablabla, um jogo basea
 
 Aqui entra a história do projeto, escrita do jeito que você quiser.
 
-![Screenshot](/images/kujaku/kujaku1.png)
-![Screenshot](/images/kujaku/kujaku2.png)
+![Screenshot](/images/projects/kujaku/kujaku1.png)
+![Screenshot](/images/projects/kujaku/kujaku2.png)

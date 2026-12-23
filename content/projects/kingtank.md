@@ -2,9 +2,9 @@
 title: "King Tank"
 weight: 30
 category: "concluido"
-cart: "/images/kingtank/kingtank_cart.png"
-# box: "/images/kingtank/kingtank_box.jpg"   # <- caixa (opcional)
-# title_screen: "/images/kingtank/kingtank_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/kingtank/kingtank_cart.png"
+# box: "/images/projects/kingtank/kingtank_box.jpg"   # <- caixa (opcional)
+# title_screen: "/images/projects/kingtank/kingtank_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "ZH"   # JP = japonês, EN = inglês, ZH = chinês
 original: "??"
@@ -90,6 +90,6 @@ Dito isso, estimo que aproximadamente 80% do trabalho envolvido na tradução co
 
 Acredito que a transparência seja importante, especialmente em projetos de preservação e tradução de jogos antigos. Por isso, faço questão de deixar essas informações disponíveis para todos.
 
-<!-- Screenshots: coloque os arquivos em static/images/kingtank/ e adicione linhas assim:
-![Screenshot](/images/kingtank/kingtank1.png)
+<!-- Screenshots: coloque os arquivos em static/images/projects/kingtank/ e adicione linhas assim:
+![Screenshot](/images/projects/kingtank/kingtank1.png)
 -->

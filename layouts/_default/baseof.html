@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  {{- partial "head.html" . -}}
+  <body>
+    {{- /* Sem rodapé: seção de projetos e páginas individuais de quadrinhos (menos as do xkcd, que têm rodapé) */ -}}
+    {{- $xkcd := in .RelPermalink "/quadrinhos/xkcd/" -}}
+    {{- $noFooter := or (eq .Section "projects") (and (eq .Section "localizacoes") (in (.Params.styles | default slice) "dnm")) (and .IsPage (eq .Section "quadrinhos") (not $xkcd)) -}}
+    <div class="layout{{ if $noFooter }} no-footer{{ end }}">
+      {{- partial "header.html" . -}}
+      <!-- LEFT SIDEBAR START -->
+      {{- block "left-sidebar" . }}{{- end }}
+      <!-- LEFT SIDEBAR END -->
+      {{- block "right-sidebar" . }}{{- end }}
+      <main id="content">
+      {{- block "main" . }}{{- end }}
+      </main>
+      {{- if not $noFooter }}{{ partial "footer.html" . }}{{ end -}}
+    </div>
+    {{- range partial "styles.html" . }}
+      {{- if eq .name "lightbox" }}{{ partial "lightbox.html" $ }}{{ end }}
+    {{- end }}
+  </body>
+</html>

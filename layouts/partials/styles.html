@@ -1,0 +1,17 @@
+{{- /* Devolve, na ordem da cascata, os módulos (entradas de data/styles.yaml) que esta página pediu. */ -}}
+{{- $reg := hugo.Data.styles -}}
+{{- $known := slice -}}
+{{- range $reg.modules }}{{ $known = $known | append .name }}{{ end -}}
+{{- $want := slice -}}
+{{- range .Params.styles -}}
+  {{- $name := . -}}
+  {{- with index $reg.bundles $name -}}
+    {{- range . }}{{ $want = $want | append . }}{{ end -}}
+  {{- else -}}
+    {{- if in $known $name }}{{ $want = $want | append $name -}}
+    {{- else }}{{ errorf "Estilo desconhecido %q em %s (veja data/styles.yaml)" $name $.RelPermalink }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range $reg.modules }}{{ if in $want .name }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}

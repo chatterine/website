@@ -1,0 +1,376 @@
+/* Módulo: sidebar (separado de styles_old.css / quadrinhos.css) */
+
+/* Golden Asterisk Bullet Points */
+.sidebar-section ul {
+  list-style: none;
+  padding-left: 1.4em;
+}
+
+.sidebar-section ul li {
+  position: relative;
+}
+
+.sidebar-section ul li::before {
+  content: "*";
+  position: absolute;
+  left: -1.1em;
+  top: 0;
+  color: #ffd700;
+  font-weight: bold;
+  text-shadow: 0 1px 0 #874800;
+  line-height: inherit;
+}
+
+/* -------------------------------------------------------- */
+/* ASTERISK BORDERS (GOLD SIDES, SILVER FOOTER, BRONZE MAIN)*/
+/* -------------------------------------------------------- */
+aside {
+  border: 12px solid transparent;
+  border-image-slice: 12;
+  border-image-width: 12px;
+  border-image-repeat: round;
+}
+
+aside {
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23fff9b8'/%3E%3Cstop offset='.38' stop-color='%23fbea78'/%3E%3Cstop offset='.62' stop-color='%23f5d95a'/%3E%3Cstop offset='1' stop-color='%23f2d246'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.8V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23150b00' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%233a2100' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0' y='0'/%3E%3Cuse href='%23b' x='12' y='0'/%3E%3Cuse href='%23b' x='24' y='0'/%3E%3Cuse href='%23b' x='0' y='12'/%3E%3Cuse href='%23b' x='12' y='12'/%3E%3Cuse href='%23b' x='24' y='12'/%3E%3Cuse href='%23b' x='0' y='24'/%3E%3Cuse href='%23b' x='12' y='24'/%3E%3Cuse href='%23b' x='24' y='24'/%3E%3C/svg%3E");
+}
+
+/* -------------------------------------------------------- */
+/* SIDEBARS                                                 */
+/* -------------------------------------------------------- */
+aside {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--sidebar-background-color);
+  padding: var(--padding);
+  color: var(--sidebar-text-color);
+  box-shadow: 2px 2px 0 #000000;
+  scrollbar-color: #fbea78 #150b00;
+}
+
+.left-sidebar {
+  grid-area: leftSidebar;
+}
+
+.right-sidebar {
+  grid-area: rightSidebar;
+}
+
+.sidebar-title {
+  font-weight: normal;
+  font-size: 20px;
+  font-family: var(--heading-font);
+  text-align: center;
+  border: none;
+  padding: 4px 6px;
+  margin-bottom: 10px;
+  background: #000000;
+  color: #f7df45;
+  text-shadow: 1px 1px 0 #3a2100, 1px 1px 0 #a35a00, 2px 2px 0 #a35a00, 3px 3px 0 #a35a00, 4px 4px 0 #a35a00;
+  animation: sidebar-label-fade 4s linear infinite;
+}
+
+@keyframes sidebar-label-fade {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.sidebar-title {
+    animation: none;
+  }
+}
+
+.sidebar-section {
+  border: none;
+}
+
+.sidebar-section:not(:last-child) {
+  margin-bottom: 1.5em;
+}
+
+.sidebar-section ul,
+.sidebar-section ol {
+  padding-left: 1.5em;
+}
+
+.sidebar-section > *:not(p):not(ul):not(ol):not(blockquote) {
+  margin-top: 10px;
+}
+
+.new-post {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  background: transparent;
+  color: #c80000;
+  padding: 0.12em 0.4em;
+  margin: 0 6px 0 0;
+  font-weight: 900;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1.15em;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: center;
+  vertical-align: middle;
+  -webkit-text-stroke: 0.4px #7a0000;
+  text-shadow: 1px 1px 0 #ffdf00;
+  white-space: nowrap;
+  animation: new-text-flash 2s step-end infinite;
+}
+
+.new-post::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px -4px;
+  background: linear-gradient(
+    135deg,
+    #fff7a1 0%,
+    #ffd700 38%,
+    #d99a00 72%,
+    #fff0a0 100%
+  );
+  clip-path: polygon(
+    50% 0%, 62% 13%, 79% 5%, 83% 23%,
+    98% 27%, 91% 40%, 100% 50%, 91% 60%,
+    98% 73%, 83% 77%, 79% 95%, 62% 87%,
+    50% 100%, 38% 87%, 21% 95%, 17% 77%,
+    2% 73%, 9% 60%, 0% 50%, 9% 40%,
+    2% 27%, 17% 23%, 21% 5%, 38% 13%
+  );
+  filter: drop-shadow(1px 2px 0 #704900);
+}
+
+/* Asterisk dividers between sidebar sections */
+.sidebar-section:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 12px;
+  margin-top: 1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23fff9b8'/%3E%3Cstop offset='.38' stop-color='%23fbea78'/%3E%3Cstop offset='.62' stop-color='%23f5d95a'/%3E%3Cstop offset='1' stop-color='%23f2d246'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.8V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23150b00' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%233a2100' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0'/%3E%3Cuse href='%23b' x='12'/%3E%3Cuse href='%23b' x='24'/%3E%3C/svg%3E") repeat-x center;
+  background-size: 36px 12px;
+}
+
+/* Sidebar Blockquote & Inner Boxes: */
+.sidebar-section blockquote,
+.sidebar-section > div:not(.site-button),
+aside .box,
+aside .sidebar-box {
+  background: #000000;
+  border: none;
+  box-shadow: none;
+}
+
+.sidebar-section blockquote {
+  padding: 10px;
+  margin: 1em 0;
+  overflow: hidden;
+}
+
+.sidebar-section blockquote > *:first-child {
+  margin-top: 0;
+}
+
+.sidebar-section blockquote > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Site Button: */
+.site-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-button textarea {
+  font-family: monospace;
+  font-size: 0.8em;
+  width: 100%;
+  padding: 4px;
+}
+
+@media (max-width: 800px) {
+.left-sidebar,
+.right-sidebar {
+    display: none;
+  }
+aside {
+    padding: 12px;
+    font-size: 0.9em;
+  }
+}
+
+aside,
+.sidebar-title,
+.sidebar-section blockquote,
+.sidebar-section > div:not(.site-button) {
+  background-color: transparent;
+}
+
+aside {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+@keyframes new-text-flash {
+  0%, 100% {
+    color: #c80000;
+    -webkit-text-stroke-color: #7a0000;
+    text-shadow: 1px 1px 0 #ffdf00;
+  }
+  50% {
+    color: transparent;
+    -webkit-text-stroke-color: transparent;
+    text-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.new-post {
+    animation: none;
+  }
+}
+
+/* Pull bullets over towards the asterisk border */
+.sidebar-section ul {
+  margin-left: -10px;
+  padding-left: 1.4em;
+}
+
+/* Gold-plated asterisk bullets, same star as the sidebar border */
+.sidebar-section ul li::before {
+  content: "";
+  font-size: 1em;
+  width: 0.9em;
+  height: 0.9em;
+  left: -1.15em;
+  top: 0.2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='14'%3E%3Cstop offset='0' stop-color='%23fff9b8'/%3E%3Cstop offset='.38' stop-color='%23fbea78'/%3E%3Cstop offset='.62' stop-color='%23f5d95a'/%3E%3Cstop offset='1' stop-color='%23f2d246'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M6.2 1.4V11.0M2.04 3.80L10.36 8.60M2.04 8.60L10.36 3.80' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23150b00' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='%233a2100' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Gold sidebar scrollbar, same shape as the bronze one */
+aside {
+  scrollbar-color: #fbea78 #150b00;
+}
+
+@supports selector(::-webkit-scrollbar) {
+aside {
+    scrollbar-color: auto;
+  }
+aside::-webkit-scrollbar {
+    width: 12px;
+  }
+aside::-webkit-scrollbar-track {
+    background: #150b00;
+    border-left: 1px solid #3a2100;
+  }
+aside::-webkit-scrollbar-thumb,
+aside::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #fff9b8 0%, #fbea78 50%, #f2d246 100%);
+    border: 1px solid #3a2100;
+  }
+}
+
+.sidebar-section ul li:not(:has(a)):not(:has(ul)) {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+/* -------------------------------------------------------- */
+/* SIDEBAR + FOOTER GRADIENT TEXT                           */
+/* -------------------------------------------------------- */
+/* keep every line box 1.5em tall so the gradient bands line up with the letters */
+aside {
+  line-height: 1.5;
+}
+
+/* Gold: sidebar titles. The selector is deliberately specific: the earlier
+   ".sidebar-section > div:not(.site-button)" rule paints every div black and
+   was hiding the transparent title text. */
+aside .sidebar-section > div.sidebar-title {
+  background: var(--gold-gradient);
+  background-origin: content-box;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: var(--gold-shadow);
+  line-height: 1.5;
+}
+
+/* Silver: sidebar paragraphs and plain list items */
+.sidebar-section blockquote p,
+.sidebar-section ul li:not(:has(a)):not(:has(ul)) {
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--silver-shadow);
+}
+
+/* Sidebar links: back to the normal link colours, no plating */
+aside a:not(:has(img)),
+aside a:not(:has(img)):hover,
+aside a:not(:has(img)):focus {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--link-color);
+  filter: none;
+  text-decoration-color: currentColor;
+}
+
+aside a:not(:has(img)):visited {
+  color: var(--link-color-visited);
+}
+
+aside a:not(:has(img)):active {
+  color: #e6c7ff;
+}
+
+/* -------------------------------------------------------- */
+/* THICKER DOTGOTHIC16 TEXT                                 */
+/* -------------------------------------------------------- */
+/* DotGothic16 only ships a regular weight, so "bold" makes the browser
+   thicken the strokes itself. Applies to everything using --heading-font. */
+.sidebar-title {
+  font-weight: bold;
+  font-synthesis: weight;
+}
+
+/* Light blue (like the navbar): paragraphs placed directly in a sidebar section,
+   i.e. not inside a blockquote (those are silver). Skips paragraphs with links. */
+.sidebar-section > p:not(:has(a)) {
+  background: var(--blue-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--blue-shadow);
+}
+
+/* "NEW!" badge before the latest post: scaled down so it doesn't dwarf the title */
+.gold-links h3 .new-post {
+  font-size: 0.6em;
+  margin-right: 12px;
+}
+
+aside {
+  background-color: var(--gold-window);
+}
+
+/* scrollbar tracks follow their window colour */
+aside::-webkit-scrollbar-track {
+  background: #1a1100;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+aside {
+    scrollbar-color: #fbea78 #1a1100;
+  }
+}

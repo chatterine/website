@@ -2,6 +2,8 @@
 title: "Template (rascunho)"
 draft: true   # <- RASCUNHO: não vai para o site publicado. Ao copiar para um projeto novo, troque para false (ou apague a linha).
 weight: 99
+# CSS: os projetos herdam o padrão de content/projects/_index.md. Só preencha para um visual próprio.
+# styles: ["default", "sidebar", "project-page", "lightbox"]
 # category escolhe a seção da página de Projetos: "concluido", "atual", "futuro" ou "abandonado"
 category: "atual"
 cart: "/images/NOME/NOME_cart.jpg"

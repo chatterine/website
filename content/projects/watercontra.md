@@ -2,9 +2,9 @@
 title: "Water Contra"
 weight: 25
 category: "futuro"
-cart: "/images/watercontra/watercontra_cart.webp"
-# box: "/images/watercontra/watercontra_box.jpg"   # <- ainda sem imagem da caixa
-# title_screen: "/images/watercontra/watercontra_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/watercontra/watercontra_cart.webp"
+# box: "/images/projects/watercontra/watercontra_box.jpg"   # <- ainda sem imagem da caixa
+# title_screen: "/images/projects/watercontra/watercontra_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: ""

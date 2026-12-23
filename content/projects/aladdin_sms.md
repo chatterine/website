@@ -2,9 +2,9 @@
 title: "Aladdin (Master System)"
 weight: 21
 category: "concluido"
-cart: "/images/aladdin_sms/aladdin_sms_cart.webp"
-box: "/images/aladdin_sms/aladdin_sms_box.jpg"
-# title_screen: "/images/aladdin_sms/aladdin_sms_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/aladdin_sms/aladdin_sms_cart.webp"
+box: "/images/projects/aladdin_sms/aladdin_sms_box.jpg"
+# title_screen: "/images/projects/aladdin_sms/aladdin_sms_title.png"   # <- tela de título (opcional)
 console: "Master System"
 source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: "Disney's Aladdin"

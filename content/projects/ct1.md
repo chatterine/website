@@ -2,9 +2,9 @@
 title: "Captain Tsubasa"
 weight: 15
 category: "abandonado"
-cart: "/images/ct1/ct1_cart.jpg"
-box: "/images/ct1/ct1_box.jpg"
-# title_screen: "/images/ct1/ct1_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/ct1/ct1_cart.jpg"
+box: "/images/projects/ct1/ct1_box.jpg"
+# title_screen: "/images/projects/ct1/ct1_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "キャプテン翼"

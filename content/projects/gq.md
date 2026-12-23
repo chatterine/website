@@ -2,9 +2,9 @@
 title: "Gargoyle's Quest"
 weight: 31
 category: "atual"
-cart: "/images/gq/gq_cart.avif"
-box: "/images/gq/gq_box.png"
-# title_screen: "/images/gq/gq_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/gq/gq_cart.avif"
+box: "/images/projects/gq/gq_box.png"
+# title_screen: "/images/projects/gq/gq_title.png"   # <- tela de título (opcional)
 console: "Game Boy"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "魔界村外伝 THE DEMON DARKNESS"
@@ -68,6 +68,6 @@ links:
 
 Escreva aqui a história do projeto.
 
-<!-- Screenshots: coloque os arquivos em static/images/gq/ e adicione linhas assim:
-![Screenshot](/images/gq/gq1.png)
+<!-- Screenshots: coloque os arquivos em static/images/projects/gq/ e adicione linhas assim:
+![Screenshot](/images/projects/gq/gq1.png)
 -->

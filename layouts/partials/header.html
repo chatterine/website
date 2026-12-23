@@ -1,8 +1,9 @@
 <header>
-  {{/* Só nas páginas de /quadrinhos/mox/: caixa de cabeçalho do site original (título "mox" + frase).
+  {{- $styles := slice }}{{ range partial "styles.html" . }}{{ $styles = $styles | append .name }}{{ end }}
+  {{/* Só nas páginas com o estilo "mox": caixa de cabeçalho do site original (título "mox" + frase).
        Fica ACIMA do menu (o menu vem logo abaixo dela). O CSS (static/styles/mox.css) a estiliza; nas outras páginas ela nem aparece.
        Para mudar os textos, edite aqui. */}}
-  {{ if in .RelPermalink "/quadrinhos/mox/" }}
+  {{ if in $styles "mox" }}
   <div class="mox-header">
     <div class="mox-header-inner">
       <a class="mox-title" href="{{ "quadrinhos/mox/" | relLangURL }}">mox</a>
@@ -18,10 +19,10 @@
         <img src="{{ absURL "images/banner.png" }}" alt="{{ i18n "logoAlt" }}" />
       </a>
 
-      {{/* Só nas páginas de /quadrinhos/translatordude/: identidade do cabeçalho do site original
+      {{/* Só nas páginas com o estilo "translatordude": identidade do cabeçalho do site original
            (personagem + título amarelo + frase). O CSS (static/styles/translatordude.css) esconde o logo do Famitino
            nessas páginas e mostra este bloco; nas outras páginas ele nem aparece. Para mudar os textos, edite aqui. */}}
-      {{ if in .RelPermalink "/quadrinhos/translatordude/" }}
+      {{ if in $styles "translatordude" }}
       <a class="td-brand" href="{{ "" | relLangURL }}" aria-label="{{ i18n "navHomeLabel" }}">
         <img class="td-brand-logo" src="{{ absURL "images/translatordude/logo.png" }}" alt="Bróder da Tradução" />
         <span class="td-brand-text">
@@ -41,6 +42,7 @@
           </ul>
         </li>
         <li><a href="{{ "projects/" | relLangURL }}">{{ i18n "navProjects" }}</a></li>
+        <li><a href="{{ "localizacoes/" | relLangURL }}">{{ i18n "navLocalizations" }}</a></li>
         <li><a href="{{ "team/" | relLangURL }}">{{ i18n "navTeam" }}</a></li>
         <li><a href="{{ "tags/" | relLangURL }}">{{ i18n "navTags" }}</a></li>
         {{/* Menu "Quadrinhos": clicar em "Quadrinhos" abre a lista de todos os quadrinhos (/quadrinhos/).

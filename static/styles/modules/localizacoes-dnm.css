@@ -1,0 +1,92 @@
+/* Módulo: localizacoes-dnm (tabelas de nomes de um jogo).
+   Complementa o tema dnm.css e é carregado DEPOIS dele (veja data/styles.yaml). */
+
+.layout::after { font-size: 24px; }
+
+.loc-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* índice das subseções: itens de cardápio com cursor ▶ */
+.loc-menu a { display: block; position: relative; padding: 4px 4px 4px 24px; text-decoration: none; }
+.loc-menu a::before { content: "▶"; position: absolute; left: 2px; visibility: hidden; }
+.loc-menu a:hover::before, .loc-menu a:focus-visible::before { visibility: visible; }
+
+/* cada item é uma janela: imagem à esquerda, campos à direita */
+.loc-wrap { padding: 8px 12px; margin: 0 0 22px; border: 16px solid transparent; border-image: var(--moldura) 8 / 16px; background: var(--preto); background-clip: padding-box; }
+.loc-table, .loc-table tr, .loc-table th, .loc-table td { display: block; }
+.loc-table { width: 100%; }
+.loc-table colgroup { display: none; }
+.loc-table tbody { display: grid; grid-template-columns: 140px minmax(0, 1fr); column-gap: 20px; align-content: start; }
+.loc-table tr { grid-column: 2; padding: 4px 0; }
+/* a célula da imagem sai do fluxo da 1ª linha e ocupa a coluna da esquerda inteira */
+.loc-table tbody { position: relative; }
+.loc-table td.loc-image { position: absolute; top: 4px; left: 0; width: 140px; }
+.loc-table tbody { min-height: 150px; }
+.loc-table th, .loc-table td { padding: 0; text-align: left; font-weight: normal; overflow-wrap: anywhere; }
+.loc-table th { color: var(--cinza); }
+.loc-image a.zoomable { display: block; }
+.loc-image img { display: block; width: 100%; height: 140px; object-fit: contain; }
+.loc-noimage { display: flex; align-items: center; justify-content: center; height: 140px; border: 3px dashed var(--cinza); font-size: 32px; }
+.loc-japanese { font-family: var(--fonte); font-size: 24px; }
+/* "minha versão" grande no alto; a explicação, em texto corrido, embaixo */
+.loc-wrap .loc-name { margin: 4px 0 12px; font-size: 32px; font-weight: normal; line-height: 1.5; color: var(--selecao); overflow-wrap: anywhere; }
+.loc-reason { margin: 12px 0 4px; overflow-wrap: anywhere; }
+.loc-source { color: var(--cinza); }
+.loc-reason p { margin: 0 0 12px; }
+.loc-reason p:last-child { margin-bottom: 0; }
+
+@media (max-width: 800px) {
+  /* no celular o índice vem antes das tabelas */
+  .layout { grid-template-areas: "topo" "nome" "ficha" "texto"; }
+  .loc-table tbody { display: block; }
+  .loc-table td.loc-image { position: static; width: auto; }
+  .loc-japanese { font-size: 16px; }
+  .loc-wrap .loc-name { font-size: 24px; }
+}
+
+/* ---------- coluna única ---------- */
+.layout {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-template-areas: "topo" "nome" "ficha" "texto";
+  align-content: start;
+  gap: 14px;
+}
+.layout::after { justify-self: center; }
+
+/* sem o texto "Famitino" ao lado do logo (o logo continua) */
+.navbar-logo::after { content: none; }
+.banner-navbar-inner { justify-content: center; column-gap: 8px; padding: 10px 12px; }
+
+/* sumário numa linha só, para sobrar altura */
+.loc-menu { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px; }
+.project-side-data { margin-top: 0; }
+.project-side-data .loc-menu { margin-bottom: 0; }
+.project-side-data .loc-menu h2 { margin: 0; color: var(--cinza); }
+#content { padding: 4px 16px 16px; }
+
+/* com a página larga: nome do campo à esquerda, valor à direita */
+/* 384px = o nome de campo mais comprido numa linha; em janelas menores o valor fica embaixo */
+@media (min-width: 1000px) {
+  .loc-table tr { display: grid; grid-template-columns: 384px minmax(0, 1fr); column-gap: 16px; }
+}
+
+/* ---------- navbar numa linha só: logo + menu ---------- */
+@media (min-width: 801px) {
+  :root { --tela: min(100%, 1180px); }
+  .banner-navbar-inner, .banner-navbar-inner > ul { flex-wrap: nowrap; }
+  .banner-navbar-inner { column-gap: 0; }
+  .navbar-logo { flex: none; }
+}
+/* janelas menores: aperta um pouco para continuar cabendo */
+@media (min-width: 801px) and (max-width: 1149px) {
+  .banner-navbar-inner { padding-inline: 4px; font-size: 16px; }
+  .navbar-logo img { height: 32px; }
+  .banner-navbar li > a, .banner-navbar li > strong { padding-left: 12px; padding-right: 0; }
+  .banner-navbar li > a::before, .banner-navbar li > strong::before { left: 0; font-size: 10px; }
+}
+@media (min-width: 801px) and (max-width: 940px) {
+  .banner-navbar-inner { font-size: 8px; line-height: 32px; }
+}
+
+/* nome do jogo numa linha só, agora que a página é de uma coluna */
+:root { --nome-do-lugar: "Resgate do Bairro Fluminense"; }

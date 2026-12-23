@@ -1,0 +1,46 @@
+# =====================================================================
+#  REGISTRO DE ESTILOS
+#  Uma página só recebe o CSS que ELA pedir no front matter:
+#      styles: ["default", "sidebar", "posts"]
+#  Sem "styles", a página sai sem CSS nenhum (e o hugo avisa no build).
+#
+#  bundles = atalhos que valem por vários módulos.
+#  modules = todos os módulos. A ORDEM desta lista é a ordem em que os
+#            arquivos são carregados (a cascata), não a ordem em que a
+#            página os pede.
+# =====================================================================
+bundles:
+  default: ["base", "layout", "header", "content", "footer"]
+
+modules:
+  # ---------- base do site (bundle "default") ----------
+  - name: base              # fontes, variáveis, corpo, links, fundo animado
+    fonts: "https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400..700&display=swap"
+  - name: layout            # a grade da página
+  - name: header            # menu e logo
+  - name: content           # janela principal: textos, listas, tabelas, .gold-links
+  - name: footer
+  # ---------- elementos usados só em algumas páginas ----------
+  - name: sidebar           # barras laterais e selo "NOVO!"
+  - name: home              # lista de novidades da página inicial
+  - name: posts             # post, sumário (toc)
+  - name: projects-list     # galeria e tabelas de /projects/
+  - name: project-page      # ficha, carrossel, progresso, download, screenshots
+  - name: team
+  - name: localizacoes      # lista e tabelas de /localizacoes/
+  - name: lightbox          # CSS + o script do visualizador de imagens
+  # ---------- quadrinhos ----------
+  - name: comics
+  - name: xkcd
+    file: "styles/xkcd.css"
+  - name: translatordude    # também liga o cabeçalho do Bróder
+    file: "styles/translatordude.css"
+    fonts: "https://fonts.googleapis.com/css2?family=Fredoka+One&family=Lato:ital,wght@0,400;0,700;1,400&display=swap"
+  - name: mox               # também liga a caixa de cabeçalho do mox
+    file: "styles/mox.css"
+  # ---------- temas de uma página só ----------
+  - name: dnm               # completo: não precisa do "default"
+    file: "styles/dnm.css"
+    fonts: "https://fonts.googleapis.com/css2?family=DotGothic16&display=swap"
+  # ---------- precisa vir depois do "dnm", que ele complementa ----------
+  - name: localizacoes-dnm  # tabelas de nomes no visual "dnm"

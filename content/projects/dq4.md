@@ -2,9 +2,9 @@
 title: "Dragon Quest IV"
 weight: 19
 category: "abandonado"
-cart: "/images/dq4/dq4_cart.jpg"
-box: "/images/dq4/dq4_box.jpg"
-# title_screen: "/images/dq4/dq4_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/dq4/dq4_cart.jpg"
+box: "/images/projects/dq4/dq4_box.jpg"
+# title_screen: "/images/projects/dq4/dq4_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "ドラゴンクエストIV 導かれし者たち"

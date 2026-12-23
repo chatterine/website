@@ -7,14 +7,6 @@
        - teclado ................................. + − 0 (caber) 1 (tamanho real), setas movem, Esc fecha
        - clicar fora da imagem ................... fecha
      Este arquivo substitui o do tema (themes/frutigerchatty/layouts/partials/lightbox.html). */}}
-<style>
-  .lightbox.lb-ctl { overflow: hidden; cursor: default; touch-action: none; user-select: none; -webkit-user-select: none; }
-  .lightbox.lb-ctl img { position: absolute; left: 0; top: 0; max-width: none; max-height: none; transform-origin: 0 0; cursor: grab; will-change: transform; -webkit-user-drag: none; }
-  .lightbox.lb-ctl.is-dragging img { cursor: grabbing; }
-  .lb-bar { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 6px; }
-  .lb-bar button { min-width: 38px; height: 34px; padding: 0 8px; font: inherit; line-height: 1; color: #c8f4fc; background: #000; border: 2px solid #c8f4fc; box-shadow: inset 0 0 0 2px #020d11; cursor: pointer; }
-  .lb-bar button:hover, .lb-bar button:focus-visible { background: #14199c; outline: none; }
-</style>
 <script>
 (function () {
   var box = null, img = null, bar = null;

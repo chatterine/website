@@ -2,9 +2,9 @@
 title: "Captain Tsubasa IV: Pro no Rival-tachi"
 weight: 18
 category: "abandonado"
-cart: "/images/ct4/ct4_cart.jpg"
-box: "/images/ct4/ct4_box.png"
-# title_screen: "/images/ct4/ct4_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/ct4/ct4_cart.jpg"
+box: "/images/projects/ct4/ct4_box.png"
+# title_screen: "/images/projects/ct4/ct4_title.png"   # <- tela de título (opcional)
 console: "Super Nintendo"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "キャプテン翼IV プロのライバルたち"

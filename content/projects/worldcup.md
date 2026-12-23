@@ -2,9 +2,9 @@
 title: "World Cup (FIFA 96)"
 weight: 26
 category: "abandonado"
-cart: "/images/worldcup/worldcup_cart.jpg"
-# box: "/images/worldcup/worldcup_box.jpg"   # <- ainda sem imagem da caixa
-# title_screen: "/images/worldcup/worldcup_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/worldcup/worldcup_cart.jpg"
+# box: "/images/projects/worldcup/worldcup_box.jpg"   # <- ainda sem imagem da caixa
+# title_screen: "/images/projects/worldcup/worldcup_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: ""

@@ -2,9 +2,9 @@
 title: "Nekketsu Soccer League"
 weight: 23
 category: "abandonado"
-cart: "/images/nsl/nsl_cart.jpg"
-box: "/images/nsl/nsl_box.jpg"
-# title_screen: "/images/nsl/nsl_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/nsl/nsl_cart.jpg"
+box: "/images/projects/nsl/nsl_box.jpg"
+# title_screen: "/images/projects/nsl/nsl_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "熱血サッカーリーグ"

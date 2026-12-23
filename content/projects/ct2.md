@@ -2,9 +2,9 @@
 title: "Captain Tsubasa II: Super Striker"
 weight: 16
 category: "abandonado"
-cart: "/images/ct2/ct2_cart.png"
-box: "/images/ct2/ct2_box.jpg"
-# title_screen: "/images/ct2/ct2_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/ct2/ct2_cart.png"
+box: "/images/projects/ct2/ct2_box.jpg"
+# title_screen: "/images/projects/ct2/ct2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "キャプテン翼II スーパーストライカー"

@@ -2,9 +2,9 @@
 title: "Nekketsu Kakutou Densetsu"
 weight: 12
 category: "abandonado"
-cart: "/images/kakutou/kakutou_cart.jpg"
-box: "/images/kakutou/kakutou_box.jpg"
-# title_screen: "/images/kakutou/kakutou_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/kakutou/kakutou_cart.jpg"
+box: "/images/projects/kakutou/kakutou_box.jpg"
+# title_screen: "/images/projects/kakutou/kakutou_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "熱血格闘伝説 (Nekketsu Kakutou Densetsu)"

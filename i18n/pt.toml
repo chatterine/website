@@ -358,3 +358,33 @@ other = "Quadrinho"
 other = "Qtd. de quadrinhos"
 [comicsColLatest]
 other = "Último"
+
+# --- Localizações ---
+[navLocalizations]
+other = "Localizações"
+[locIntro]
+other = "Como eu adaptei nomes de personagens e itens, e por quê."
+[locImage]
+other = "Imagem"
+[locNoImage]
+other = "Sem imagem"
+[locJapanese]
+other = "Nome em japonês"
+[locRomaji]
+other = "Romanização"
+[locOfficial]
+other = "Traduções oficiais"
+[locBrazilian]
+other = "Minha versão brasileira"
+[locReasoning]
+other = "Por que traduzi assim"
+[locListIntro]
+other = "Todas as franquias e jogos que eu já localizei ou estou localizando."
+[locGame]
+other = "Jogo"
+[locNames]
+other = "Nomes"
+[locSeeNames]
+other = "Ver nomes"
+[locUnsorted]
+other = "A classificar"

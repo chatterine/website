@@ -1,0 +1,245 @@
+/* ==========================================================================
+   RESGATE DO BAIRRO FLUMINENSE  (só /projects/dnm/)
+   Tela de lanchonete do River City Ransom: barra preta, fundo azul com
+   linhas de TV, janelas de borda branca, cardápio e caixa de fala.
+   Completo: não depende dos módulos do "default".
+   Fonte: "River City Ransom (NES)", (c) 2015 Patrick H. Lauke, CC BY 3.0,
+   com acentos e sinais acrescentados em rcr-acentos.woff2.
+   ========================================================================== */
+
+@font-face { font-family: "RCR"; src: url("../fonts/rcr/river-city-ransom-nes.woff2") format("woff2"); font-display: swap; }
+@font-face {
+  font-family: "RCR"; src: url("../fonts/rcr/rcr-acentos.woff2") format("woff2"); font-display: swap;
+  unicode-range: U+00C1, U+00E1, U+00C9, U+00E9, U+00CD, U+00ED, U+00D3, U+00F3, U+00DA, U+00FA, U+00C0, U+00E0, U+00C2, U+00E2, U+00CA, U+00EA, U+00D4, U+00F4, U+00C3, U+00E3, U+00D5, U+00F5, U+00C7, U+00E7, U+0028, U+0029, U+0025, U+002B, U+003E, U+003C, U+00AB, U+00BB, U+201C, U+201D, U+2018, U+2019, U+2014, U+2013, U+00B7, U+25B6, U+25C0;
+}
+
+:root {
+  --azul: #05305c;
+  --azul-linha: #0a3d70;
+  --preto: #00000c;
+  --branco: #fcfcfc;
+  --cinza: #bcbcbc;
+  --energia: #a04c08;
+  --selecao: #fcd848;
+  --fonte: "RCR", "DotGothic16", monospace;
+  /* largura da "tela do jogo"; o que sobra dos lados mostra o fundo */
+  --tela: min(100%, clamp(960px, 76vw, 1180px));
+  --fundo: url("../images/projects/dnm/fundo.jpg");
+  --moldura: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2724%27%20height%3D%2724%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20fill%3D%27%23fcfcfc%27%20d%3D%27M0%203h1v1h-1zM0%204h1v1h-1zM0%205h1v1h-1zM0%206h1v1h-1zM0%207h1v1h-1zM0%208h1v1h-1zM0%209h1v1h-1zM0%2010h1v1h-1zM0%2011h1v1h-1zM0%2012h1v1h-1zM0%2013h1v1h-1zM0%2014h1v1h-1zM0%2015h1v1h-1zM0%2016h1v1h-1zM0%2017h1v1h-1zM0%2018h1v1h-1zM0%2019h1v1h-1zM0%2020h1v1h-1zM1%202h1v1h-1zM1%2021h1v1h-1zM2%201h1v1h-1zM2%2022h1v1h-1zM3%200h1v1h-1zM3%2023h1v1h-1zM4%200h1v1h-1zM4%2023h1v1h-1zM5%200h1v1h-1zM5%2023h1v1h-1zM6%200h1v1h-1zM6%2023h1v1h-1zM7%200h1v1h-1zM7%2023h1v1h-1zM8%200h1v1h-1zM8%2023h1v1h-1zM9%200h1v1h-1zM9%2023h1v1h-1zM10%200h1v1h-1zM10%2023h1v1h-1zM11%200h1v1h-1zM11%2023h1v1h-1zM12%200h1v1h-1zM12%2023h1v1h-1zM13%200h1v1h-1zM13%2023h1v1h-1zM14%200h1v1h-1zM14%2023h1v1h-1zM15%200h1v1h-1zM15%2023h1v1h-1zM16%200h1v1h-1zM16%2023h1v1h-1zM17%200h1v1h-1zM17%2023h1v1h-1zM18%200h1v1h-1zM18%2023h1v1h-1zM19%200h1v1h-1zM19%2023h1v1h-1zM20%200h1v1h-1zM20%2023h1v1h-1zM21%201h1v1h-1zM21%2022h1v1h-1zM22%202h1v1h-1zM22%2021h1v1h-1zM23%203h1v1h-1zM23%204h1v1h-1zM23%205h1v1h-1zM23%206h1v1h-1zM23%207h1v1h-1zM23%208h1v1h-1zM23%209h1v1h-1zM23%2010h1v1h-1zM23%2011h1v1h-1zM23%2012h1v1h-1zM23%2013h1v1h-1zM23%2014h1v1h-1zM23%2015h1v1h-1zM23%2016h1v1h-1zM23%2017h1v1h-1zM23%2018h1v1h-1zM23%2019h1v1h-1zM23%2020h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23bcbcbc%27%20d%3D%27M1%203h1v1h-1zM1%204h1v1h-1zM1%205h1v1h-1zM1%206h1v1h-1zM1%207h1v1h-1zM1%208h1v1h-1zM1%209h1v1h-1zM1%2010h1v1h-1zM1%2011h1v1h-1zM1%2012h1v1h-1zM1%2013h1v1h-1zM1%2014h1v1h-1zM1%2015h1v1h-1zM1%2016h1v1h-1zM1%2017h1v1h-1zM1%2018h1v1h-1zM1%2019h1v1h-1zM1%2020h1v1h-1zM2%202h1v1h-1zM2%2021h1v1h-1zM3%201h1v1h-1zM3%2022h1v1h-1zM4%201h1v1h-1zM4%2022h1v1h-1zM5%201h1v1h-1zM5%2022h1v1h-1zM6%201h1v1h-1zM6%2022h1v1h-1zM7%201h1v1h-1zM7%2022h1v1h-1zM8%201h1v1h-1zM8%2022h1v1h-1zM9%201h1v1h-1zM9%2022h1v1h-1zM10%201h1v1h-1zM10%2022h1v1h-1zM11%201h1v1h-1zM11%2022h1v1h-1zM12%201h1v1h-1zM12%2022h1v1h-1zM13%201h1v1h-1zM13%2022h1v1h-1zM14%201h1v1h-1zM14%2022h1v1h-1zM15%201h1v1h-1zM15%2022h1v1h-1zM16%201h1v1h-1zM16%2022h1v1h-1zM17%201h1v1h-1zM17%2022h1v1h-1zM18%201h1v1h-1zM18%2022h1v1h-1zM19%201h1v1h-1zM19%2022h1v1h-1zM20%201h1v1h-1zM20%2022h1v1h-1zM21%202h1v1h-1zM21%2021h1v1h-1zM22%203h1v1h-1zM22%204h1v1h-1zM22%205h1v1h-1zM22%206h1v1h-1zM22%207h1v1h-1zM22%208h1v1h-1zM22%209h1v1h-1zM22%2010h1v1h-1zM22%2011h1v1h-1zM22%2012h1v1h-1zM22%2013h1v1h-1zM22%2014h1v1h-1zM22%2015h1v1h-1zM22%2016h1v1h-1zM22%2017h1v1h-1zM22%2018h1v1h-1zM22%2019h1v1h-1zM22%2020h1v1h-1z%27/%3E%3C/svg%3E");
+
+  /* textos do jogo */
+  --nome-do-lugar: "Resgate do\A Bairro\A Fluminense";
+  --fala: "O que vai ser hoje?";
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--preto); overflow-x: clip; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  font: 16px/2 var(--fonte);   /* fonte de pixel: use múltiplos de 8px */
+  color: var(--branco);
+  -webkit-font-smoothing: none;
+}
+
+/* a tela azul no meio */
+.layout, body::after { width: var(--tela); margin-inline: auto; }
+.layout { background: repeating-linear-gradient(180deg, var(--azul) 0 3px, var(--azul-linha) 3px 5px); }
+
+/* cantos esquerdo e direito: a captura da ponte */
+html::before, html::after { content: ""; position: fixed; top: 0; bottom: 0; width: 50%; z-index: -1; background: var(--fundo) no-repeat left center / auto 100%; image-rendering: pixelated; }
+html::before { left: 0; }
+html::after { right: 0; background-position: right center; }
+
+a { color: var(--branco); text-underline-offset: 5px; }
+a:hover { color: var(--selecao); }
+a:focus-visible, button:focus-visible, .media-track:focus-visible { outline: 3px solid var(--selecao); outline-offset: 3px; }
+::selection { background: var(--branco); color: var(--azul); }
+img { max-width: 100%; image-rendering: pixelated; }
+h2, strong, dt { font-weight: normal; }
+strong { color: var(--selecao); }
+
+/* ---------- a grade: cena e nome à esquerda, cardápio à direita ---------- */
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 328px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "topo topo" "nome texto" "ficha texto";
+  align-items: start;
+  gap: 22px 28px;
+  padding: 0 16px 34px;
+}
+.layout > * { min-width: 0; }
+.layout > header { grid-area: topo; }
+.project-info { grid-area: ficha; }
+#content { grid-area: texto; }
+
+/* o nome do jogo, no alto da coluna */
+.layout::after {
+  content: var(--nome-do-lugar);
+  grid-area: nome;
+  white-space: pre;
+  font-size: 32px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* a fala no rodapé */
+body::after {
+  content: var(--fala);
+  display: block;
+  padding: 28px 20px 40px;
+  background: var(--preto);
+  font-size: 24px;
+  text-align: center;
+}
+
+/* ---------- barra de cima: menu + energia ---------- */
+.layout > header { position: relative; z-index: 20; margin: 0 -16px; background: var(--preto); }
+.banner-navbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 20px; }
+.navbar-logo { display: flex; align-items: center; gap: 18px; }
+.navbar-logo img { display: block; height: 46px; width: auto; }
+.navbar-logo { text-decoration: none; }
+.banner-navbar ul { list-style: none; margin: 0; padding: 0; }
+.banner-navbar-inner > ul { display: flex; flex-wrap: wrap; }
+.banner-navbar li { position: relative; }
+.banner-navbar li > a, .banner-navbar li > strong { display: block; padding: 4px 8px 4px 24px; color: var(--branco); text-decoration: none; cursor: pointer; white-space: nowrap; }
+/* cursor ▶ do cardápio */
+.banner-navbar li > a::before, .banner-navbar li > strong::before { content: "▶"; position: absolute; left: 2px; font-size: .8em; visibility: hidden; }
+.banner-navbar li > a:hover::before, .banner-navbar li > a:focus-visible::before, .banner-navbar li:hover > strong::before { visibility: visible; }
+.banner-navbar ul ul { display: none; position: absolute; top: 100%; right: 0; min-width: 250px; background: var(--preto); border: 3px solid var(--branco); border-radius: 8px; padding: 6px; }
+.banner-navbar li:hover > ul, .banner-navbar li:focus-within > ul { display: block; }
+
+/* ---------- janelas ---------- */
+#content,
+.project-media,
+.project-facts,
+.project-side-data .project-data {
+  border: 16px solid transparent;
+  border-image: var(--moldura) 8 / 16px;
+}
+
+/* ---------- coluna da ficha ---------- */
+.project-info, .project-info .sidebar-section { min-width: 0; }
+.sidebar-title { text-align: center; margin-bottom: 8px; font-size: 16px; }
+
+.media-frame { position: relative; }
+.media-track { scrollbar-width: none; }
+.media-track::-webkit-scrollbar { display: none; }
+.media-slide { display: flex; align-items: center; justify-content: center; height: 230px; padding: 6px 22px; }
+.media-img { width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+.media-img-title { image-rendering: pixelated; }
+.media-arrow { position: absolute; top: 50%; translate: 0 -50%; width: 24px; height: 40px; padding: 0; border: 0; background: none; color: var(--branco); font: 16px/1 var(--fonte); cursor: pointer; }
+.media-prev { left: -4px; }
+.media-next { right: -4px; }
+.media-prev span::before { content: "◀"; }
+.media-next span::before { content: "▶"; }
+.media-arrow:disabled { opacity: .25; cursor: default; }
+.media-caption { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 0; }
+.media-dot { width: 12px; height: 18px; margin-left: 5px; padding: 0; border: 0; border-left: 4px solid var(--branco); background: #5a5a6a; cursor: pointer; }
+.media-dot[aria-current="true"] { background: var(--energia); }
+.project-media.is-single .media-arrow, .project-media.is-single .media-dots { display: none; }
+
+.project-facts { margin: 22px 0 0; padding: 4px; font-size: 16px; }
+.project-facts .fact { padding: 4px 0; }
+.project-facts dt { display: inline; color: var(--cinza); }
+.project-facts dd { display: inline; margin: 0; overflow-wrap: anywhere; }
+
+.project-side-data { margin-top: 22px; font-size: 16px; }
+.project-side-data .project-data { margin-bottom: 22px; padding: 4px; }
+.project-side-data h2 { margin: 0 0 8px; font-size: 16px; text-align: center; }
+.project-side-data .row { padding: 3px 0; }
+.project-side-data dt { display: inline; color: var(--cinza); }
+.project-side-data dd { display: inline; margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- janela principal: o cardápio ---------- */
+#content { padding: clamp(6px, 2.5vw, 28px); }
+.project-babble p { max-width: 64ch; }
+.project-babble .project-back { margin: 0 0 20px; }
+.project-back a { text-decoration: none; }
+.project-back a:hover::before { content: "▶"; }
+
+.project-babble h2 { margin: 40px 0 12px; font-size: 24px; line-height: 1.6; }
+
+/* linhas de cardápio: item à esquerda, "preço" à direita */
+.project-data-list { margin: 0; }
+.project-babble .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 4px 0 4px 28px; position: relative; }
+.project-babble .row::before { content: "▶"; position: absolute; left: 0; visibility: hidden; }
+.project-babble .row:hover::before { visibility: visible; }
+.project-babble .row dd { margin: 0 0 0 auto; text-align: right; overflow-wrap: anywhere; }
+.project-data-intro { margin: 0 0 8px; }
+
+/* ---------- progresso: energia em tracinhos ---------- */
+.progress-row { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; margin-bottom: 8px; }
+/* cada tracinho: 6px brancos + 10px marrons + 4px de vão, como a energia do jogo */
+.progress-bar {
+  grid-column: 1 / -1; grid-row: 2; position: relative; width: 200px; height: 28px; background: #1b2540;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 16px, transparent 16px 20px);
+  mask: repeating-linear-gradient(90deg, #000 0 16px, transparent 16px 20px);
+}
+.progress-fill {
+  position: absolute; inset: 0 auto 0 0;
+  width: calc(var(--p) * 1%);
+  width: round(down, calc(var(--p) * 1%), 10%);   /* só tracinhos inteiros */
+  background: repeating-linear-gradient(90deg, var(--branco) 0 6px, var(--energia) 6px 20px);
+}
+.progress-row.is-overall { margin-top: 16px; color: var(--selecao); }
+
+/* ---------- download: um item do cardápio ---------- */
+.project-download { margin: 36px 0; }
+.download-button { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 8px 0 8px 36px; font-size: 24px; text-decoration: none; }
+.download-button::before { content: "▶"; position: absolute; left: 4px; }
+a.download-button::after { content: "Grátis"; }
+a.download-button:hover { color: var(--selecao); }
+.download-button.is-disabled { color: #8890a8; cursor: not-allowed; }
+.download-button.is-disabled::after { content: "- - -"; }
+.download-note { margin: 8px 0 0 36px; }
+
+/* ---------- screenshots ---------- */
+.project-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 40px; }
+.project-shots .zoomable { display: block; border: 16px solid transparent; border-image: var(--moldura) 8 / 16px; }
+.project-shots .zoomable:hover, .project-shots .zoomable:focus-visible { background: var(--preto); }
+.project-shots img.inline-img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+
+/* ---------- visualizador de imagens (complementa o módulo lightbox) ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,12,.95); }
+.lightbox .lb-bar button { color: var(--branco); background: var(--azul); border: 3px solid var(--branco); border-radius: 6px; box-shadow: none; }
+
+/* ---------- celular ---------- */
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "topo" "nome" "texto" "ficha"; padding: 0 10px 28px; }
+  .layout > header { margin: 0 -10px; }
+  .layout::after { justify-self: center; text-align: center; font-size: 24px; }
+  .banner-navbar-inner { justify-content: center; }
+  .banner-navbar-inner > ul { justify-content: center; position: relative; }
+  .banner-navbar li { position: static; }
+  .banner-navbar ul ul { left: 0; right: 0; }
+  body { font-size: 12px; }
+  body::after { font-size: 16px; }
+}
+
+/* ---------- navbar numa linha só, igual à de /localizacoes/dnm/ ---------- */
+.banner-navbar-inner { justify-content: center; column-gap: 8px; padding: 10px 12px; }
+
+@media (min-width: 801px) {
+  :root { --tela: min(100%, 1180px); }
+  .banner-navbar-inner, .banner-navbar-inner > ul { flex-wrap: nowrap; }
+  .banner-navbar-inner { column-gap: 0; }
+  .navbar-logo { flex: none; }
+}
+/* janelas menores: aperta um pouco para continuar cabendo */
+@media (min-width: 801px) and (max-width: 1149px) {
+  .banner-navbar-inner { padding-inline: 4px; font-size: 16px; }
+  .navbar-logo img { height: 32px; }
+  .banner-navbar li > a, .banner-navbar li > strong { padding-left: 12px; padding-right: 0; }
+  .banner-navbar li > a::before, .banner-navbar li > strong::before { left: 0; font-size: 10px; }
+}
+@media (min-width: 801px) and (max-width: 940px) {
+  .banner-navbar-inner { font-size: 8px; line-height: 32px; }
+}

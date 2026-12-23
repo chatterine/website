@@ -1,0 +1,569 @@
+/* Módulo: content (separado de styles_old.css / quadrinhos.css) */
+
+/* Prevent browser from smoothing/resampling images */
+.images img,
+.full-width-image {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+}
+
+/* Golden Asterisk Bullet Points */
+main ul {
+  list-style: none;
+  padding-left: 1.4em;
+}
+
+main ul li {
+  position: relative;
+}
+
+main ul li::before {
+  content: "*";
+  position: absolute;
+  left: -1.1em;
+  top: 0;
+  color: #ffd700;
+  font-weight: bold;
+  text-shadow: 0 1px 0 #874800;
+  line-height: inherit;
+}
+
+main {
+  grid-area: main;
+  overflow-y: auto;
+  padding: var(--padding);
+  background: var(--content-background-color);
+  height: 100%;
+  line-height: 1.5;
+  scrollbar-color: #fbea78 #150b00;
+}
+
+/* -------------------------------------------------------- */
+/* ASTERISK BORDERS (GOLD SIDES, SILVER FOOTER, BRONZE MAIN)*/
+/* -------------------------------------------------------- */
+main {
+  border: 12px solid transparent;
+  border-image-slice: 12;
+  border-image-width: 12px;
+  border-image-repeat: round;
+}
+
+main {
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='12'%3E%3Cstop offset='0' stop-color='%23ffe0da'/%3E%3Cstop offset='.38' stop-color='%23fbbfb3'/%3E%3Cstop offset='.62' stop-color='%23fbbfb3'/%3E%3Cstop offset='1' stop-color='%23f4a698'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M5.6 1.8V9.399999999999999M2.31 3.70L8.89 7.50M2.31 7.50L8.89 3.70' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%2312000a' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='%232e0019' stroke-width='3.4'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.2'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' x='0' y='0'/%3E%3Cuse href='%23b' x='12' y='0'/%3E%3Cuse href='%23b' x='24' y='0'/%3E%3Cuse href='%23b' x='0' y='12'/%3E%3Cuse href='%23b' x='12' y='12'/%3E%3Cuse href='%23b' x='24' y='12'/%3E%3Cuse href='%23b' x='0' y='24'/%3E%3Cuse href='%23b' x='12' y='24'/%3E%3Cuse href='%23b' x='24' y='24'/%3E%3C/svg%3E");
+}
+
+/* -------------------------------------------------------- */
+/* CONTENT                                                  */
+/* -------------------------------------------------------- */
+main a {
+  color: var(--link-color);
+}
+
+main a:visited {
+  color: var(--link-color-visited);
+}
+
+main a:active {
+  color: #e6c7ff;
+}
+
+main a:hover,
+main a:focus {
+  background: transparent;
+  text-decoration: underline;
+}
+
+main p,
+main .image,
+main .full-width-image,
+main .two-columns {
+  margin: 0.75em 0;
+}
+
+/* Justified body text */
+main p,
+main li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+main ol,
+main ul {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+main ol li,
+main ul li {
+  margin-bottom: 0.2em;
+  line-height: 1.3;
+}
+
+main ol {
+  padding-left: 2em;
+}
+
+main blockquote {
+  background: #000000;
+  border: 1px solid #ffffff;
+  border-left: 4px solid #ffffff;
+  padding: 15px;
+  margin: 1em 0;
+}
+
+main pre {
+  margin: 1em 0 1.5em;
+  padding: 10px;
+  border: 1px solid #ffffff;
+  background: #000000;
+  overflow-x: auto;
+}
+
+main code {
+  text-transform: none;
+  font-family: monospace;
+  border: 1px solid #ffffff;
+  padding: 0 3px;
+}
+
+main pre code {
+  border: none;
+  padding: 0;
+}
+
+main center {
+  margin: 1em 0;
+  padding: 0 1em;
+}
+
+main hr {
+  border: 0;
+  height: 12px;
+  margin: 1.5em 0;
+  background: var(--pink-strip) repeat-x center;
+  background-size: 36px 12px;
+}
+
+/* Tables */
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+main th,
+main td {
+  border: 1px solid #ffffff;
+  padding: 6px 8px;
+}
+
+main th {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* HEADINGS: */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6 {
+  font-family: var(--heading-font);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+main h1:first-child,
+main h2:first-child,
+main h3:first-child,
+main h4:first-child,
+main h5:first-child,
+main h6:first-child {
+  margin-top: 0;
+}
+
+main h1 {
+  font-size: 32px;
+  border-bottom: none;
+  padding-bottom: 16px;
+  background: var(--pink-strip) repeat-x bottom;
+  background-size: 36px 12px;
+}
+
+main h2 { font-size: 28px; }
+
+main h3 { font-size: 26px; }
+
+main h4 { font-size: 23px; }
+
+main h5 { font-size: 21px; }
+
+main h6 { font-size: 19px; }
+
+/* BRONZE TITLES: */
+main h4,
+main h5,
+main h6 {
+  color: #fe8170;
+  text-shadow: 1px 0 0 var(--pink-mid), -1px 0 0 var(--pink-mid), 0 1px 0 var(--pink-mid), 0 -1px 0 var(--pink-mid), 1px 1px 0 var(--pink-mid), 2px 2px 0 var(--pink-dark), 3px 3px 0 var(--pink-dark), 4px 4px 0 var(--pink-dark), 5px 5px 0 var(--pink-dark);
+}
+
+main h1,
+main h2,
+main h3 {
+  line-height: 1.5;
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+/* COLUMNS: */
+.two-columns {
+  display: flex;
+}
+
+.two-columns > * {
+  flex: 1 1 0;
+  margin: 0;
+}
+
+.two-columns > *:first-child {
+  padding-right: 0.75em;
+}
+
+.two-columns > *:last-child {
+  padding-left: 0.75em;
+}
+
+/* -------------------------------------------------------- */
+/* CONTENT IMAGES                                           */
+/* -------------------------------------------------------- */
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  border: 1px solid #ffffff;
+}
+
+.full-width-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ffffff;
+}
+
+.images {
+  display: flex;
+  width: calc(100% + 10px);
+  margin-left: -5px;
+  margin-right: -5px;
+}
+
+.images img {
+  max-width: 100%;
+  height: auto;
+  padding: 5px;
+  margin: 0 auto;
+  overflow: hidden;
+  display: block;
+}
+
+@media (max-width: 800px) {
+main {
+    max-height: none;
+    padding: 15px;
+  }
+.images {
+    flex-wrap: wrap;
+  }
+.images img {
+    width: 100%;
+  }
+}
+
+/* -------------------------------------------------------- */
+/* LINK UNDERLINES ON HOVER                                 */
+/* -------------------------------------------------------- */
+main a {
+  text-decoration: none;
+}
+
+main a:hover,
+main a:focus-visible {
+  text-decoration: underline;
+}
+
+main {
+  background-color: transparent;
+}
+
+main {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Pull bullets over towards the asterisk border */
+main ul {
+  margin-left: -10px;
+  padding-left: 1.4em;
+}
+
+/* Gold-plated asterisk bullets, same star as the sidebar border */
+main ul li::before {
+  content: "";
+  font-size: 1em;
+  width: 0.9em;
+  height: 0.9em;
+  left: -1.15em;
+  top: 0.2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='14'%3E%3Cstop offset='0' stop-color='%23fff9b8'/%3E%3Cstop offset='.38' stop-color='%23fbea78'/%3E%3Cstop offset='.62' stop-color='%23f5d95a'/%3E%3Cstop offset='1' stop-color='%23f2d246'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M6.2 1.4V11.0M2.04 3.80L10.36 8.60M2.04 8.60L10.36 3.80' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%23150b00' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='%233a2100' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Red asterisk bullets inside the bronze (red) main window, with horizontal line */
+main ul li::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='0' y2='14'%3E%3Cstop offset='0' stop-color='%23ffe0da'/%3E%3Cstop offset='.38' stop-color='%23fbbfb3'/%3E%3Cstop offset='.62' stop-color='%23fbbfb3'/%3E%3Cstop offset='1' stop-color='%23f4a698'/%3E%3C/linearGradient%3E%3Cpath id='p' d='M6.2 1.4V11.0M2.04 3.80L10.36 8.60M2.04 8.60L10.36 3.80' fill='none' stroke-linecap='round'/%3E%3Cg id='b'%3E%3Cuse href='%23p' x='1' y='1' stroke='%2312000a' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='%232e0019' stroke-width='3.6'/%3E%3Cuse href='%23p' stroke='url(%23g)' stroke-width='2.4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Bronze-plated scrollbar for the main content */
+main {
+  scrollbar-color: #fbbfb3 #12000a;
+}
+
+@supports selector(::-webkit-scrollbar) {
+main {
+    scrollbar-color: auto;
+  }
+main::-webkit-scrollbar {
+    width: 12px;
+  }
+main::-webkit-scrollbar-track {
+    background: #12000a;
+    border-left: 1px solid #2e0019;
+  }
+main::-webkit-scrollbar-thumb,
+main::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #ffe0da 0%, #fbbfb3 50%, #f4a698 100%);
+    border: 1px solid #2e0019;
+  }
+}
+
+/* Left-aligned news dates */
+main h3.news-date {
+  text-align: left;
+}
+
+/* -------------------------------------------------------- */
+/* POST PAGE LAYOUT                                         */
+/* -------------------------------------------------------- */
+/* No horizontal scrolling inside the content window */
+main {
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+}
+
+main img,
+main video,
+main iframe,
+main table {
+  max-width: 100%;
+}
+
+.gold-links h3 {
+  /* let the gold link inside provide the colour and shadow */
+  background: none;
+  filter: none;
+  color: inherit;
+}
+
+.gold-links a,
+.gold-links a:visited,
+.gold-links a:hover,
+.gold-links a:focus,
+.gold-links a:active {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+  text-decoration-color: var(--gold);
+}
+
+.gold-links a:hover,
+.gold-links a:focus-visible {
+  text-decoration: underline;
+}
+
+/* -------------------------------------------------------- */
+/* LIST ITEMS, TAGS AND LINKS                               */
+/* -------------------------------------------------------- */
+/* List item text takes the colour of its bullet marker:
+   bronze (pink) in the main window, gold in the sidebars.
+   Items that hold ordinary links are left alone so the link keeps its own colour. */
+main ul li:not(.meta-line):not(:has(a:not(.tag))):not(:has(ul)) {
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+/* The bullet itself is a child of the li: keep it out of the text clip */
+main ol li::marker {
+  color: var(--pink);
+}
+
+/* Tags are bronze (pink); inside a bronze list item the item supplies the shadow */
+main a.tag,
+main a.tag:visited,
+main a.tag:hover,
+main a.tag:focus,
+main a.tag:active {
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+  text-decoration-color: var(--pink);
+}
+
+main li a.tag {
+  filter: none;
+}
+
+/* Date / Tags lines in post lists: bronze label, gold value */
+.meta-label {
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--pink-shadow);
+}
+
+.meta-value,
+main .meta-line a.tag,
+main .meta-line a.tag:visited,
+main .meta-line a.tag:hover,
+main .meta-line a.tag:focus,
+main .meta-line a.tag:active {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+  text-decoration-color: var(--gold);
+}
+
+/* -------------------------------------------------------- */
+/* GOLD DATES AND GOLD #TAGS                                */
+/* -------------------------------------------------------- */
+main a.tag,
+main a.tag:visited,
+main a.tag:hover,
+main a.tag:focus,
+main a.tag:active {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+  text-decoration-color: var(--gold);
+}
+
+/* tags inside list items keep their own outline (meta lines have no item-level filter) */
+main li a.tag {
+  filter: var(--gold-shadow);
+}
+
+/* -------------------------------------------------------- */
+/* SIDEBAR + FOOTER GRADIENT TEXT                           */
+/* -------------------------------------------------------- */
+/* keep every line box 1.5em tall so the gradient bands line up with the letters */
+main ol li,
+main ul li {
+  line-height: 1.5;
+}
+
+/* Light blue (like the navbar): the remaining plain white text in the main window.
+   Paragraphs that contain links are skipped so the gold links don't get a second filter. */
+main p,
+main td {
+  background: var(--blue-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--blue-shadow);
+}
+
+/* -------------------------------------------------------- */
+/* THICKER DOTGOTHIC16 TEXT                                 */
+/* -------------------------------------------------------- */
+/* DotGothic16 only ships a regular weight, so "bold" makes the browser
+   thicken the strokes itself. Applies to everything using --heading-font. */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6 {
+  font-weight: bold;
+  font-synthesis: weight;
+}
+
+/* -------------------------------------------------------- */
+/* POST LIST TITLES                                         */
+/* -------------------------------------------------------- */
+.gold-links h3 {
+  text-align: left;
+  font-size: 36px;
+  margin: 2.2em 0 0.3em;
+}
+
+/* the first title sits right under the page heading */
+.gold-links h1 + h3 {
+  margin-top: 1em;
+}
+
+/* -------------------------------------------------------- */
+/* POST LIST TITLES: NO UNDERLINE                           */
+/* -------------------------------------------------------- */
+.gold-links h3 a,
+.gold-links h3 a:visited,
+.gold-links h3 a:hover,
+.gold-links h3 a:focus,
+.gold-links h3 a:focus-visible,
+.gold-links h3 a:active {
+  text-decoration: none !important;
+}
+
+main {
+  background-color: var(--bronze-window);
+}
+
+/* boxes inside the main window were solid black: make them a darker shade of the
+   window instead, so they still stand out without looking like holes */
+main blockquote,
+main pre {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+main::-webkit-scrollbar-track {
+  background: #1d0a11;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+main {
+    scrollbar-color: #fbbfb3 #1d0a11;
+  }
+}
+
+@media (max-width: 800px) {
+main {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}

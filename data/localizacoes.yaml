@@ -1,0 +1,90 @@
+# =====================================================================
+#  FRANQUIAS E JOGOS LOCALIZADOS  (página /localizacoes/)
+#  A ordem na página é a ordem deste arquivo.
+#
+#  Para uma franquia nova, copie um bloco começando em "- franquia".
+#  Para um jogo novo, acrescente uma linha em "jogos":
+#
+#    - projeto: "fe5"      nome do arquivo em content/projects/ (sem .md):
+#                          título, console, status e link vêm de lá sozinhos
+#
+#  Jogo sem página de projeto (ou para trocar algum dado):
+#    - titulo: "Nome do jogo"
+#      console: "Nintendinho"
+#      status: "Concluído"
+#
+#  Opcional, em qualquer jogo:
+#      nomes: "dnm"        página com as tabelas de nomes desse jogo
+#                          (arquivo content/localizacoes/dnm.md)
+#
+#  NOME EM INGLÊS: a linha  ingles: "..."  aparece em itálico, entre parênteses,
+#  depois do título. Vazia ou ausente = não aparece.
+#
+#  ÁREAS: diga a área de cada jogo com uma linha  area: "..."  usando um
+#  dos "id" da lista "areas" abaixo. Jogo sem área aparece em "A classificar"
+#  (essa parte some sozinha quando todos tiverem área).
+#  Uma franquia pode ter jogos em áreas diferentes.
+# =====================================================================
+areas:
+  - id: "domesticadora"
+    titulo: "Localizações domesticadoras"
+    descricao: ""
+  - id: "fantasia"
+    titulo: "Adaptações de fantasia simples"
+    descricao: ""      # frase opcional abaixo do título
+  - id: "estrangeirante"
+    titulo: "Traduções estrangeirantes"
+    descricao: ""
+
+franquias:
+  - franquia: "Aladdin"
+    jogos:
+      - projeto: "aladdin_gg"
+        ingles: "Disney's Aladdin"
+        area: "estrangeirante"
+      - projeto: "aladdin_sms"
+        ingles: "Disney's Aladdin"
+        area: "estrangeirante"
+
+  - franquia: "Fire Emblem"
+    jogos:
+      - projeto: "fe2"
+        ingles: "Fire Emblem Gaiden"
+        area: "domesticadora"
+      - projeto: "fe5"
+        ingles: "Fire Emblem: Thracia 776"
+        area: "fantasia"
+
+  - franquia: "Ghosts 'n Goblins"
+    jogos:
+      - projeto: "gq"
+        ingles: "Gargoyle's Quest"
+        area: "estrangeirante"
+
+  - franquia: "King Tank"
+    jogos:
+      - projeto: "kingtank"
+        ingles: ""
+        area: "domesticadora"
+
+  - franquia: "Kujaku Ou"
+    jogos:
+      - projeto: "kujaku"
+        ingles: "Peacock King"
+        area: "fantasia"
+
+  - franquia: "Kunio-kun"
+    jogos:
+      - projeto: "dnm"
+        ingles: "River City Ransom"
+        area: "domesticadora"
+        nomes: "dnm"
+      - projeto: "koushinkyoku"
+        ingles: "Downtown Nekketsu March: Super-Awesome Field Day!"
+        area: "domesticadora"
+
+  - franquia: "Soul Falchion"
+    jogos:
+      - projeto: "soulfalchion"
+        ingles: "Soul Falchion"
+        area: "fantasia"

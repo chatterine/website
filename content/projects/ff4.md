@@ -2,9 +2,9 @@
 title: "Fantasia Final 4"
 weight: 11
 category: "abandonado"
-cart: "/images/ff4/ff4_cart.jpg"
-box: "/images/ff4/ff4_box.jpg"
-# title_screen: "/images/ff4/ff4_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/ff4/ff4_cart.jpg"
+box: "/images/projects/ff4/ff4_box.jpg"
+# title_screen: "/images/projects/ff4/ff4_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "ZH"   # JP = japonês, EN = inglês, ZH = chinês
 original: ""

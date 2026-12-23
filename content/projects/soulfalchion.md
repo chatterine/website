@@ -2,9 +2,9 @@
 title: "Espada da Alma"
 weight: 4
 category: "atual"
-cart: "/images/soulfalchion/soulfalchion_cart.jpg"
-box: "/images/soulfalchion/soulfalchion_box.webp"
-# title_screen: "/images/soulfalchion/soulfalchion_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/soulfalchion/soulfalchion_cart.jpg"
+box: "/images/projects/soulfalchion/soulfalchion_box.webp"
+# title_screen: "/images/projects/soulfalchion/soulfalchion_title.png"   # <- tela de título (opcional)
 console: "Game Boy Color"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "Soul Falchion"
@@ -71,6 +71,6 @@ O meu "primeiro" projeto 100% completo, antes do Rei Tanque, e já faz **XYZ ano
 
 Blablabla, o Paladin virando Paladino, a intro clássica do grupo, a trilha *Monday* tocando pelo GBT Player. Aqui entra mais um parágrafo sobre samurais que claramente não são cópia de nenhuma outra franquia.
 
-![Screenshot](/images/soulfalchion/soulfalchion1.png)
-![Screenshot](/images/soulfalchion/soulfalchion2.png)
-![Screenshot](/images/soulfalchion/soulfalchion3.png)
+![Screenshot](/images/projects/soulfalchion/soulfalchion1.png)
+![Screenshot](/images/projects/soulfalchion/soulfalchion2.png)
+![Screenshot](/images/projects/soulfalchion/soulfalchion3.png)

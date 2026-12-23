@@ -1,0 +1,536 @@
+/* Módulo: project-page (separado de styles_old.css / quadrinhos.css) */
+
+/* -------------------------------------------------------- */
+/* SINGLE PROJECT: TWO WINDOWS                              */
+/* LEFT  = gold-bordered sidebar-style window (info)        */
+/* RIGHT = bronze-bordered main window (free text)          */
+/* -------------------------------------------------------- */
+/* the picture strip at the top of the info window: cartridge > box > title screen.
+   It scrolls sideways (swipe / arrows / dots) and every picture still opens in the lightbox. */
+.project-media {
+  margin: 10px 0 14px;
+}
+
+.media-frame {
+  position: relative;
+  /* the same spotlit "display case" as the gallery page */
+  background: radial-gradient(ellipse at 50% 38%, #2a2a33 0%, #101015 55%, #050507 100%);
+  border: 2px solid #c8f4fc;
+  box-shadow: inset 0 0 0 2px #020d11;
+}
+
+.media-track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.media-track::-webkit-scrollbar {
+  display: none;
+}
+
+.media-track:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.project-info a.project-cart-link,
+.project-info a.project-cart-link:visited,
+.project-info a.project-cart-link:hover,
+.project-info a.project-cart-link:focus {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  padding: 14px 34px;
+  margin: 0;
+  line-height: 0;
+  background: none;
+  filter: none;
+  text-decoration: none;
+  cursor: zoom-in;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.project-cart {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border: 0;
+  image-rendering: auto;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.75));
+}
+
+/* the title screen is a tiny pixel-art frame: keep its pixels sharp */
+.project-cart.media-img-title {
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 2px #000, 0 0 0 3px #c8f4fc;
+  filter: none;
+}
+
+/* arrows: same black / cyan / deep-blue look as the header bar */
+.media-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 28px;
+  height: 44px;
+  margin: -22px 0 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: linear-gradient(to bottom, #000 0, #000 40%, #14199c 40%, #14199c 60%, #000 60%, #000 100%);
+  border: 2px solid #c8f4fc;
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 #020d11, inset 0 -2px 0 #020d11;
+}
+
+.media-prev { left: 4px; }
+
+.media-next { right: 4px; }
+
+.media-arrow span {
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  filter: drop-shadow(0 2px 0 #0e4d5c);
+}
+
+.media-prev span { border-right: 9px solid #c8f4fc; }
+
+.media-next span { border-left: 9px solid #c8f4fc; }
+
+.media-arrow:hover:not(:disabled),
+.media-arrow:focus-visible {
+  background: #14199c;
+  outline: none;
+}
+
+.media-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.media-name {
+  font-family: var(--heading-font);
+  letter-spacing: 0.05em;
+  color: #c8f4fc;
+  text-shadow: 0 2px 0 #0e4d5c;
+}
+
+.media-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.media-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  cursor: pointer;
+  background: #000;
+  border: 2px solid #c8f4fc;
+  border-radius: 0;
+}
+
+.media-dot[aria-current="true"] {
+  background: #c8f4fc;
+  box-shadow: 0 0 0 1px #14199c;
+}
+
+/* only one picture: nothing to scroll */
+.project-media.is-single .media-arrow,
+.project-media.is-single .media-dots {
+  display: none;
+}
+
+.project-media.is-single a.project-cart-link {
+  padding: 14px;
+}
+
+.project-facts {
+  margin: 0;
+}
+
+.project-facts .fact {
+  margin: 0 0 0.8em;
+}
+
+.project-facts .fact:last-child {
+  margin-bottom: 0;
+}
+
+.project-facts dt,
+.project-facts dd {
+  display: inline;
+  margin: 0;
+}
+
+/* labels in gold, values in silver: same colours as the sidebars */
+.project-facts dt {
+  font-family: var(--heading-font);
+  font-weight: bold;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+.project-facts dd {
+  overflow-wrap: anywhere;
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--silver-shadow);
+}
+
+.project-babble > :first-child {
+  margin-top: 0;
+}
+
+.project-babble p {
+  margin: 0 0 1em;
+}
+
+.project-footer {
+  margin-top: 2em;
+}
+
+@media (max-width: 800px) {
+.layout:has(.project-info) {
+    grid-template:
+      "header" auto
+      "leftSidebar" auto
+      "main" auto
+      "footer" auto / minmax(0, 1fr);
+  }
+.left-sidebar.project-info {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/* Wider info window on project pages */
+@media (min-width: 801px) {
+.layout:has(.project-info) {
+    --sidebar-width: 440px;
+  }
+/* Project pages have no footer, so the layout is just two rows (header, then
+     the two windows). Without this, the info window also spans an empty footer
+     row and ends lower than the text window. */
+.layout:has(.project-info):has(.left-sidebar):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header header"
+      "leftSidebar main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+/* Same for the gallery page: no empty footer row at the bottom */
+.layout:has(.projects-page):not(:has(.left-sidebar)):not(:has(.right-sidebar)) {
+    grid-template-areas:
+      "header"
+      "main";
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+}
+
+/* ---- Project pages: descriptions + data sections (game, translation, credits, ROM, links) ---- */
+.project-babble section.project-desc,
+.project-babble section.project-data {
+  margin: 0 0 1.6em;
+}
+
+.project-babble section:first-child > h2 {
+  margin-top: 0;
+}
+
+.project-babble section > h2 {
+  margin: 0 0 0.5em;
+}
+
+.project-data-intro {
+  font-style: italic;
+  margin: 0 0 1em;
+}
+
+.project-data-list {
+  margin: 0;
+}
+
+.project-data-list .row {
+  display: grid;
+  grid-template-columns: minmax(9.5em, 13em) 1fr;
+  column-gap: 1em;
+  margin: 0 0 0.35em;
+}
+
+.project-data-list dt,
+.project-data-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* labels in gold, values in silver: same look as the sidebar fact sheet */
+.project-data-list dt {
+  font-family: var(--heading-font);
+  font-weight: bold;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+.project-data-list dd {
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--silver-shadow);
+}
+
+/* the hashes are long: monospace, a bit smaller */
+.project-data-rom dd {
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+@media (max-width: 800px) {
+.project-data-list .row {
+    grid-template-columns: 1fr;
+    margin-bottom: 0.7em;
+  }
+}
+
+/* ---- Project pages, rearranged ---- */
+/* "Todos os projetos" now sits at the top of the text window */
+.project-back {
+  margin: 0 0 1.2em;
+}
+
+/* data sections (game / translation) inside the left window */
+.project-side-data {
+  margin-top: 1em;
+}
+
+.project-side-data .project-data {
+  margin: 0 0 1.2em;
+}
+
+.project-side-data .project-data:last-child {
+  margin-bottom: 0;
+}
+
+.project-side-data .project-data h2 {
+  font-size: 1.1em;
+}
+
+.project-info .project-data-list .row {
+  grid-template-columns: minmax(6.5em, 9em) 1fr;
+  column-gap: 0.7em;
+}
+
+/* the big DOWNLOAD button: same black / cyan / deep-blue band as the header bar */
+.project-download {
+  margin: 1.6em 0 2em;
+  text-align: center;
+}
+
+.project-babble a.download-button,
+.project-babble a.download-button:visited,
+.project-babble .download-button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5em 1em;
+  font-family: var(--heading-font);
+  font-weight: normal;
+  font-size: 1.9em;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-decoration: none;
+  color: #c8f4fc;
+  text-shadow: 0 2px 0 #0e4d5c;
+  background: linear-gradient(to bottom, #000000 0%, #000000 40%, #14199c 40%, #14199c 60%, #000000 60%, #000000 100%);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  filter: none;
+  border: 2px solid #c8f4fc;
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 #020d11, inset 0 -2px 0 #020d11, 0 0 14px rgba(200, 244, 252, 0.25);
+  cursor: pointer;
+}
+
+.project-babble .download-button .download-label,
+.project-babble a.download-button:hover .download-label,
+.project-babble a.download-button:focus-visible .download-label {
+  text-decoration: none;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  filter: none;
+}
+
+.project-babble a.download-button:hover,
+.project-babble a.download-button:focus-visible {
+  background: #14199c;
+  color: #ffffff;
+  text-shadow: 0 2px 0 #000000;
+  outline: none;
+  text-decoration: none;
+}
+
+.project-babble a.download-button:active {
+  transform: translateY(2px);
+}
+
+/* no file yet: the button is dimmed and just says why ("Indisponível") */
+.project-babble .download-button.is-disabled {
+  cursor: not-allowed;
+  color: #6c929c;
+  text-shadow: 0 2px 0 #06222a;
+  border-color: #3f6670;
+  background: linear-gradient(to bottom, #000000 0%, #000000 40%, #0b0e4a 40%, #0b0e4a 60%, #000000 60%, #000000 100%);
+  box-shadow: inset 0 2px 0 #020d11, inset 0 -2px 0 #020d11;
+}
+
+.download-note {
+  margin: 0.6em 0 0;
+  font-style: italic;
+}
+
+/* screenshots: very last thing in the text window */
+.project-shots {
+  margin: 2em 0 0;
+}
+
+/* Progress bars (project page, left window). Bar color is computed from --p (0-100):
+   hue 0 = red, 60 = yellow, 120 = green. */
+.project-progress .progress-row {
+  display: grid;
+  grid-template-columns: minmax(6.5em, 9em) 1fr 3.4em;
+  column-gap: 0.7em;
+  align-items: center;
+  margin: 0 0 0.5em;
+}
+
+.project-progress .progress-label {
+  font-family: var(--heading-font);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--gold-shadow);
+}
+
+.project-progress .progress-bar {
+  --h: calc(var(--p) * 1.2);
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 2px;
+  overflow: hidden;
+  border-radius: 999px !important;
+  border: 2px solid var(--gold-deep);
+  background: linear-gradient(to bottom, #000 0, #120a00 55%, #231400 100%);
+  box-shadow:
+    inset 0 3px 5px rgba(0, 0, 0, 0.9),
+    0 0 0 1px var(--gold-mid),
+    0 0 10px rgba(255, 215, 0, 0.22);
+}
+
+.project-progress .progress-fill {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  width: calc(var(--p) * 1%);
+  border-radius: 999px !important;
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.7) 0, rgba(255, 255, 255, 0.18) 46%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.28) 100%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.2) 0, rgba(255, 255, 255, 0.2) 7px, transparent 7px, transparent 14px),
+    linear-gradient(to right, hsl(var(--h) 90% 36%), hsl(var(--h) 95% 54%));
+  box-shadow:
+    inset 0 -1px 2px rgba(0, 0, 0, 0.45),
+    0 0 8px hsl(var(--h) 90% 50% / 0.65);
+}
+
+.project-progress .progress-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
+  transform: translateX(-130%);
+  animation: progress-shine 3.6s ease-in-out infinite;
+}
+
+@keyframes progress-shine {
+  0%        { transform: translateX(-130%); }
+  55%, 100% { transform: translateX(330%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.project-progress .progress-fill::after {
+    animation: none;
+    display: none;
+  }
+}
+
+.project-progress .progress-val {
+  text-align: right;
+  background: var(--silver-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: var(--silver-shadow);
+}
+
+.project-progress .progress-row.is-overall .progress-bar {
+  height: 26px;
+}
+
+.project-progress .progress-row.is-overall {
+  margin-top: 0.9em;
+  padding-top: 0.7em;
+  border-top: 2px solid var(--gold-mid);
+}
+
+@media (max-width: 800px) {
+.layout.no-footer:has(.project-info) {
+    grid-template:
+      "header" auto
+      "leftSidebar" auto
+      "main" auto / minmax(0, 1fr);
+  }
+}

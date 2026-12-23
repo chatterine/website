@@ -2,9 +2,9 @@
 title: "Captain Tsubasa III"
 weight: 17
 category: "abandonado"
-cart: "/images/ct3/ct3_cart.jpg"
-box: "/images/ct3/ct3_box.jpg"
-# title_screen: "/images/ct3/ct3_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/ct3/ct3_cart.jpg"
+box: "/images/projects/ct3/ct3_box.jpg"
+# title_screen: "/images/projects/ct3/ct3_title.png"   # <- tela de título (opcional)
 console: "Super Nintendo"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "キャプテン翼III 皇帝の挑戦"

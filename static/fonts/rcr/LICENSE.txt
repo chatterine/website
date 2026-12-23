@@ -1,0 +1,3 @@
+River City Ransom (NES) font, (c) 2015 Patrick H. Lauke
+Creative Commons Attribution 3.0: http://creativecommons.org/licenses/by/3.0/
+rcr-acentos.woff2: accented letters and punctuation added for this site (modification of the original).

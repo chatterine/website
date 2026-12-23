@@ -6,7 +6,9 @@ original_url: "https://xkcd.com/"
 original_title: "xkcd.com"
 type: webcomic
 cascade:
+  styles: ["default", "lightbox", "comics", "xkcd"]
   type: webcomic
+styles: ["default", "lightbox", "comics", "xkcd"]
 ---
 
 O [xkcd](https://xkcd.com/) é um webcomic de Randall Munroe, publicado sob a licença [CC BY-NC 2.5](https://creativecommons.org/licenses/by-nc/2.5/).

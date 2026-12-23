@@ -2,9 +2,9 @@
 title: "Fantasia Final 2 - Sombra Negra sobre Palamécia"
 weight: 3
 category: "futuro"
-cart: "/images/ff2/ff2_cart.jpg"
-box: "/images/ff2/ff2_box.jpg"
-# title_screen: "/images/ff2/ff2_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/ff2/ff2_cart.jpg"
+box: "/images/projects/ff2/ff2_box.jpg"
+# title_screen: "/images/projects/ff2/ff2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "EN"   # JP = japonês, EN = inglês, ZH = chinês
 original: "ファイナルファンタジーII"
@@ -141,6 +141,6 @@ Acredito que a transparência seja importante, especialmente em projetos de pres
 
 -->
 
-![Screenshot](/images/ff2/ff2_1.png)
-![Screenshot](/images/ff2/ff2_2.png)
-![Screenshot](/images/ff2/ff2_3.png)
+![Screenshot](/images/projects/ff2/ff2_1.png)
+![Screenshot](/images/projects/ff2/ff2_2.png)
+![Screenshot](/images/projects/ff2/ff2_3.png)

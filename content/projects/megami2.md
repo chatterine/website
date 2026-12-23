@@ -2,9 +2,9 @@
 title: "Megami Tensei II"
 weight: 8
 category: "futuro"
-cart: "/images/megami2/megami2cart.png"
-box: "/images/megami2/megami2box.jpg"
-# title_screen: "/images/megami2/megami2_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/megami2/megami2cart.png"
+box: "/images/projects/megami2/megami2box.jpg"
+# title_screen: "/images/projects/megami2/megami2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "Digital Devil Story: Megami Tensei II (デジタル・デビル物語 女神転生II)"
@@ -70,4 +70,4 @@ Esta tradução levou **XYZ anos** e muita conversa com demônios. Blablabla, ne
 
 Aqui entra a história do projeto.
 
-![Screenshot](/images/megami2/megami2gameplay.png)
+![Screenshot](/images/projects/megami2/megami2gameplay.png)

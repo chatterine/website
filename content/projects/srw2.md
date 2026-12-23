@@ -2,9 +2,9 @@
 title: "Guerra Super Robótica 2"
 weight: 9
 category: "futuro"
-cart: "/images/srw2/srw2.png"
-# box: "/images/srw2/srw2_box.jpg"   # <- imagem da caixa (opcional)
-# title_screen: "/images/srw2/srw2_title.png"   # <- tela de título (opcional)
+cart: "/images/projects/srw2/srw2.png"
+# box: "/images/projects/srw2/srw2_box.jpg"   # <- imagem da caixa (opcional)
+# title_screen: "/images/projects/srw2/srw2_title.png"   # <- tela de título (opcional)
 console: "Nintendinho"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "第2次スーパーロボット大戦"

@@ -1,0 +1,89 @@
+{{/* Página de nomes de UM jogo. As tabelas vêm do front matter ("secoes") do .md em content/localizacoes/.
+     O sumário à parte só existe no visual "dnm"; no visual padrão ele fica no topo do conteúdo. */}}
+{{ define "left-sidebar" }}
+  {{ if in (.Params.styles | default slice) "dnm" }}
+  {{ with .Params.secoes }}
+  <aside class="left-sidebar project-info" aria-label="{{ i18n "contents" }}">
+    <div class="project-side-data">
+      <nav class="project-data loc-menu">
+        <h2>{{ i18n "contents" }}</h2>
+        {{ range . }}<a href="#{{ .titulo | anchorize }}">{{ .titulo }}</a>{{ end }}
+      </nav>
+    </div>
+  </aside>
+  {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ define "main" }}
+
+{{ $dnm := in (.Params.styles | default slice) "dnm" }}
+<div class="{{ if $dnm }}project-babble{{ else }}gold-links{{ end }} loc-page">
+  <p class="project-back"><a href="{{ "localizacoes/" | relLangURL }}">&laquo; {{ .Parent.Title }}</a></p>
+  <h1{{ if $dnm }} class="sr-only"{{ end }}>{{ .Title }}</h1>
+  <p class="loc-intro">{{ i18n "locIntro" }}</p>
+  {{ .Content }}
+
+  {{ $sections := .Params.secoes | default slice }}
+
+  {{ if and (not $dnm) (gt (len $sections) 1) }}
+  <p class="loc-index">{{ range $sections }}<a href="#{{ .titulo | anchorize }}">{{ .titulo }}</a> {{ end }}</p>
+  {{ end }}
+
+  {{ range $sections }}
+    {{ $title := .titulo }}
+    <section class="loc-section" id="{{ $title | anchorize }}">
+      <h2 class="loc-section-title">{{ $title }}</h2>
+      {{ with .intro }}<div class="loc-section-intro">{{ . | markdownify }}</div>{{ end }}
+
+      {{ range .itens }}
+      <div class="loc-wrap">
+        <h3 class="loc-name">{{ .brasileiro | default "??" }}</h3>
+        <table class="loc-table">
+          <caption class="sr-only">{{ $title }}: {{ .brasileiro | default .romaji | default "??" }}</caption>
+          <colgroup><col class="loc-col-image"><col class="loc-col-label"><col></colgroup>
+          <tbody>
+            <tr>
+              <td class="loc-image" rowspan="3">
+                {{ $alt := .brasileiro | default .romaji | default (i18n "locImage") }}
+                {{ with .imagem }}
+                  {{ if not (fileExists (printf "static%s" .)) }}{{ warnf "Imagem não encontrada: static%s (content/localizacoes/)" . }}{{ end }}
+                  <a class="zoomable" href="{{ . | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}"><img src="{{ . | absURL }}" alt="{{ $alt }}" loading="lazy"></a>
+                {{ else }}
+                  <span class="loc-noimage" role="img" aria-label="{{ i18n "locNoImage" }}">?</span>
+                {{ end }}
+              </td>
+              <th scope="row">{{ i18n "locJapanese" }}</th>
+              <td class="loc-japanese"><span lang="ja">{{ .japones | default "??" }}</span></td>
+            </tr>
+            <tr>
+              <th scope="row">{{ i18n "locRomaji" }}</th>
+              <td><i lang="ja-Latn">{{ .romaji | default "??" }}</i></td>
+            </tr>
+            <tr>
+              <th scope="row">{{ i18n "locOfficial" }}</th>
+              <td>
+                {{ $official := .oficiais }}
+                {{ if reflect.IsSlice $official }}
+                  {{ range $official }}
+                    <div>{{ with .fonte }}<span class="loc-source">{{ . }}:</span> {{ end }}{{ .nome | default "??" }}</div>
+                  {{ else }}??{{ end }}
+                {{ else }}
+                  {{ $official | default "??" }}
+                {{ end }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="loc-reason">{{ with .justificativa }}{{ . | markdownify }}{{ else }}??{{ end }}</div>
+      </div>
+      {{ else }}
+      <p class="loc-empty">{{ i18n "teamEmpty" }}</p>
+      {{ end }}
+    </section>
+  {{ else }}
+    <p class="loc-empty">{{ i18n "teamEmpty" }}</p>
+  {{ end }}
+</div>
+
+{{ end }}

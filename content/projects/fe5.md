@@ -2,11 +2,11 @@
 title: "Emblema Flamejante 5 - Trácia 776"
 weight: 10
 category: "concluido"
-cart: "/images/fe5/fe5_cart.jpg"
-box: "/images/fe5/fe5_box.jpg"
-title_screen: "/images/fe5/fe5_1.jpg"
-# Coloque a imagem do cartucho em static/images/fe5/ e tire o "#" da linha abaixo:
-# cart: "/images/fe5/fe5_cart.png"
+cart: "/images/projects/fe5/fe5_cart.jpg"
+box: "/images/projects/fe5/fe5_box.jpg"
+title_screen: "/images/projects/fe5/fe5_1.jpg"
+# Coloque a imagem do cartucho em static/images/projects/fe5/ e tire o "#" da linha abaixo:
+# cart: "/images/projects/fe5/fe5_cart.png"
 console: "Super Nintendo"
 source_language: "JP"   # JP = japonês, EN = inglês, ZH = chinês
 original: "Fire Emblem: Thracia 776 (ファイアーエムブレム トラキア776)"
@@ -89,8 +89,8 @@ Aplique o patch em uma ROM limpa de *Fire Emblem: Thracia 776* (informe aqui o n
 
 - [liste aqui, ou apague esta seção se não houver]
 
-![Screenshot](/images/fe5/fe5_1.jpg)
-![Screenshot](/images/fe5/fe5_2.jpg)
-![Screenshot](/images/fe5/fe5_3.jpg)
-![Screenshot](/images/fe5/fe5_4.jpg)
-![Screenshot](/images/fe5/fe5_5.jpg)
+![Screenshot](/images/projects/fe5/fe5_1.jpg)
+![Screenshot](/images/projects/fe5/fe5_2.jpg)
+![Screenshot](/images/projects/fe5/fe5_3.jpg)
+![Screenshot](/images/projects/fe5/fe5_4.jpg)
+![Screenshot](/images/projects/fe5/fe5_5.jpg)

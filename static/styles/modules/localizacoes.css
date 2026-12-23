@@ -1,0 +1,47 @@
+/* Módulo: localizacoes (lista de /localizacoes/ e tabelas de nomes no visual padrão). */
+.loc-page .loc-index { display: flex; flex-wrap: wrap; gap: 1em; }
+
+.loc-page h2.loc-section-title { margin: 1.8em 0 0; padding-bottom: 0.2em; border-bottom: 2px solid var(--gold-mid); }
+/* o h3 de .gold-links é o título grande da lista de posts: aqui ele é só o nome da franquia */
+.loc-page h3.loc-franchise { margin: 1em 0 0; font-size: 23px; }
+
+.loc-page .loc-wrap { margin-top: 1em; overflow-x: auto; border: 2px solid #c8f4fc; box-shadow: inset 0 0 0 2px #020d11; background: #000; }
+
+.loc-page table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; }
+
+/* cor sólida, sem o filtro pesado que o tema põe em "main td" */
+.loc-page th,
+.loc-page td {
+  padding: 8px 12px; border: 0; border-top: 1px solid #12306a;
+  text-align: left; vertical-align: top; overflow-wrap: anywhere;
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: #d6f6fd; filter: none; text-shadow: 1px 1px 0 #020d11;
+}
+.loc-page th { font-family: var(--heading-font); font-weight: normal; color: #c8f4fc; background: rgba(20, 25, 156, 0.45); }
+.loc-page td a { text-shadow: none; }
+.loc-page td p { margin: 0 0 0.75em; text-align: left; background: none; color: inherit; filter: none; }
+
+/* lista de jogos: mesmas larguras em todas as franquias */
+.loc-list th:first-child { width: 46%; }
+
+@media (max-width: 800px) {
+  .loc-page .loc-list { table-layout: auto; min-width: 560px; }
+}
+
+/* tabelas de nomes */
+/* "minha versão" grande no alto; a explicação, em texto corrido, embaixo */
+main .loc-page h3.loc-name { margin: 0; padding: 10px 12px; font-size: 32px; color: var(--gold); background: none; filter: none; overflow-wrap: anywhere; }
+.loc-page .loc-reason { padding: 10px 12px; border-top: 1px solid #12306a; overflow-wrap: anywhere; }
+.loc-page .loc-reason p { margin: 0 0 0.75em; }
+.loc-page .loc-reason p:last-child { margin-bottom: 0; }
+.loc-col-image { width: 200px; }
+.loc-col-label { width: 13em; }
+.loc-image img { display: block; width: 100%; height: 160px; object-fit: contain; }
+.loc-noimage { display: block; font-size: 2.5em; text-align: center; }
+.loc-japanese { font-family: "DotGothic16", monospace; }
+.loc-page .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 800px) {
+  .loc-table colgroup { display: none; }
+  .loc-page .loc-table, .loc-table tbody, .loc-table tr, .loc-page .loc-table th, .loc-page .loc-table td { display: block; width: auto; }
+}

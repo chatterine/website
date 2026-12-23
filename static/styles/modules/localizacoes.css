@@ -29,6 +29,8 @@
 }
 
 /* tabelas de nomes */
+.loc-page .loc-members-scroll { overflow-x: auto; }
+@media (max-width: 800px) { .loc-page .loc-members { min-width: 560px; } }
 /* "minha versão" grande no alto; a explicação, em texto corrido, embaixo */
 main .loc-page h3.loc-name { margin: 0; padding: 10px 12px; font-size: 32px; color: var(--gold); background: none; filter: none; overflow-wrap: anywhere; }
 .loc-page .loc-reason { padding: 10px 12px; border-top: 1px solid #12306a; overflow-wrap: anywhere; }

@@ -34,6 +34,14 @@
 .loc-reason p { margin: 0 0 12px; }
 .loc-reason p:last-child { margin-bottom: 0; }
 
+/* tabela de integrantes */
+.loc-members-scroll { overflow-x: auto; margin: 16px 0 4px; }
+.loc-members { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.loc-members th, .loc-members td { padding: 4px 8px; border: 3px solid var(--branco); text-align: left; vertical-align: top; font-weight: normal; overflow-wrap: anywhere; }
+.loc-members th { color: var(--cinza); }
+.loc-members td.loc-japanese { font-size: 16px; }
+@media (max-width: 800px) { .loc-members { min-width: 560px; } }
+
 @media (max-width: 800px) {
   /* no celular o índice vem antes das tabelas */
   .layout { grid-template-areas: "topo" "nome" "ficha" "texto"; }

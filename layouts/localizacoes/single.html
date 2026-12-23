@@ -76,6 +76,31 @@
           </tbody>
         </table>
         <div class="loc-reason">{{ with .justificativa }}{{ . | markdownify }}{{ else }}??{{ end }}</div>
+        {{/* tabela de integrantes (opcional): só aparece em itens com "membros" no .md */}}
+        {{ with .membros }}
+        <div class="loc-members-scroll">
+          <table class="loc-members">
+            <thead>
+              <tr>
+                <th scope="col">{{ i18n "locJapanese" }}</th>
+                <th scope="col">{{ i18n "locRomaji" }}</th>
+                <th scope="col">{{ i18n "locOfficial" }}</th>
+                <th scope="col">{{ i18n "locBrazilian" }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{ range . }}
+              <tr>
+                <td class="loc-japanese"><span lang="ja">{{ .japones | default "??" }}</span></td>
+                <td><i lang="ja-Latn">{{ .romaji | default "??" }}</i></td>
+                <td>{{ .oficial | default "??" }}</td>
+                <td>{{ .brasileiro | default "??" }}</td>
+              </tr>
+              {{ end }}
+            </tbody>
+          </table>
+        </div>
+        {{ end }}
       </div>
       {{ else }}
       <p class="loc-empty">{{ i18n "teamEmpty" }}</p>

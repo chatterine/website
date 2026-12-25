@@ -44,3 +44,8 @@ modules:
     fonts: "https://fonts.googleapis.com/css2?family=DotGothic16&display=swap"
   # ---------- precisa vir depois do "dnm", que ele complementa ----------
   - name: localizacoes-dnm  # tabelas de nomes no visual "dnm"
+  - name: koushinkyoku      # completo: não precisa do "default"
+    file: "styles/koushinkyoku.css"
+    fonts: "https://fonts.googleapis.com/css2?family=DotGothic16&display=swap"
+  # ---------- precisa vir depois do "koushinkyoku", que ele complementa ----------
+  - name: localizacoes-koushinkyoku  # tabelas de nomes no visual "koushinkyoku"

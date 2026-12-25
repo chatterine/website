@@ -1,0 +1,307 @@
+/* ==========================================================================
+   ESPORTE DO BAIRRO FLUMINENSE  (só /projects/koushinkyoku/)
+   Tela "Programa" do jogo: faixa vermelha à esquerda, faixa azul à direita,
+   molduras de canto chanfrado, barraca com toldo e a caixa de fala embaixo.
+   Completo: não depende dos módulos do "default" (mesma ideia do dnm.css).
+   Usa a fonte RCR do dnm (veja os créditos no alto de dnm.css).
+
+   Onde mexer:
+     cores, textos (nome e fala) e tamanho do pixel  -> :root, logo abaixo
+     desenhos (molduras, barraca, bolinha, cursor)   -> fim do :root; são PNGs
+       embutidos, recortados do próprio jogo em tamanho original
+   ========================================================================== */
+
+@font-face { font-family: "RCR"; src: url("../fonts/rcr/river-city-ransom-nes.woff2") format("woff2"); font-display: swap; }
+@font-face {
+  font-family: "RCR"; src: url("../fonts/rcr/rcr-acentos.woff2") format("woff2"); font-display: swap;
+  unicode-range: U+00C1, U+00E1, U+00C9, U+00E9, U+00CD, U+00ED, U+00D3, U+00F3, U+00DA, U+00FA, U+00C0, U+00E0, U+00C2, U+00E2, U+00CA, U+00EA, U+00D4, U+00F4, U+00C3, U+00E3, U+00D5, U+00F5, U+00C7, U+00E7, U+0028, U+0029, U+0025, U+002B, U+003E, U+003C, U+00AB, U+00BB, U+201C, U+201D, U+2018, U+2019, U+2014, U+2013, U+00B7, U+25B6, U+25C0;
+}
+
+:root {
+  --preto: #000;
+  --branco: #fff;
+  --vermelho: #d41e41;
+  --vermelho-escuro: #7a0017;
+  --rosa: #fe6790;
+  --azul: #06bffe;
+  --azul-escuro: #0069a9;
+  --azul-claro: #a0d9fe;
+  --cinza: #a1a1a1;
+  --cinza-escuro: #585858;
+  --fonte: "RCR", "DotGothic16", monospace;
+
+  /* textos do jogo (\A = quebra de linha) */
+  --nome-do-jogo: "Esporte do Bairro\A Fluminense";
+  --fala: "Marcela: Oi!♥ Deseja mudar\A         o programa de hoje?";
+
+  --px: 3px;                        /* tamanho de um "pixel" das molduras */
+  --px-barraca: 3px;                /* idem, da barraca (96 pixels de largura) */
+  --moldura: calc(12 * var(--px));  /* espessura da moldura, já com a folga de dentro */
+  --tela: min(100%, 1200px);        /* largura das duas janelas juntas */
+  --coluna: 392px;                  /* largura da faixa vermelha */
+  --folga: 16px;                    /* faixa colorida visível em volta das molduras */
+  /* onde o vermelho encontra o azul, contando da esquerda da página */
+  --costura: calc(50% - var(--tela) / 2 + var(--coluna));
+
+  --moldura-vermelha: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZBAMAAAA2x5hQAAAAD1BMVEUAAAAAAAB6ABfUHkH+Z5CYxHT6AAAAAXRSTlMAQObYZgAAAGZJREFUeNrFkNERgCAMQ3tsADoAAguoXQDo/jNJqh+UBczfu7S9JkRELkH0yhWBPizVQxLVqkEnfVMr5BtKe4SVWffuoykJLO6gErjjyCbXGB106k3+iaZf7J82g823ZLe9LJ1NfT4hZierSZAObAAAAABJRU5ErkJggg=="); /* 25x25: cantos de 12 e miolo de 1 */
+  --moldura-azul: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAAZBAMAAAA2x5hQAAAAD1BMVEUAAAAAAAAAaakGv/6g2f6jaSvBAAAAAXRSTlMAQObYZgAAAGZJREFUeNrFkNERgCAMQ3tsADoAAguoXQDo/jNJqh+UBczfu7S9JkRELkH0yhWBPizVQxLVqkEnfVMr5BtKe4SVWffuoykJLO6gErjjyCbXGB106k3+iaZf7J82g823ZLe9LJ1NfT4hZierSZAObAAAAABJRU5ErkJggg==");
+  --bola: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIAgMAAAC5YVYYAAAADFBMVEUAAAAAaakGv/6g2f7ZjvvaAAAAAXRSTlMAQObYZgAAAB1JREFUeNpjYA1gEGBh8Gdk8A9kcFwKQgIhDKwBACh3A9/cMpZFAAAAAElFTkSuQmCC"); /* 8x8 */
+  --cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAIAgMAAAC5YVYYAAAADFBMVEUAAABYWFihoaH///8A9LdEAAAAAXRSTlMAQObYZgAAABpJREFUeNpjYGVg4Gpg4P/AwP8HjD6AuKwMADwxBTPb0eF3AAAAAElFTkSuQmCC"); /* 8x8 */
+  --barraca-marcela: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABgBAMAAABf62nbAAAAJFBMVEUAAAAAaakGv/5WHQBYWFhfGACg2f6hoaGqRADqniL+kwj///8uuzQAAAACBElEQVR42uWSv4rbQBDGx0Zhi2vOKq6+qPALqDiWbVQIrkiTRmDSnQvVgjOIkCaNIf0WQegNUh1sEYReLjNrS9af1awPglPks2e10vfTt9JqYIOCaDNX+LiyHta9yyeiA9Ybt8KVTY8+7qMFvWDBcsApApgAGwHRw7IfbcMIuACKgH3OaZ9DGLEKYcsm5Fs/cIMlvEDu0f8C0EZxBQ84cAVrbBuuYJXnL1wBPsQjW7De8+XVvf0zXgL0hyDFYVrWw6Gg8zRBaFwnD4e3AM8dst5VQMEABQQgcOLy04Q8BAICPpVp+jyphDx8VAwSpVPWK4Q4pG6/JA9KBihnQPvtNwvEsYk5INYxahl4lY3EiKcpcNcDShlMGAJ3YwBd6QGkB9CV1AQkYjFB24QgcQJfpWlqpX8icBBuQNMPgeI5GQCDfahQGpfAr+zcqLjSsqJnwC4RDkBKjNBaEyAGQNABNW2kMg2+JraJvRSMEmrVSF0TcOiAcUKLt2NIW1LE2yXhAihtlDQzQFwSWqnbuKFmdC5RG1NVSukBMF5CtqbSbfO0CFA/nFtuCHiV/WCVIfCL0XWAZ4lb6Mv3z+Be/+RdCbiiR8Bufv/xvUC3df1kCuzOt/WTfwB0L99Pjn95H5zd9K6P5QO4XrkhkB0hmx17YHcOmR47IIMPWYbT6XG0BF6C2RG9P0FAj6b3lEkHAAAAAElFTkSuQmCC"); /* 64x96, usada em localizacoes-koushinkyoku.css */
+  --toldo: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAoBAMAAADzveIKAAAAFVBMVEUAAAAAaakGv/5YWFig2f6hoaH////bSIE+AAAAxklEQVR42u2TQQqDMBRER4N7DR7AfjxAIPQAhhzAjfve/xT9P9Jt/VModNEh80lgHpMgYlJBpmvFpWtZ9ejJG/EC+smn2LXbyK2IU5sa/oKzAkRBq4DM/rysUcAUWAVKZVQqolCKWKmGuvLAD16JBiqpP/AdwD4cY8w6GKPX34gxulo3xtBHLJTRF860xraIbIIthKzjyi2rY7dzTgq995nV8Qh6dqhlPwJ2AtgRMOjGk8/JsgoEA+5HvnSyrD5di4bDJcs+AY9jVZGYUNjKAAAAAElFTkSuQmCC"); /* 96x40 */
+  --fundo-barraca: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAABAgMAAABcXkNUAAAACVBMVEUAAABYWFihoaGrE+mcAAAAEUlEQVR42mNYpBm1ChMs0gQAs4kOjzEKgDEAAAAASUVORK5CYII="); /* 96x1, repete na vertical */
+  --balcao: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgAgMAAACQrpXHAAAADFBMVEUAAABfGACqRAD+kwjJRVCfAAAAWElEQVR42mNgwAWiVmEFSxmi/mMF+CRwGUVFwN7ChWnDAqELeCUwjYFKZKFrWDlSJDDjj1Ag4pLAHkvUlohkRcdgCTYHBgZ0DJYIEA1hQMdQo0QD0DF7CwCjXza+fal89QAAAABJRU5ErkJggg=="); /* 96x32 */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--preto); overflow-x: clip; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background: var(--preto);
+  color: var(--branco);
+  font: 16px/2 var(--fonte);   /* fonte de pixel: use múltiplos de 8px */
+  -webkit-font-smoothing: none;
+}
+
+a { color: var(--branco); text-underline-offset: 5px; }
+a:hover { color: var(--azul-claro); }
+a:focus-visible, button:focus-visible, .media-track:focus-visible { outline: 3px solid var(--branco); outline-offset: 3px; }
+::selection { background: var(--azul-claro); color: var(--preto); }
+img { max-width: 100%; image-rendering: pixelated; }
+h2, strong, dt { font-weight: normal; }
+strong { color: var(--rosa); }
+
+/* ---------- as duas faixas: vermelha até a costura, azul depois ----------
+   Vão de um lado ao outro da janela do navegador, como na tela do jogo. */
+.layout {
+  flex: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--coluna) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "topo topo" "ficha texto";
+  align-items: start;
+  padding: 0 calc(50% - var(--tela) / 2);
+  background: linear-gradient(90deg,
+    var(--vermelho) var(--costura),
+    var(--azul-claro) 0 calc(var(--costura) + var(--px)),
+    var(--azul-escuro) 0 calc(var(--costura) + 2 * var(--px)),
+    var(--azul) 0);
+}
+.layout > * { min-width: 0; }
+.layout > header { grid-area: topo; }
+.project-info { grid-area: ficha; padding: var(--folga); }
+#content { grid-area: texto; margin: var(--folga) var(--folga) var(--folga) calc(var(--folga) + 2 * var(--px)); }
+
+/* filetes claro e escuro que fecham as faixas em cima (header) e embaixo (.layout) */
+.layout > header::after, .layout::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: calc(2 * var(--px));
+  background:
+    linear-gradient(90deg, var(--rosa) var(--costura), var(--azul-claro) 0) top / 100% var(--px) no-repeat,
+    linear-gradient(90deg, var(--vermelho-escuro) var(--costura), var(--azul-escuro) 0) bottom / 100% var(--px) no-repeat;
+}
+.layout > header::after { top: 100%; }
+.layout::after { bottom: 0; transform: scaleY(-1); }
+
+/* a fala no rodapé */
+body::after {
+  content: var(--fala);
+  display: block;
+  width: var(--tela);
+  margin-inline: auto;
+  padding: 28px 40px 44px;
+  white-space: pre-wrap;
+  font-size: 24px;
+}
+
+/* ---------- barra de cima: logo + menu ---------- */
+.layout > header { position: relative; z-index: 20; margin: 0 calc(50% - 50vw); background: var(--preto); }
+.banner-navbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; width: var(--tela); margin-inline: auto; padding: 10px 12px; }
+.navbar-logo { display: flex; align-items: center; text-decoration: none; }
+.navbar-logo img { display: block; height: 46px; width: auto; }
+.banner-navbar ul { list-style: none; margin: 0; padding: 0; }
+.banner-navbar-inner > ul { display: flex; flex-wrap: wrap; }
+.banner-navbar li { position: relative; }
+.banner-navbar li > a, .banner-navbar li > strong { display: block; position: relative; padding: 4px 8px 4px 24px; color: var(--branco); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.banner-navbar ul ul { display: none; position: absolute; z-index: 1; top: 100%; right: 0; min-width: 260px; padding: 8px; background: var(--preto); border: 3px solid var(--azul-claro); outline: 3px solid var(--azul-escuro); }
+.banner-navbar li:hover > ul, .banner-navbar li:focus-within > ul { display: block; }
+
+/* ---------- cursor do jogo, à esquerda do item apontado ---------- */
+.banner-navbar li > a::before, .banner-navbar li > strong::before,
+.project-babble .row::before, .download-button::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: calc(50% - 8px);
+  width: 16px; height: 16px;
+  background: var(--cursor) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  visibility: hidden;
+}
+.banner-navbar li > a:hover::before, .banner-navbar li > a:focus-visible::before, .banner-navbar li:hover > strong::before,
+.project-babble .row:hover::before, .download-button::before { visibility: visible; }
+
+/* ---------- molduras: vermelha na ficha, azul no texto ---------- */
+.project-info > .sidebar-section:first-child,
+.project-side-data .project-data,
+#content,
+.project-shots .zoomable {
+  border: var(--moldura) solid transparent;
+  border-image: var(--moldura-vermelha) 12 fill / var(--moldura);
+  image-rendering: pixelated;
+}
+#content, .project-shots .zoomable { border-image-source: var(--moldura-azul); }
+
+/* ---------- a barraca: placa no toldo, imagens na janela, legenda no balcão ---------- */
+.sidebar-title {
+  position: relative; z-index: 1;
+  height: 0;
+  top: calc(12 * var(--px-barraca));
+  color: #004a7a;
+  text-align: center;
+}
+.project-media {
+  width: calc(96 * var(--px-barraca));
+  margin-inline: auto;
+  padding-top: calc(36 * var(--px-barraca));
+  background:
+    var(--toldo) top / 100% calc(40 * var(--px-barraca)) no-repeat,
+    var(--balcao) bottom / 100% calc(32 * var(--px-barraca)) no-repeat,
+    var(--fundo-barraca) top / 100% 3px repeat-y;
+  image-rendering: pixelated;
+}
+.media-frame { position: relative; margin: 0 calc(11 * var(--px-barraca)); }
+.media-track { scrollbar-width: none; }
+.media-track::-webkit-scrollbar { display: none; }
+.media-slide { display: flex; align-items: flex-end; justify-content: center; height: 210px; padding: 8px 22px; }
+.media-img { width: 100%; height: 100%; object-fit: contain; image-rendering: auto; }
+.media-img-title { image-rendering: pixelated; }
+.media-arrow { position: absolute; top: 50%; translate: 0 -50%; width: 24px; height: 40px; padding: 0; border: 0; background: var(--cursor) center / 24px 24px no-repeat; filter: brightness(0); cursor: pointer; }
+.media-prev { left: 0; scale: -1 1; }
+.media-next { right: 0; }
+.media-arrow:disabled { opacity: .25; cursor: default; }
+/* o balcão tem 32 pixels de altura; a tábua da frente vai do 8º ao 24º */
+.media-caption {
+  display: flex; justify-content: space-between; align-items: center;
+  height: calc(32 * var(--px-barraca));
+  padding: 0 calc(16 * var(--px-barraca));
+  line-height: 1;
+}
+.media-dots { display: flex; gap: 6px; }
+.media-dot { width: 12px; height: 12px; padding: 0; border: 0; background: #5f1800; cursor: pointer; }
+.media-dot[aria-current="true"] { background: var(--branco); }
+.project-media.is-single .media-arrow, .project-media.is-single .media-dots { display: none; }
+
+/* ---------- fichas da coluna vermelha ---------- */
+.project-facts { margin: 12px 0 0; }
+.project-facts .fact, .project-side-data .row { padding: 4px 0; line-height: 1.75; }
+.project-facts dt, .project-side-data dt { color: var(--rosa); }
+.project-facts dd, .project-side-data dd { margin: 0; overflow-wrap: anywhere; }
+.project-side-data { margin-top: var(--folga); }
+.project-side-data .project-data + .project-data { margin-top: var(--folga); }
+.project-side-data h2 { margin: 0 0 8px; font-size: 16px; color: var(--azul-claro); text-align: center; }
+.project-side-data dl { margin: 0; }
+
+/* ---------- janela azul ---------- */
+/* nome do jogo entre as duas bolinhas, como "Programa" no original */
+#content::before {
+  content: var(--nome-do-jogo);
+  display: block;
+  margin: 4px 0 28px;
+  padding: 0 40px;
+  white-space: pre-line;
+  font-size: 32px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--azul-claro);
+  background: var(--bola) left center / 24px 24px no-repeat, var(--bola) right center / 24px 24px no-repeat;
+  image-rendering: pixelated;
+}
+.project-babble p { max-width: 64ch; margin: 0 0 20px; }
+.project-back a { text-decoration: none; }
+.project-back a:hover { text-decoration: underline; }
+.project-babble h2 { margin: 40px 0 12px; font-size: 24px; line-height: 1.5; color: var(--azul-claro); }
+
+/* linhas de menu: campo à esquerda, valor à direita, cursor ao apontar */
+.project-data-list { margin: 0; }
+.project-babble .row { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 4px 0 4px 28px; }
+.project-babble .row dt { color: var(--azul-claro); }
+.project-babble .row dd { margin: 0 0 0 auto; text-align: right; overflow-wrap: anywhere; }
+
+/* ---------- progresso: a barra de energia em tracinhos do placar ---------- */
+.progress-row { display: grid; grid-template-columns: 1fr auto; column-gap: 8px; margin-bottom: 8px; }
+.progress-label { color: var(--rosa); }
+.progress-bar {
+  grid-column: 1 / -1; grid-row: 2; position: relative; height: 18px; background: #45000d;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 9px);
+  mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 9px);
+}
+.progress-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 1%); background: var(--branco); }
+.progress-row.is-overall { margin-top: 16px; }
+.progress-row.is-overall .progress-label { color: var(--azul-claro); }
+.progress-row.is-overall .progress-fill { background: var(--azul); }
+
+/* ---------- download ---------- */
+.project-download { margin: 36px 0; }
+.download-button { position: relative; display: block; padding: 8px 0 8px 36px; font-size: 24px; text-decoration: none; }
+.download-button::before { top: calc(50% - 12px); width: 24px; height: 24px; }
+.download-button.is-disabled { color: var(--cinza); cursor: not-allowed; }
+.download-button.is-disabled::before { opacity: .5; }
+.project-babble .download-note { margin: 8px 0 0 36px; }
+
+/* ---------- screenshots ---------- */
+.project-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 40px; }
+.project-shots .zoomable { --moldura: calc(12 * 2px); display: block; background: var(--azul); }
+.project-shots .zoomable:hover, .project-shots .zoomable:focus-visible { background: var(--vermelho); border-image-source: var(--moldura-vermelha); }
+.project-shots img.inline-img { display: block; width: 100%; height: auto; }
+
+/* ---------- visualizador de imagens (complementa o módulo lightbox) ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.95); }
+.lightbox .lb-bar button { color: var(--preto); background: var(--azul); border: 3px solid var(--azul-claro); border-radius: 0; box-shadow: none; }
+
+/* ---------- navbar numa linha só ---------- */
+@media (min-width: 801px) {
+  .banner-navbar-inner, .banner-navbar-inner > ul { flex-wrap: nowrap; }
+  .banner-navbar-inner { column-gap: 0; }
+  .navbar-logo { flex: none; }
+}
+/* janelas menores: aperta um pouco para continuar cabendo */
+@media (min-width: 801px) and (max-width: 1149px) {
+  .banner-navbar-inner { padding-inline: 4px; }
+  .navbar-logo img { height: 32px; }
+  .banner-navbar li > a, .banner-navbar li > strong { padding-left: 14px; padding-right: 0; }
+  .banner-navbar li > a::before, .banner-navbar li > strong::before { left: 0; }
+}
+@media (min-width: 801px) and (max-width: 1000px) {
+  .banner-navbar-inner { font-size: 8px; line-height: 32px; }
+  #content::before { font-size: 24px; }
+}
+
+/* ---------- celular: a faixa azul em cima, a vermelha embaixo ---------- */
+@media (max-width: 800px) {
+  :root { --px: 2px; --folga: 8px; --costura: 0%; }
+  body { font-size: 12px; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "topo" "texto" "ficha"; padding: 0; background: var(--azul); }
+  .project-info { background: var(--vermelho); border-top: var(--px) solid var(--rosa); padding-bottom: calc(var(--folga) + 2 * var(--px)); }
+  #content { margin: calc(var(--folga) + 2 * var(--px)) var(--folga) var(--folga); }
+  .layout::after { --costura: 100%; }
+  #content::before { font-size: 16px; padding: 0 28px; background-size: 16px 16px; }
+  .banner-navbar-inner > ul { justify-content: center; position: relative; }
+  .banner-navbar li { position: static; }
+  .banner-navbar ul ul { left: 0; right: 0; }
+  .project-side-data h2 { font-size: 16px; }
+  .project-babble h2, .download-button { font-size: 16px; }
+  .project-babble .row { padding-left: 0; }
+  .project-babble .row::before { content: none; }
+  body::after { padding: 20px 16px 32px; font-size: 12px; }
+}
+@media (max-width: 359px) { :root { --px-barraca: 2px; } }

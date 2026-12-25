@@ -82,6 +82,7 @@ franquias:
       - projeto: "koushinkyoku"
         ingles: "Downtown Nekketsu March: Super-Awesome Field Day!"
         area: "domesticadora"
+        nomes: "koushinkyoku"
 
   - franquia: "Soul Falchion"
     jogos:

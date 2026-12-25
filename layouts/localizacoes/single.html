@@ -1,7 +1,8 @@
 {{/* Página de nomes de UM jogo. As tabelas vêm do front matter ("secoes") do .md em content/localizacoes/.
-     O sumário à parte só existe no visual "dnm"; no visual padrão ele fica no topo do conteúdo. */}}
+     O sumário à parte só existe nos visuais de jogo ("dnm", "koushinkyoku"); no visual padrão ele fica no topo do conteúdo.
+     Para um tema de jogo novo, acrescente o nome dele nas duas listas (slice ...) abaixo e na de _default/baseof.html. */}}
 {{ define "left-sidebar" }}
-  {{ if in (.Params.styles | default slice) "dnm" }}
+  {{ if intersect (.Params.styles | default slice) (slice "dnm" "koushinkyoku") }}
   {{ with .Params.secoes }}
   <aside class="left-sidebar project-info" aria-label="{{ i18n "contents" }}">
     <div class="project-side-data">
@@ -17,16 +18,16 @@
 
 {{ define "main" }}
 
-{{ $dnm := in (.Params.styles | default slice) "dnm" }}
-<div class="{{ if $dnm }}project-babble{{ else }}gold-links{{ end }} loc-page">
+{{ $themed := gt (len (intersect (.Params.styles | default slice) (slice "dnm" "koushinkyoku"))) 0 }}
+<div class="{{ if $themed }}project-babble{{ else }}gold-links{{ end }} loc-page">
   <p class="project-back"><a href="{{ "localizacoes/" | relLangURL }}">&laquo; {{ .Parent.Title }}</a></p>
-  <h1{{ if $dnm }} class="sr-only"{{ end }}>{{ .Title }}</h1>
+  <h1{{ if $themed }} class="sr-only"{{ end }}>{{ .Title }}</h1>
   <p class="loc-intro">{{ i18n "locIntro" }}</p>
   {{ .Content }}
 
   {{ $sections := .Params.secoes | default slice }}
 
-  {{ if and (not $dnm) (gt (len $sections) 1) }}
+  {{ if and (not $themed) (gt (len $sections) 1) }}
   <p class="loc-index">{{ range $sections }}<a href="#{{ .titulo | anchorize }}">{{ .titulo }}</a> {{ end }}</p>
   {{ end }}
 

@@ -64,6 +64,7 @@ rom:
 links:
   intro: "(esta seção será preenchida no momento em que houver um lançamento do projeto)"
   download: "Indisponível"
+styles: ["lightbox", "koushinkyoku"]
 ---
 
 Esta tradução levou **XYZ anos** para ficar pronta. Blablabla, um inserter próprio (o atlas.py), bytes de tamanho automáticos, e um script que cresceu mais do que o esperado.

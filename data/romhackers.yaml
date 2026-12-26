@@ -1,0 +1,16 @@
+# "Sites de romhackers que eu apoio" (barra da direita).
+# Coloque os botões 88x31 em static/images/buttons/romhackers/
+#
+# Para adicionar um site, copie as 3 linhas abaixo para DEPOIS de "sites:",
+# tire os "# " e troque os valores. Mantenha o alinhamento.
+#
+#   - nome: "Nome do site"
+#     imagem: "botao.gif"
+#     url: "https://exemplo.com/"
+sites:
+  - nome: "Taihen"
+    imagem: "taihen.png"
+    url: "https://hextinkers.org/"
+  - nome: "Hyd"
+    imagem: "hyd.png"
+    url: "https://hyd.neocities.org/"

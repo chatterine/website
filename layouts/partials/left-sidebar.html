@@ -25,13 +25,20 @@
     </div>
 
     <div class="sidebar-section">
-        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
-        <ul>
-            <li>{{ i18n "listItem" }}</li>
-            <li>{{ i18n "listItem" }}</li>
-            <li><a href="{{ "" | relLangURL }}">{{ i18n "listItem" }}</a></li>
-            <li>{{ i18n "listItem" }}</li>
-        </ul>
+        <div class="sidebar-title">Redes sociais</div>
+        {{/* Os links ficam em data/social.yaml */}}
+        <div class="social-buttons">
+            {{ range hugo.Data.social }}
+            <a href="{{ .url | safeURL }}" title="{{ .nome }}" target="_blank" rel="noopener me"><img
+                    src="{{ printf "images/buttons/socialmedia/%s" .imagem | absURL }}"
+                    alt="{{ .nome }}" width="88" height="31"></a>
+            {{ end }}
+        </div>
+        <style>
+            .social-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .social-buttons a { display: block; line-height: 0; }
+            .social-buttons a img { width: 88px; height: 31px; margin: 0; image-rendering: pixelated; }
+        </style>
     </div>
 
     <div class="sidebar-section">
@@ -53,18 +60,50 @@
     </div>
 
     <div class="sidebar-section">
-        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
-        <img class="full-width-image" src="https://picsum.photos/id/141/1000/400">
+        <div class="sidebar-title">Projetos que eu apoio</div>
+        {{/* A lista fica em data/apoio.yaml */}}
+        <div class="support-buttons">
+            {{ with hugo.Data.apoio }}
+            {{ range . }}
+            {{ if .url }}<a href="{{ .url | safeURL }}" title="{{ .nome }}" target="_blank" rel="noopener">{{ end }}<img
+                    src="{{ printf "images/buttons/support/%s" .imagem | absURL }}"
+                    alt="{{ .nome }}" title="{{ .nome }}" width="88" height="31">{{ if .url }}</a>{{ end }}
+            {{ end }}
+            {{ else }}
+            <span>Em breve.</span>
+            {{ end }}
+        </div>
+        <style>
+            .support-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .support-buttons a { display: block; line-height: 0; }
+            .support-buttons img { width: 88px; height: 31px; margin: 0; image-rendering: pixelated; }
+        </style>
     </div>
 
     <div class="sidebar-section">
-        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <div class="sidebar-title">Coloque nosso botão no seu site</div>
+        {{/* Imagem em static/images/buttons/here/button.png. O endereço vem do baseURL do hugo.toml. */}}
+        {{ $botao := "images/buttons/here/button.png" | absURL }}
         <div class="site-button">
-            <a href="https://petrapixel.neocities.org/" target="_blank"><img
-                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
-                    alt="petrapixel"></a>
-            <textarea><a href="https://petrapixel.neocities.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif" alt="petrapixel"></a></textarea>
+            <img src="{{ $botao }}" alt="Famitino Retraduções" width="88" height="31">
+            <textarea id="codigo-botao" readonly aria-label="Código para colar no seu site" onclick="this.select()">{{ printf `<a href="%s" target="_blank"><img src="%s" alt="Famitino Retraduções" width="88" height="31"></a>` ("" | absURL) $botao }}</textarea>
+            <button type="button" class="copy-button" onclick="copiarBotao(this)">Copiar código</button>
         </div>
+        <script>
+            function copiarBotao(btn) {
+                var campo = document.getElementById('codigo-botao');
+                var pronto = function () {
+                    btn.textContent = 'Copiado!';
+                    setTimeout(function () { btn.textContent = 'Copiar código'; }, 2000);
+                };
+                var manual = function () { campo.select(); if (document.execCommand('copy')) pronto(); };
+                if (navigator.clipboard) navigator.clipboard.writeText(campo.value).then(pronto, manual);
+                else manual();
+            }
+        </script>
+        <style>
+            .site-button img { image-rendering: pixelated; }
+            .copy-button { margin-top: 6px; padding: 4px 12px; font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 2px; cursor: pointer; }
+        </style>
     </div>
-
 </aside>

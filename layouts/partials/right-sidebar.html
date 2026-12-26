@@ -1,0 +1,83 @@
+<aside class="right-sidebar">
+
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+        <p>Necessit atibus perferendis inventore tempore vel optio similique blanditiis quasi quam?</p>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <blockquote>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+            <p>Necessit atibus perferendis inventore tempore vel optio similique blanditiis quasi quam?</p>
+        </blockquote>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">Coleção de botões</div>
+        {{/* A lista e a pasta das imagens ficam em data/flair.yaml */}}
+        <div class="flair-buttons">
+            {{ with hugo.Data.flair }}
+            {{ $pasta := .pasta }}
+            {{ range .botoes }}
+            <img src="{{ printf "%s/%s" $pasta .arquivo | absURL }}" alt="{{ .texto }}" title="{{ .texto }}" width="88" height="31">
+            {{ end }}
+            {{ end }}
+        </div>
+        <style>
+            .flair-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .flair-buttons img { width: 88px; height: 31px; margin: 0; image-rendering: pixelated; }
+        </style>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <marquee>
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+        </marquee>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">Sites romhackers que eu apoio</div>
+        {{/* A lista fica em data/romhackers.yaml */}}
+        <div class="romhacker-buttons">
+            {{ with hugo.Data.romhackers.sites }}
+            {{ range . }}
+            <a href="{{ .url | safeURL }}" title="{{ .nome }}" target="_blank" rel="noopener"><img
+                    src="{{ printf "images/buttons/romhackers/%s" .imagem | absURL }}"
+                    alt="{{ .nome }}" width="88" height="31"></a>
+            {{ end }}
+            {{ else }}
+            <span>Em breve.</span>
+            {{ end }}
+        </div>
+        <style>
+            .romhacker-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .romhacker-buttons a { display: block; line-height: 0; }
+            .romhacker-buttons a img { width: 88px; height: 31px; margin: 0; image-rendering: pixelated; }
+        </style>
+    </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-title">{{ i18n "sectionTitle" }}</div>
+        <div class="site-button">
+            <a href="https://petrapixel.neocities.org/" target="_blank"><img
+                    src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif"
+                    alt="petrapixel"></a>
+            <textarea><a href="https://petrapixel.neocities.org/" target="_blank"><img src="https://cdn.jsdelivr.net/gh/petracoding/petrapixel.neocities.org@latest/public/img/linkback.gif" alt="petrapixel"></a></textarea>
+        </div>
+    </div>
+</aside>

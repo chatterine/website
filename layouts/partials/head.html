@@ -1,7 +1,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A Homepage de Famitino Retraduções</title>
+  <title>{{ if .IsHome }}Famitino Retraduções{{ else }}{{ with .Title }}{{ . }} — {{ end }}Famitino Retraduções{{ end }}</title>
   {{/* Tirinhas: o corpo do .md (recadinho / texto do título) vira a descrição da prévia do link (Discord etc.). */}}
   {{- $social := partial "social-meta.html" . -}}
   {{- $text := "" -}}

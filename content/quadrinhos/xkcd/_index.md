@@ -5,7 +5,9 @@ icon: "/images/quadrinhos/xkcd/icon.png"
 original_url: "https://xkcd.com/"
 original_title: "xkcd.com"
 type: webcomic
+adulto: true
 cascade:
+  adulto: true
   styles: ["default", "lightbox", "comics", "xkcd"]
   type: webcomic
 styles: ["default", "lightbox", "comics", "xkcd"]

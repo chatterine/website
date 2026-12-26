@@ -3,7 +3,12 @@
 {{- $known := slice -}}
 {{- range $reg.modules }}{{ $known = $known | append .name }}{{ end -}}
 {{- $want := slice -}}
-{{- range .Params.styles -}}
+{{- /* TEMA PADRÃO = "corporativo": onde a página pede "default", ele entra no lugar.
+    Ficam como antes: as seções /projects/, /posts/, /news/ e /tags/ e os quadrinhos com tema próprio (mox, translatordude, xkcd) e a página /team/. */ -}}
+{{- $styles := .Params.styles | default slice -}}
+{{- $corporate := and (in $styles "default") (not (in (slice "projects" "posts" "news" "tags") .Section)) (not (intersect $styles (slice "mox" "translatordude" "xkcd" "team"))) -}}
+{{- if $corporate }}{{ $styles = append "corporativo" (complement (slice "default" "sidebar" "home" "corporativo") $styles) }}{{ end -}}
+{{- range $styles -}}
   {{- $name := . -}}
   {{- with index $reg.bundles $name -}}
     {{- range . }}{{ $want = $want | append . }}{{ end -}}

@@ -25,6 +25,7 @@ modules:
   - name: home              # lista de novidades da página inicial
   - name: posts             # post, sumário (toc)
   - name: projects-list     # galeria e tabelas de /projects/
+  - name: projects-compact  # menu estilo "fórum" e letras menores em /projects/ (vem depois do projects-list)
   - name: project-page      # ficha, carrossel, progresso, download, screenshots
   - name: team
   - name: localizacoes      # lista e tabelas de /localizacoes/

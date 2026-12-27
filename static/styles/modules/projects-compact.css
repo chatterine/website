@@ -1,0 +1,27 @@
+/* /projects/: menu no estilo "fórum" + letras menores.
+   Carrega depois do projects-list.css e só muda o que está aqui. */
+
+/* ---------- menu: barra lisa, texto normal, seção atual em âmbar ---------- */
+header .banner-navbar { --forum-bg: #002e52; --forum-amber: #f5b335; background: linear-gradient(#1f4a6b, var(--forum-bg)); border: 0; box-shadow: none; }
+header .banner-navbar ul { gap: 2px; }
+header .banner-navbar a, header .banner-navbar strong {
+  padding: 10px 12px; border-radius: 0; background: none; color: #fff;
+  font: 400 15px/1.3 "Open Sans", "Segoe UI", Arial, sans-serif; text-transform: none; letter-spacing: 0; text-shadow: none;
+}
+header .banner-navbar a:hover, header .banner-navbar a:focus-visible, header .banner-navbar li:hover > strong { background: none; color: var(--forum-amber); }
+header .banner-navbar a.is-current { color: var(--forum-amber); }
+header .banner-navbar ul ul { padding: 4px 0; background: var(--forum-bg); border: 1px solid #2a5a80; border-radius: 4px; }
+header .banner-navbar ul ul a { padding: 7px 14px; color: #fff; font-size: 14px; }
+header .banner-navbar ul ul a:hover { background: #1f4a6b; color: var(--forum-amber); }
+
+/* ---------- letras menores ---------- */
+.projects-page.ps .ps-head { padding: 10px 12px; font-size: 15px; }
+.projects-page.ps .ps-head h2 { font-size: 15px; }
+.projects-page.ps .ps-fields label { gap: 5px; font-size: 12px; }
+.projects-page.ps .ps-fields select, .projects-page.ps .ps-fields input { height: 34px; border-radius: 8px; font-size: 13px; }
+.projects-page.ps .ps-fields .ps-button { font-size: 13px; }
+.projects-page.ps .ps-table { font-size: 13px; }
+.projects-page.ps .ps-table th, .projects-page.ps .ps-table td { padding: 7px 10px; font-size: 13px; }
+.projects-page.ps .ps-table td a, .projects-page.ps .ps-table td span { font-size: inherit; }
+.projects-page.ps .ps-pages button { min-width: 30px; height: 30px; font-size: 12px; }
+.projects-page.ps #ps-none { font-size: 13px; }

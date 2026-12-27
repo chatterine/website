@@ -3,7 +3,7 @@
 # 2. Escreva o nome dele ao lado do endereço da página, aqui embaixo.
 # Quem estiver com "" toca a música de "padrao".
 
-padrao: { arquivo: padrao.mid, titulo: "Tema do site" }   # "" = páginas sem música própria ficam sem player
+padrao: { arquivo: padrao.mid, titulo: "Tema do site" }   # toca em toda página sem música própria
 soundfont: soundfont.sf2    # também fica em static/midi/
 
 # Exemplos de como preencher:
@@ -46,7 +46,7 @@ paginas:
   "/projects/kingtank/": ""
   "/projects/koushinkyoku/": "koushinkyoku.mid"
   "/projects/kujaku/": ""
-  "/projects/megami2/": "megami2.nes"
+  "/projects/megami2/": "megami2.mid"
   "/projects/mg2/": "mg2.mid"
   "/projects/nekketsuhockey/": "nekketsuhockey.mid"
   "/projects/nsl/": "nsl.mid"
@@ -57,10 +57,11 @@ paginas:
   "/projects/watercontra/": "watercontra.mid"
   "/projects/worldcup/": ""
   "/projects/ys2/": "ys2.mid"
-  "/localizacoes/dnm/": ""
   "/posts/analise-hokuto-no-ken/": ""
   "/posts/o-que-eu-acho-da-ia/": ""
   "/posts/sobre-as-vibe-traducoes/": ""
   "/posts/update-pro-natal-pt/": ""
   "/creditos/": ""
   "/privacidade/": ""
+  "/localizacoes/dnm/": "dnm.mid"
+  "/localizacoes/koushinkyoku/": "koushinkyoku.mid"

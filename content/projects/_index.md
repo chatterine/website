@@ -1,6 +1,6 @@
 ---
 title: "Projetos"
-styles: ["projects-list", "lightbox"]
+styles: ["projects-list", "projects-compact", "lightbox"]
 cascade:
   styles: ["default", "sidebar", "project-page", "lightbox"]
 ---

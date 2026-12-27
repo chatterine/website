@@ -19,7 +19,7 @@
   {{- end -}}
 {{- end -}}
 {{- with $exata }}{{ $musica = . }}{{ end -}}
-{{- if isset .Params "midi" }}{{ $musica = .Params.midi }}{{ end -}}
+{{- with .Params.midi }}{{ $musica = . }}{{ end -}}
 
 {{- /* aceita "arquivo.mid" ou { arquivo: "arquivo.mid", titulo: "Nome" } */ -}}
 {{- $arquivo := "" }}{{ $titulo := "" -}}
@@ -29,6 +29,20 @@
   {{- $arquivo = $musica -}}
 {{- end -}}
 
+{{- /* sem música, arquivo que não é .mid ou que não existe: toca a de "padrao" */ -}}
+{{- $serve := false -}}
+{{- with $arquivo -}}
+  {{- $serve = and (in (slice ".mid" ".midi") (lower (path.Ext .))) (fileExists (printf "static/midi/%s" (strings.TrimPrefix "/" .))) -}}
+{{- end -}}
+{{- if not $serve -}}
+  {{- with $arquivo }}{{ warnf "midi: static/midi/%s não existe ou não é .mid; tocando a música padrão (página %s)" . $.RelPermalink }}{{ end -}}
+  {{- if reflect.IsMap $cfg.padrao -}}
+    {{- $arquivo = $cfg.padrao.arquivo }}{{ $titulo = $cfg.padrao.titulo | default "" -}}
+  {{- else -}}
+    {{- $arquivo = $cfg.padrao | default "padrao.mid" }}{{ $titulo = "" -}}
+  {{- end -}}
+{{- end -}}
+
 {{- if $arquivo -}}
   {{- $arquivo = strings.TrimPrefix "/" $arquivo -}}
   {{- $soundfont := $cfg.soundfont | default "soundfont.sf2" -}}
@@ -36,8 +50,15 @@
     {{- if not (fileExists (printf "static/midi/%s" .)) }}{{ warnf "midi: o arquivo static/midi/%s não existe (página %s)" . $.RelPermalink }}{{ end -}}
   {{- end -}}
   {{- if not $titulo }}{{ $titulo = replaceRE `\.[^.]*$` "" (path.Base $arquivo) }}{{ end -}}
+{{- /* visual do player: segue a folha de estilo da página (static/styles/midi-skins.css) */ -}}
+  {{- $nomes := slice }}{{ range partial "styles.html" . }}{{ $nomes = $nomes | append .name }}{{ end -}}
+  {{- $skin := "auto" -}}
+  {{- range slice "mox" "translatordude" "xkcd" "dnm" "koushinkyoku" "corporativo" "projects-list" "base" -}}
+    {{- if and (eq $skin "auto") (in $nomes .) }}{{ $skin = . }}{{ end -}}
+  {{- end -}}
 <link rel="stylesheet" href="{{ "styles/midi-player.css" | relURL }}">
-<div class="midi-player" role="group" aria-label="Player de música"
+<link rel="stylesheet" href="{{ "styles/midi-skins.css" | relURL }}">
+<div class="midi-player midi-skin-{{ $skin }}" role="group" aria-label="Player de música"
      data-midi="{{ printf "midi/%s" $arquivo | relURL }}"
      data-soundfont="{{ printf "midi/%s" $soundfont | relURL }}">
   <button type="button" class="midi-botao" aria-label="Tocar música">►</button>
@@ -50,20 +71,56 @@
 <script type="module" src="{{ "js/midi/player.js" | relURL }}"></script>
 <script>
 /* Autoplay: aperta o ► sozinho. Se o navegador bloquear som sem interação,
-   a música começa no primeiro clique ou tecla. Quem pausar não é incomodado de novo nesta visita. */
+   a música começa no primeiro clique ou tecla.
+   Quem pausar fica sem música em todas as páginas (cookie "midi_pausado", até 1 ano)
+   até apertar ► de novo. O cookie é citado em content/privacidade*.md. */
 (function () {
-  var btn = document.querySelector('.midi-botao');
+  var box = document.querySelector('.midi-player');
+  var btn = box && box.querySelector('.midi-botao');
   if (!btn) return;
-  function off(v) {
-    try {
-      if (v === undefined) return sessionStorage.getItem('midi-off') === '1';
-      sessionStorage.setItem('midi-off', v ? '1' : '0');
-    } catch (e) { return false; }
+
+  /* estilos sem cores próprias em midi-skins.css: copia as cores da página */
+  if (/midi-skin-(auto|corporativo|koushinkyoku)\b/.test(box.className)) {
+    window.addEventListener('load', function () {
+      function rgb(c) { return (c.match(/[\d.]+/g) || []).map(Number); }
+      function lum(c) {
+        var v = rgb(c).slice(0, 3).map(function (n) { n /= 255; return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); });
+        return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+      }
+      function contrast(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+      var main = document.getElementById('content') || document.body;
+      var text = getComputedStyle(main), fg = text.color, bg = '';
+      for (var el = main; el && !bg; el = el.parentElement) {
+        var c = getComputedStyle(el).backgroundColor, v = rgb(c);
+        if (v.length === 3 || v[3] > 0.5) bg = c;
+      }
+      /* fundo feito de imagem, ou parecido demais com o texto: usa preto ou branco */
+      if (!bg || contrast(fg, bg) < 4.5) bg = lum(fg) > 0.18 ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)';
+      var link = main.querySelector('a'), accent = link ? getComputedStyle(link).color : fg;
+      if (contrast(accent, bg) < 3) accent = fg;
+      box.style.setProperty('--mp-bg', bg);
+      box.style.setProperty('--mp-fg', fg);
+      box.style.setProperty('--mp-accent', accent);
+      box.style.setProperty('--mp-font', text.fontFamily);
+    });
   }
+
+  function off(v) {
+    if (v === undefined) return /(?:^|;\s*)midi_pausado=1(?:;|$)/.test(document.cookie);
+    document.cookie = 'midi_pausado=' + (v ? '1; max-age=31536000' : '; max-age=0') + '; path=/; SameSite=Lax';
+  }
+  function playing() { return !/[►▶⏵]/.test(btn.textContent); } /* qualquer triângulo de "tocar" = parado */
   /* guarda a escolha de quem clica no botão (antes de o player trocar o ícone) */
   btn.addEventListener('click', function (e) {
-    if (e.isTrusted) off(btn.textContent.trim() !== '►');
+    if (e.isTrusted) off(playing());
   }, true);
+
+  /* pausou em outra aba ou em outra página e voltou para esta: pausa aqui também */
+  function obey() {
+    if (!document.hidden && off() && playing()) btn.click();
+  }
+  window.addEventListener('pageshow', obey);
+  document.addEventListener('visibilitychange', obey);
   if (off()) return;
 
   function stop() {
@@ -72,7 +129,7 @@
   }
   function play() {
     stop();
-    if (btn.textContent.trim() === '►') btn.click();
+    if (!off() && !playing()) btn.click();
   }
   function first(e) {
     if (btn.contains(e.target)) return stop(); /* a pessoa já apertou o botão */

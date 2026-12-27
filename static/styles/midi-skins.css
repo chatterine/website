@@ -1,0 +1,68 @@
+/* Visual do player de música em cada folha de estilo.
+   Só cores, fontes e bordas; o tamanho e a posição continuam no midi-player.css.
+   Para mudar um visual, edite as variáveis do bloco correspondente. */
+
+.midi-player[class*="midi-skin-"] {
+  --mp-bg: #fff; --mp-fg: #222; --mp-accent: #15598c; --mp-on-accent: var(--mp-bg);
+  --mp-border: 1px solid var(--mp-accent); --mp-radius: 4px; --mp-font: inherit;
+  background: var(--mp-bg) !important;
+  color: var(--mp-fg) !important;
+  border: var(--mp-border) !important;
+  border-radius: var(--mp-radius) !important;
+  font-family: var(--mp-font) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.midi-player[class*="midi-skin-"] :is(.midi-titulo, .midi-tempo, .midi-volume, .midi-aviso) {
+  color: var(--mp-fg) !important; -webkit-text-fill-color: var(--mp-fg);
+  background: none !important; font-family: var(--mp-font) !important; text-shadow: none !important; filter: none !important;
+}
+.midi-player[class*="midi-skin-"] .midi-botao {
+  background: var(--mp-accent) !important; color: var(--mp-on-accent) !important;
+  border: 1px solid var(--mp-accent) !important; border-radius: var(--mp-radius) !important;
+  font-family: var(--mp-font) !important; text-shadow: none !important; box-shadow: none !important;
+}
+.midi-player[class*="midi-skin-"] input[type="range"] { accent-color: var(--mp-accent); }
+
+/* padrão do site: preto e branco, cantos retos */
+.midi-player.midi-skin-base {
+  --mp-bg: #000; --mp-fg: #fff; --mp-accent: #fff; --mp-on-accent: #000;
+  --mp-border: 1px solid #fff; --mp-radius: 0; --mp-font: "Geist Pixel", "Pixelify Sans", "DotGothic16", monospace;
+}
+/* /projects/: azul das caixas da página, botão âmbar */
+.midi-player.midi-skin-projects-list {
+  --mp-bg: #1f4a6b; --mp-fg: #fff; --mp-accent: #f5b335; --mp-on-accent: #002e52;
+  --mp-border: 1px solid #1f4a6b; --mp-radius: 4px; --mp-font: "Open Sans", "Segoe UI", Arial, sans-serif;
+}
+.midi-player.midi-skin-dnm {
+  --mp-bg: var(--preto, #00000c); --mp-fg: var(--branco, #fcfcfc); --mp-accent: var(--selecao, #fcd848); --mp-on-accent: var(--preto, #00000c);
+  --mp-border: 3px double var(--branco, #fcfcfc); --mp-radius: 6px; --mp-font: var(--fonte, "DotGothic16", monospace);
+}
+.midi-player.midi-skin-mox {
+  --mp-bg: var(--mx-bg, #fff); --mp-fg: var(--mx-text, #333); --mp-accent: var(--mx-link, #5588aa);
+  --mp-border: 1px solid var(--mx-line, #ccc); --mp-radius: 0; --mp-font: var(--mx-font-ui, 'Trebuchet MS', sans-serif);
+}
+.midi-player.midi-skin-translatordude {
+  --mp-bg: var(--td-white, #fff); --mp-fg: var(--td-ink, #201f20); --mp-accent: var(--td-coral, #f97755); --mp-on-accent: #fff;
+  --mp-border: 0; --mp-radius: var(--td-radius-btn, 50px); --mp-font: var(--td-font-body, Lato, sans-serif);
+}
+.midi-player.midi-skin-xkcd {
+  --mp-bg: #fff; --mp-fg: #000; --mp-accent: var(--x-btn, #6E7B91); --mp-on-accent: #fff;
+  --mp-border: 1.5px solid var(--x-frame, #071419); --mp-radius: 8px; --mp-font: var(--x-xfont, Lucida, Helvetica, sans-serif);
+  font-variant: small-caps;
+}
+/* "corporativo", "koushinkyoku" e estilos novos: as cores são copiadas da própria página (midi-player.html) */
+
+/* fontes de pixel só ficam nítidas em múltiplos de 8px */
+.midi-player:is(.midi-skin-dnm, .midi-skin-koushinkyoku),
+.midi-player:is(.midi-skin-dnm, .midi-skin-koushinkyoku) :is(.midi-botao, .midi-titulo, .midi-tempo, .midi-volume, .midi-aviso) {
+  font-size: 16px !important; letter-spacing: 0 !important; font-weight: 400 !important;
+}
+.midi-player:is(.midi-skin-dnm, .midi-skin-koushinkyoku) .midi-volume { display: inline-flex; align-items: center; gap: 8px; }
+
+/* /projects/: o player vira parte da barra do menu (sem vão, sem moldura, mesma largura do miolo) */
+.midi-player.midi-skin-projects-list {
+  box-sizing: border-box; margin: 0 !important; border: 0 !important;  border-radius: 0 !important;
+  padding-inline: max(14px, calc((100% - 900px) / 2)) !important;
+}
+.midi-player.midi-skin-projects-list .midi-botao { border-radius: 4px !important; }

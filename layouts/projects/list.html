@@ -10,7 +10,8 @@
        source_language                    idioma original (JP, EN, ZH...); vazio ou "??" = EN
        target_language                    idioma da tradução; vazio = BR
                                           bandeiras: static/images/icons/flags/<código>.png (ex.: EN.png, BR.png)
-       translation.publish_date           "DD/MM/AAAA"
+       translation.publish_date           "DD/MM/AAAA"; é a coluna "Data de lançamento" dos concluídos
+                                          (os outros: "A definir"; abandonados: "Nunca")
        translation.last_modified          "DD/MM/AAAA"; selo UPDATE se for recente; ordem "Mais recentes"
        ícone ao lado do título            opcional: static/images/icons/logos/<nome do .md>.png (ex.: logos/dnm.png);
                                           também vale .gif ou .webp. Para usar outro caminho: icon: "/images/..."
@@ -28,23 +29,6 @@
 
 {{ $perPage := 20 }}
 
-{{/* ÍCONES DOS CONSOLES: nome em "console" (em minúsculas) → arquivo static/images/icons/archs/<arquivo>.png.
-     Console novo: acrescente uma linha. */}}
-{{ $archs := dict
-  "nintendinho" "nes"  "nes" "nes"  "famicom" "nes"
-  "famicom disk system" "fds"
-  "super nintendo" "sfc"  "super famicom" "sfc"  "snes" "sfc"
-  "nintendo 64" "n64"
-  "gamecube" "gc"
-  "game boy" "gb"  "game boy color" "gbc"  "game boy advance" "gba"
-  "nintendo ds" "nds"
-  "sg-1000" "sg1k"  "master system" "sms"  "mega drive" "smd"  "game gear" "gg"
-  "pc engine" "pce"
-  "playstation" "psx"
-  "java" "jar"
-  "pc" "win"  "windows" "win"
-  "quadrinho" "img"
-}}
 {{ $statusNames := dict "concluido" "Concluído" "atual" "Em andamento" "futuro" "Futuro" "abandonado" "Abandonado" }}
 {{ $newCount := 3 }}
 {{ $updateDays := 90 }}
@@ -66,7 +50,15 @@
     {{ $thumb := printf "%s_thumb.webp" (strings.TrimSuffix (path.Ext .) .) }}
     {{ if fileExists (printf "static%s" $thumb) }}{{ $cover = $thumb }}{{ end }}
   {{ end }}
+  {{ $release := "A definir" }}
+  {{ if eq $category "abandonado" }}{{ $release = "Nunca" }}
+  {{ else if eq $category "concluido" }}
+    {{ $release = trim (printf "%v" ($t.publish_date | default "")) " " }}
+    {{ if in (slice "" "??" "a ser definida") (lower $release) }}{{ $release = "??" }}{{ end }}
+  {{ end }}
   {{ $rows = $rows | append (dict
+      "release" $release
+      "releasedOn" (cond (eq $category "concluido") $published 0)
       "title" .Title
       "url" .RelPermalink
       "search" (printf "%s %v %v" .Title (.Params.original | default "") ($t.adapted_name | default ""))
@@ -103,6 +95,8 @@
         "title" .Title "url" .RelPermalink
         "search" (printf "%s %v" .Title (.Params.original_title | default ""))
         "status" "Em andamento"
+        "release" "A definir"
+        "releasedOn" 0
         "authors" (partial "inline/authors" .Params.author)
         "logo" true
         "platform" "Quadrinho"
@@ -156,10 +150,11 @@
   .projects-page .ps-table th[aria-sort="ascending"] button::after { content: " ▲"; }
   .projects-page .ps-table th[aria-sort="descending"] button::after { content: " ▼"; }
   .projects-page .ps-results-head h2 { margin-right: auto; }
-  /* tela estreita: some Idioma, depois Plataforma, depois "Lançado por" (a grade não muda) */
-  @media (max-width: 900px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(5) { display: none; } }
+  /* tela estreita: some a Data e o Idioma, depois Plataforma, depois "Lançado por" (a grade não muda) */
+  @media (max-width: 900px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(n+5) { display: none; } }
   @media (max-width: 720px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(3) { display: none; } }
   @media (max-width: 560px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(2) { display: none; } }
+  .projects-page #ps-results.is-grid td.ps-release::before { content: "Lançamento: "; }
   .projects-page .ps-badge-img { vertical-align: middle; image-rendering: pixelated; }
   /* ícones no tamanho original (só diminui se passar de 16px), sem esticar nem borrar */
   .projects-page #ps-results:not(.is-grid) img.ps-picon { width: 16px; height: 16px; min-width: 0; padding: 0; object-fit: scale-down; image-rendering: pixelated; }
@@ -216,10 +211,10 @@
       </button>
     </div>
     <table class="ps-table">
-      <thead><tr><th data-sort="title">Título</th><th data-sort="author">Lançado por</th><th data-sort="platform">Plataforma</th><th data-sort="status">Status</th><th data-sort="lang">Idioma de tradução</th></tr></thead>
+      <thead><tr><th data-sort="title">Título</th><th data-sort="author">Lançado por</th><th data-sort="platform">Plataforma</th><th data-sort="status">Status</th><th data-sort="lang">Idioma de tradução</th><th data-sort="release">Data de lançamento</th></tr></thead>
       <tbody>
         {{ range $rows }}
-        <tr data-status="{{ .status }}" data-lang="{{ .lang }}" data-platform="{{ .platform }}" data-author="{{ delimit .authors "|" }}" data-title="{{ .title }}" data-search="{{ .search }}" data-date="{{ .date }}" data-badge="{{ .badge }}">
+        <tr data-status="{{ .status }}" data-lang="{{ .lang }}" data-platform="{{ .platform }}" data-author="{{ delimit .authors "|" }}" data-title="{{ .title }}" data-search="{{ .search }}" data-date="{{ .date }}" data-release="{{ .releasedOn }}" data-badge="{{ .badge }}">
           <td class="ps-title">
             {{ $logo := .logo }}{{ with .cover }}<img class="ps-cover{{ if $logo }} ps-logo{{ end }}" src="{{ . | absURL }}" alt="" loading="lazy">{{ end }}
             {{ with .icon }}<img class="ps-picon" src="{{ . | absURL }}" alt="">{{ end }}
@@ -234,16 +229,14 @@
             {{- range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ partial "author-icon.html" $a }}{{ $a }}{{ end -}}
           </td>
           <td class="ps-arch">
-            {{- with index $archs (lower .platform) }}
-              {{- $icon := printf "/images/icons/archs/%s.png" . }}
-              {{- if fileExists (printf "static%s" $icon) }}<img class="ps-icon" src="{{ $icon | absURL }}" alt=""> {{ end }}
-            {{- end }}{{ .platform -}}
+            {{- with partial "console-icon.html" .platform }}<img class="ps-icon" src="{{ . | absURL }}" alt=""> {{ end }}{{ .platform -}}
           </td>
           <td class="ps-status">{{ .status }}</td>
           <td class="ps-lang">
             {{- with index $flags (lower .from) }}<img class="ps-flag" src="{{ . | absURL }}" alt=""> {{ end }}{{ .from }} →
             {{ with index $flags (lower .to) }}<img class="ps-flag" src="{{ . | absURL }}" alt=""> {{ end }}{{ .to -}}
           </td>
+          <td class="ps-release">{{ .release }}</td>
         </tr>
         {{ end }}
       </tbody>
@@ -293,9 +286,10 @@
     var x = a.dataset[sortKey], y = b.dataset[sortKey];
     if (x === y) return t;
     /* sem data, ou "??", vai sempre para o fim */
-    var none = sortKey === 'date' ? '0' : '??';
+    var number = sortKey === 'date' || sortKey === 'release';
+    var none = number ? '0' : '??';
     if (x === none || y === none) return x === none ? 1 : -1;
-    return dir * (sortKey === 'date' ? x - y : text(x, y)) || t;
+    return dir * (number ? x - y : text(x, y)) || t;
   }
 
   /* seta no cabeçalho ativo; o menu "Ordenar Por" acompanha (fica vazio se não houver opção igual) */

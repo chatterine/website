@@ -1,0 +1,24 @@
+{{- /* ÍCONES DOS CONSOLES: nome em "console" (em minúsculas) → arquivo static/images/icons/archs/<arquivo>.png.
+     Usado na tabela de /projects/ e na ficha de cada projeto. Console novo: acrescente uma linha.
+     Devolve o caminho do ícone, ou "" se não houver. */ -}}
+{{- $archs := dict
+  "nintendinho" "nes"  "nes" "nes"  "famicom" "nes"
+  "famicom disk system" "fds"
+  "super nintendo" "sfc"  "super famicom" "sfc"  "snes" "sfc"
+  "nintendo 64" "n64"
+  "gamecube" "gc"
+  "game boy" "gb"  "game boy color" "gbc"  "game boy advance" "gba"
+  "nintendo ds" "nds"
+  "sg-1000" "sg1k"  "master system" "sms"  "mega drive" "smd"  "game gear" "gg"
+  "pc engine" "pce"
+  "playstation" "psx"
+  "java" "jar"
+  "pc" "win"  "windows" "win"
+  "quadrinho" "img"
+}}
+{{- $icon := "" -}}
+{{- with index $archs (lower (printf "%v" (. | default ""))) -}}
+  {{- $file := printf "/images/icons/archs/%s.png" . -}}
+  {{- if fileExists (printf "static%s" $file) }}{{ $icon = $file }}{{ end -}}
+{{- end -}}
+{{- return $icon -}}

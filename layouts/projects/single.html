@@ -69,17 +69,17 @@
       <div class="fact"><dt>{{ i18n "projectName" }}:</dt> <dd>
         {{- with .Params.icon | default (partial "icon-path.html" (dict "dir" "logos" "name" .File.ContentBaseName)) }}<img class="project-icon" src="{{ . | absURL }}" alt="" width="16" height="16" style="width:16px;height:16px;vertical-align:middle;image-rendering:pixelated"> {{ end -}}
         {{ .Title }}</dd></div>
-      <div class="fact"><dt>{{ i18n "projectConsole" }}:</dt> <dd>{{ with .Params.console }}{{ . }}{{ else }}?{{ end }}</dd></div>
+      <div class="fact"><dt>{{ i18n "projectConsole" }}:</dt> <dd style="white-space:nowrap">{{ with partial "console-icon.html" .Params.console }}<img class="console-icon" src="{{ . | absURL }}" alt="" style="vertical-align:middle;image-rendering:pixelated"> {{ end }}{{ with .Params.console }}{{ . }}{{ else }}?{{ end }}</dd></div>
       {{ with .Params.original }}<div class="fact"><dt>{{ i18n "projectOriginal" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
-      {{ with .Params.source_language }}<div class="fact"><dt>{{ i18n "projectSourceLanguage" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.source_language }}<div class="fact"><dt>{{ i18n "projectSourceLanguage" }}:</dt> <dd>{{ with partial "flag-icon.html" . }}<img class="flag-icon" src="{{ . | absURL }}" alt="" style="vertical-align:middle"> {{ end }}{{ . }}</dd></div>{{ end }}
       {{ with .Params.developer }}<div class="fact"><dt>{{ i18n "projectDeveloper" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.publisher }}<div class="fact"><dt>{{ i18n "projectPublisher" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.released }}<div class="fact"><dt>{{ i18n "projectReleased" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
-      {{ with .Params.language }}<div class="fact"><dt>{{ i18n "projectLanguage" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.language }}<div class="fact"><dt>{{ i18n "projectLanguage" }}:</dt> <dd>{{ if in (lower .) "brasil" }}{{ with partial "flag-icon.html" "BR" }}<img class="flag-icon" src="{{ . | absURL }}" alt="" style="vertical-align:middle"> {{ end }}{{ end }}{{ . }}</dd></div>{{ end }}
       {{ with .Params.started }}<div class="fact"><dt>{{ i18n "projectStarted" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.status }}<div class="fact"><dt>{{ i18n "projectStatus" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.base }}<div class="fact"><dt>{{ i18n "projectBase" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
-      {{ with .Params.team }}<div class="fact"><dt>{{ i18n "projectTeam" }}:</dt> <dd>{{ delimit . ", " }}</dd></div>{{ end }}
+      {{ with .Params.team }}<div class="fact"><dt>{{ i18n "projectTeam" }}:</dt> <dd>{{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ partial "author-icon.html" $a }}{{ $a }}{{ end }}</dd></div>{{ end }}
     </dl>
   </div>
 

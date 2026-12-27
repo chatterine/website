@@ -8,9 +8,12 @@ build:
 
 ## Cookies
 
-Este site grava só **um** cookie, chamado `maior18`. Ele é criado quando você responde que tem 18 anos ou mais no aviso de conteúdo adulto, serve apenas para não repetir a pergunta e dura até 1 ano. Se você responder "Não", nada é gravado.
+Este site grava só **dois** cookies, e os dois servem apenas para lembrar uma escolha sua:
 
-Você pode apagar esse cookie quando quiser nas configurações do seu navegador.
+- `maior18`: criado quando você responde que tem 18 anos ou mais no aviso de conteúdo adulto, para não repetir a pergunta. Se você responder "Não", nada é gravado.
+- `midi_pausado`: criado quando você pausa a música, para ela continuar pausada nas outras páginas e nas próximas visitas. É apagado quando você aperta ► de novo.
+
+Cada um dura até 1 ano. Você pode apagar os dois quando quiser nas configurações do seu navegador.
 
 ## O que não fazemos
 

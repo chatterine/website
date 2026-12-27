@@ -1,0 +1,10 @@
+{{- /* Bandeira de um código de idioma: static/images/icons/flags/<CÓDIGO>.png (ou em minúsculas).
+     Devolve o caminho, ou "" se não houver. */ -}}
+{{- $found := "" -}}
+{{- with . -}}
+  {{- range slice (upper .) (lower .) -}}
+    {{- $file := printf "/images/icons/flags/%s.png" . -}}
+    {{- if and (not $found) (fileExists (printf "static%s" $file)) }}{{ $found = $file }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}

@@ -36,21 +36,21 @@
       <ul>
         {{/* Menu "Posts": o link principal leva ao blog; o submenu tem Blog e Novidades. */}}
         <li>
-          <a href="{{ "posts/" | relLangURL }}">{{ i18n "navPosts" }}</a>
+          <a href="{{ "posts/" | relLangURL }}"{{ if in (slice "posts" "news") .Section }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navPosts" }}</a>
           <ul>
             <li><a href="{{ "posts/" | relLangURL }}">{{ i18n "navBlog" }}</a></li>
             <li><a href="{{ "news/" | relLangURL }}">{{ i18n "navNews" }}</a></li>
           </ul>
         </li>
-        <li><a href="{{ "projects/" | relLangURL }}">{{ i18n "navProjects" }}</a></li>
-        <li><a href="{{ "localizacoes/" | relLangURL }}">{{ i18n "navLocalizations" }}</a></li>
-        <li><a href="{{ "team/" | relLangURL }}">{{ i18n "navTeam" }}</a></li>
-        <li><a href="{{ "tags/" | relLangURL }}">{{ i18n "navTags" }}</a></li>
+        <li><a href="{{ "projects/" | relLangURL }}"{{ if eq .Section "projects" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navProjects" }}</a></li>
+        <li><a href="{{ "localizacoes/" | relLangURL }}"{{ if eq .Section "localizacoes" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navLocalizations" }}</a></li>
+        <li><a href="{{ "team/" | relLangURL }}"{{ if eq .Section "team" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navTeam" }}</a></li>
+        <li><a href="{{ "tags/" | relLangURL }}"{{ if eq .Section "tags" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navTags" }}</a></li>
         {{/* Menu "Quadrinhos": clicar em "Quadrinhos" abre a lista de todos os quadrinhos (/quadrinhos/).
              Cada item do submenu leva direto à tira mais recente daquele quadrinho.
              Para adicionar outro quadrinho ao menu, copie o bloco do Mox e troque o endereço e o nome. */}}
         <li>
-          <a href="{{ "quadrinhos/" | relLangURL }}">{{ i18n "navComics" }}</a>
+          <a href="{{ "quadrinhos/" | relLangURL }}"{{ if eq .Section "quadrinhos" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navComics" }}</a>
           <ul>
             {{ with site.GetPage "/quadrinhos/mox" }}
               {{ $target := . }}

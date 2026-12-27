@@ -1,0 +1,15 @@
+{{- /* Ícone de um autor: static/images/icons/authors/<nome em minúsculas, com hífens>.png
+     Ex.: "Chatterine Snuggles" => authors/chatterine-snuggles.png  (.gif e .webp também valem)
+     Aceita "Nome", "Nome (link) (o que fez)" ou {text, url, note}. Sem arquivo, mostra o ícone em branco.
+     Arquivo com nome mais curto que o do autor: acrescente uma linha em $files. */ -}}
+{{- $files := dict
+  "Alejandro Moreno-Ramos" "alejandro"
+  "Brasil Acadêmico" "brasilacademico"
+  "Joeri van Liefferinge" "joeri"
+-}}
+{{- $name := . -}}
+{{- if reflect.IsMap . -}}{{- $name = .text | default "" -}}{{- end -}}
+{{- $name = trim (replaceRE `\s*\(.*$` "" (printf "%v" $name)) " " -}}
+{{- $file := index $files $name | default (anchorize $name) -}}
+{{- with partial "icon-path.html" (dict "dir" "authors" "name" $file) -}}
+<img class="author-icon" src="{{ . | absURL }}" alt="" width="16" height="16" style="width:16px;height:16px;vertical-align:middle;image-rendering:pixelated"> {{ end -}}

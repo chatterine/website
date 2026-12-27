@@ -1,0 +1,11 @@
+{{- /* Caminho do ícone em static/images/icons/<dir>/<name>.png (.gif ou .webp).
+     Se não existir, devolve o ícone em branco (icons/unknownauthor.png).
+     Uso: partial "icon-path.html" (dict "dir" "logos" "name" "dnm") */ -}}
+{{- $found := "" -}}
+{{- if .name -}}
+  {{- range slice "png" "gif" "webp" -}}
+    {{- $file := printf "/images/icons/%s/%s.%s" $.dir $.name . -}}
+    {{- if and (not $found) (fileExists (printf "static%s" $file)) -}}{{- $found = $file -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($found | default "/images/icons/unknownauthor.png") -}}

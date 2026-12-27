@@ -66,7 +66,9 @@
     {{ end }}
 
     <dl class="project-facts">
-      <div class="fact"><dt>{{ i18n "projectName" }}:</dt> <dd>{{ .Title }}</dd></div>
+      <div class="fact"><dt>{{ i18n "projectName" }}:</dt> <dd>
+        {{- with .Params.icon | default (partial "icon-path.html" (dict "dir" "logos" "name" .File.ContentBaseName)) }}<img class="project-icon" src="{{ . | absURL }}" alt="" width="16" height="16" style="width:16px;height:16px;vertical-align:middle;image-rendering:pixelated"> {{ end -}}
+        {{ .Title }}</dd></div>
       <div class="fact"><dt>{{ i18n "projectConsole" }}:</dt> <dd>{{ with .Params.console }}{{ . }}{{ else }}?{{ end }}</dd></div>
       {{ with .Params.original }}<div class="fact"><dt>{{ i18n "projectOriginal" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}
       {{ with .Params.source_language }}<div class="fact"><dt>{{ i18n "projectSourceLanguage" }}:</dt> <dd>{{ . }}</dd></div>{{ end }}

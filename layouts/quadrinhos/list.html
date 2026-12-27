@@ -1,7 +1,7 @@
 {{/* PÁGINA /quadrinhos/: lista os quadrinhos (cada pasta dentro de content/quadrinhos/ que tenha um _index.md).
      O título vem do "title" e a frase curta do "description" do _index.md de cada quadrinho.
      O ícone vem do campo "icon" do _index.md (ex.: icon: "/images/quadrinhos/mox/icon.png").
-     Sem "icon", usa static/images/quadrinhos/<nome>/icon.jpg (ex.: static/images/quadrinhos/mox/icon.jpg). */}}
+     Sem "icon", usa static/images/quadrinhos/<nome>/icon.png (ou icon.jpg, se não houver png). */}}
 {{ define "main" }}
 <div class="comic-page comic-index gold-links">
   <h1>{{ .Title }}</h1>
@@ -11,7 +11,8 @@
   {{ range .Sections.ByTitle }}
   {{ $comic := . }}
   {{ $slug := path.Base (strings.TrimSuffix "/" .File.Dir) }}
-  {{ $default := printf "/images/quadrinhos/%s/icon.jpg" $slug }}
+  {{ $default := printf "/images/quadrinhos/%s/icon.png" $slug }}
+  {{ if not (fileExists (printf "static%s" $default)) }}{{ $default = printf "/images/quadrinhos/%s/icon.jpg" $slug }}{{ end }}
   {{ $icon := .Params.icon | default (cond (fileExists (printf "static%s" $default)) $default "") }}
   <section class="comic-card{{ if $icon }} has-icon{{ end }}">
     {{ with $icon }}

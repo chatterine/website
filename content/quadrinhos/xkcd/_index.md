@@ -1,13 +1,12 @@
 ---
 title: "xkcd em Português"
+author: "Brasil Acadêmico"                 # quem assina; aparece em "Lançado por" e no filtro "Autor" de /projects/
 description: "Uma tirinha de romance, sarcasmo, matemática e linguística."
 icon: "/images/quadrinhos/xkcd/icon.png"
 original_url: "https://xkcd.com/"
 original_title: "xkcd.com"
 type: webcomic
-adulto: true
 cascade:
-  adulto: true
   styles: ["default", "lightbox", "comics", "xkcd"]
   type: webcomic
 styles: ["default", "lightbox", "comics", "xkcd"]

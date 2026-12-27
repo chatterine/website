@@ -28,7 +28,7 @@ game:
 # ---------- Dados sobre a tradução ----------
 translation:
   adapted_name: "??"
-  author: "??"
+  author: "Chatterine Snuggles"
   category: "Necrotério de Projetos - Traduções"
   languages: "Japonês → Português (Brasil)"
   patch_type: "BPS"
@@ -51,7 +51,7 @@ progress:
 # Quando houver mais gente, adicione uma linha por papel (hacking, testing...) no formato
 # "Nome (https://link) (o que fez)". Para duas pessoas no mesmo papel: hacking, hacking2...
 credits:
-  translation: "??"
+  translation: "Chatterine Snuggles"
 
 # ---------- Informações sobre a ROM base (preencha os hashes) ----------
 rom:

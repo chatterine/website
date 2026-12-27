@@ -48,4 +48,46 @@
   <span class="midi-aviso" aria-live="polite"></span>
 </div>
 <script type="module" src="{{ "js/midi/player.js" | relURL }}"></script>
+<script>
+/* Autoplay: aperta o ► sozinho. Se o navegador bloquear som sem interação,
+   a música começa no primeiro clique ou tecla. Quem pausar não é incomodado de novo nesta visita. */
+(function () {
+  var btn = document.querySelector('.midi-botao');
+  if (!btn) return;
+  function off(v) {
+    try {
+      if (v === undefined) return sessionStorage.getItem('midi-off') === '1';
+      sessionStorage.setItem('midi-off', v ? '1' : '0');
+    } catch (e) { return false; }
+  }
+  /* guarda a escolha de quem clica no botão (antes de o player trocar o ícone) */
+  btn.addEventListener('click', function (e) {
+    if (e.isTrusted) off(btn.textContent.trim() !== '►');
+  }, true);
+  if (off()) return;
+
+  function stop() {
+    document.removeEventListener('click', first, true);
+    document.removeEventListener('keydown', first, true);
+  }
+  function play() {
+    stop();
+    if (btn.textContent.trim() === '►') btn.click();
+  }
+  function first(e) {
+    if (btn.contains(e.target)) return stop(); /* a pessoa já apertou o botão */
+    if (e.key === 'Escape' || e.key === 'Tab') return;
+    play();
+  }
+  window.addEventListener('load', function () {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    var test = new Ctx(), allowed = test.state === 'running';
+    test.close();
+    if (allowed) return play();
+    document.addEventListener('click', first, true);
+    document.addEventListener('keydown', first, true);
+  });
+})();
+</script>
 {{- end -}}

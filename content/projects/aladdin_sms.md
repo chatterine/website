@@ -27,7 +27,7 @@ game:
 # ---------- Dados sobre a tradução ----------
 translation:
   adapted_name: "Aladdin"
-  author: "SatY"
+  author: ["Chatterine Snuggles", "SatY"]
   category: "Projetos Concluídos - Traduções"
   languages: "Inglês → Português (Brasil)"
   license: "GPL3"

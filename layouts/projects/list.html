@@ -1,129 +1,379 @@
 {{ define "main" }}
+{{/* PÁGINA /projects/: filtro de busca + uma tabela com todos os projetos e quadrinhos.
+     Não há lista para editar aqui: cada linha vem de um arquivo de content/projects/.
+       title                              título (a busca também olha "original" e "translation.adapted_name")
+       category                           coluna "Status": concluido | atual | futuro | abandonado
+       added                              "DD/MM/AAAA" em que entrou no site; sem ele, vale publish_date
+                                          (quadrinhos: a data do primeiro episódio)
+       translation.author                 "Lançado por" e filtro "Autor"; coautoria: ["Nome", "Nome"]
+       console                            plataforma
+       source_language                    idioma original (JP, EN, ZH...); vazio ou "??" = EN
+       target_language                    idioma da tradução; vazio = BR
+                                          bandeiras: static/images/icons/flags/<código>.png (ex.: EN.png, BR.png)
+       translation.publish_date           "DD/MM/AAAA"
+       translation.last_modified          "DD/MM/AAAA"; selo UPDATE se for recente; ordem "Mais recentes"
+       ícone ao lado do título            opcional: static/images/icons/logos/<nome do .md>.png (ex.: logos/dnm.png);
+                                          também vale .gif ou .webp. Para usar outro caminho: icon: "/images/..."
+                                          (quadrinhos: static/images/icons/comics/<nome da pasta>.png)
+       ícone do autor                     opcional: static/images/icons/authors/<nome-do-autor>.png
+                                          (ex.: "Chatterine Snuggles" => authors/chatterine-snuggles.png)
+     Todos os projetos têm link. A tabela abre com todos os projetos, com NEW e UPDATE
+     no topo, depois Concluído, Futuro, Em andamento e Abandonado (A–Z em cada grupo); clicar num cabeçalho ordena por ele.
 
-<div class="gold-links projects-page">
-  <h1>{{ i18n "projectsTitle" }}</h1>
-  <p class="projects-intro">{{ i18n "projectsIntro" }}</p>
+     Selos (static/images/arts/new.gif e update.gif), decididos no build (hugo.toml):
+       [params.projects]
+         newCount = 3       # quantos dos itens adicionados por último ganham NEW
+         updateDays = 90    # por quantos dias uma atualização mostra UPDATE
+     Para um build só: HUGO_PARAMS_PROJECTS_NEWCOUNT=5 hugo */}}
 
-  {{/* Cada projeto é um arquivo em content/projects/. O campo "category" do front matter escolhe a seção:
-       "concluido", "atual" (padrão, se o campo faltar), "futuro" ou "abandonado". Dentro de cada seção a ordem é alfabética.
-       Nas seções com "link" false (futuro e abandonado) os cartuchos aparecem, mas não são clicáveis.
-       Com "view" "table" (abandonado) a seção vira uma tabela em vez da galeria.
-       Todas as seções aparecem sempre; se uma estiver vazia, mostra um espaço reservado ("Em breve"). */}}
-  {{ $sections := slice
-      (dict "key" "concluido" "title" (i18n "projectsFinished") "link" true)
-      (dict "key" "atual" "title" (i18n "projectsCurrent") "link" true)
-      (dict "key" "futuro" "title" (i18n "projectsFuture") "link" false)
-      (dict "key" "abandonado" "title" (i18n "projectsAbandoned") "link" false "view" "table") }}
-  {{ $all := .RegularPages.ByTitle }}
+{{ $perPage := 20 }}
 
-  {{ range $sections }}
-    {{ $key := .key }}
-    {{ $link := .link }}
-    {{ $view := .view | default "gallery" }}
-    {{ $items := slice }}
-    {{ range $all }}
-      {{ if eq (.Params.category | default "atual") $key }}
-        {{ $items = $items | append . }}
-      {{ end }}
+{{/* ÍCONES DOS CONSOLES: nome em "console" (em minúsculas) → arquivo static/images/icons/archs/<arquivo>.png.
+     Console novo: acrescente uma linha. */}}
+{{ $archs := dict
+  "nintendinho" "nes"  "nes" "nes"  "famicom" "nes"
+  "famicom disk system" "fds"
+  "super nintendo" "sfc"  "super famicom" "sfc"  "snes" "sfc"
+  "nintendo 64" "n64"
+  "gamecube" "gc"
+  "game boy" "gb"  "game boy color" "gbc"  "game boy advance" "gba"
+  "nintendo ds" "nds"
+  "sg-1000" "sg1k"  "master system" "sms"  "mega drive" "smd"  "game gear" "gg"
+  "pc engine" "pce"
+  "playstation" "psx"
+  "java" "jar"
+  "pc" "win"  "windows" "win"
+  "quadrinho" "img"
+}}
+{{ $statusNames := dict "concluido" "Concluído" "atual" "Em andamento" "futuro" "Futuro" "abandonado" "Abandonado" }}
+{{ $newCount := 3 }}
+{{ $updateDays := 90 }}
+{{ with site.Params.projects }}
+  {{ if isset . "newcount" }}{{ $newCount = int .newcount }}{{ end }}
+  {{ if isset . "updatedays" }}{{ $updateDays = int .updatedays }}{{ end }}
+{{ end }}
+{{ $recent := int ((now.AddDate 0 0 (sub 0 $updateDays)).Format "20060102") }}
+
+{{ $rows := slice }}
+{{ range .RegularPages }}
+  {{ $t := .Params.translation | default dict }}
+  {{ $published := partial "inline/ymd" $t.publish_date }}
+  {{ $modified := partial "inline/ymd" $t.last_modified }}
+  {{ $added := partial "inline/ymd" .Params.added | default $published }}
+  {{ $category := .Params.category | default "atual" }}
+  {{ $cover := .Params.cart | default .Params.box | default "" }}
+  {{ with $cover }}
+    {{ $thumb := printf "%s_thumb.webp" (strings.TrimSuffix (path.Ext .) .) }}
+    {{ if fileExists (printf "static%s" $thumb) }}{{ $cover = $thumb }}{{ end }}
+  {{ end }}
+  {{ $rows = $rows | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "search" (printf "%s %v %v" .Title (.Params.original | default "") ($t.adapted_name | default ""))
+      "status" (index $statusNames $category | default $category)
+      "authors" (partial "inline/authors" $t.author)
+      "platform" (.Params.console | default "??")
+      "from" (partial "inline/lang-code" (dict "value" .Params.source_language "default" "EN"))
+      "to" (partial "inline/lang-code" (dict "value" .Params.target_language "default" "BR"))
+      "date" (cond (gt $modified $added) $modified $added)
+      "added" $added
+      "modified" $modified
+      "cover" $cover
+      "icon" (.Params.icon | default (partial "icon-path.html" (dict "dir" "logos" "name" .File.ContentBaseName)))) }}
+{{ end }}
+
+{{/* Os quadrinhos entram como linhas também. No _index.md de cada um: "author" (quem assina), e opcionalmente "source_language", "target_language" e "icon".
+     O logo é static/images/quadrinhos/<nome>/icon.png (ou icon.jpg, se não houver png). */}}
+{{ with site.GetPage "/quadrinhos" }}
+  {{ range .Sections }}
+    {{ $date := 0 }}
+    {{ $first := 0 }}
+    {{ $slug := path.Base (strings.TrimSuffix "/" .File.Dir) }}
+    {{ $logo := .Params.icon | default "" }}
+    {{ range slice "png" "jpg" }}
+      {{ $file := printf "/images/quadrinhos/%s/icon.%s" $slug . }}
+      {{ if and (not $logo) (fileExists (printf "static%s" $file)) }}{{ $logo = $file }}{{ end }}
     {{ end }}
+    {{ range .RegularPages }}
+      {{ $d := int (.Date.Format "20060102") }}
+      {{ if gt $d $date }}{{ $date = $d }}{{ end }}
+      {{ if or (eq $first 0) (lt $d $first) }}{{ $first = $d }}{{ end }}
+    {{ end }}
+    {{ $rows = $rows | append (dict
+        "title" .Title "url" .RelPermalink
+        "search" (printf "%s %v" .Title (.Params.original_title | default ""))
+        "status" "Em andamento"
+        "authors" (partial "inline/authors" .Params.author)
+        "logo" true
+        "platform" "Quadrinho"
+        "from" (partial "inline/lang-code" (dict "value" .Params.source_language "default" "EN"))
+        "to" (partial "inline/lang-code" (dict "value" .Params.target_language "default" "BR"))
+        "date" $date
+        "added" (partial "inline/ymd" .Params.added | default $first)
+        "modified" $date
+        "cover" $logo
+        "icon" (partial "icon-path.html" (dict "dir" "comics" "name" $slug))) }}
+  {{ end }}
+{{ end }}
 
-    <h2 class="gallery-section-title">{{ .title }}</h2>
-    {{ if and $items (eq $view "table") }}
-    <div class="morgue-wrap">
-      <table class="morgue">
-        <thead>
-          <tr>
-            <th class="m-num">#</th>
-            <th class="m-cart"><span class="sr-only">{{ i18n "morgueCart" }}</span></th>
-            <th>{{ i18n "morgueProject" }}</th>
-            <th>{{ i18n "morgueConsole" }}</th>
-            <th>{{ i18n "morgueOriginal" }}</th>
-            <th>{{ i18n "morgueSource" }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{ range $i, $p := $items }}
-          <tr>
-            <td class="m-num">{{ printf "%02d" (add $i 1) }}</td>
-            {{/* Miniatura leve (arquivo "<nome>_thumb.webp" ao lado da imagem). Clicar abre a imagem original em tamanho cheio.
-                 Se a miniatura não existir, usa a imagem original. */}}
-            <td class="m-cart">{{ with ($p.Params.cart | default $p.Params.box) }}{{ $full := . }}{{ $thumb := printf "%s_thumb.webp" (strings.TrimSuffix (path.Ext $full) $full) }}{{ if not (fileExists (printf "static%s" $thumb)) }}{{ $thumb = $full }}{{ end }}<a class="zoomable morgue-zoom" href="{{ $full | absURL }}" target="_blank" rel="noopener" title="{{ i18n "zoomHint" }}"><img src="{{ $thumb | absURL }}" alt="{{ $p.Title }}" loading="lazy" decoding="async"></a>{{ end }}</td>
-            <td class="m-title">{{ $p.Title }}</td>
-            <td>{{ $p.Params.console | default "??" }}</td>
-            <td class="m-orig">{{ $p.Params.original | default "??" }}</td>
-            <td class="m-src">{{ $p.Params.source_language | default "??" }}</td>
-          </tr>
-          {{ end }}
-        </tbody>
-      </table>
-    </div>
-    {{ else }}
-    <ul class="gallery">
-      {{ if not $items }}
-        <li class="gallery-item gallery-empty">
-          <span class="gallery-frame">
-            <span class="gallery-empty-mark">?</span>
-          </span>
-          <span class="gallery-plate">
-            <span class="gallery-title">{{ i18n "projectsEmptyTitle" }}</span>
-            <span class="gallery-sub">{{ i18n "projectsEmptySub" }}</span>
-          </span>
-        </li>
+{{ $rows = sort $rows "title" }}
+
+{{/* NEW: os $newCount adicionados por último. UPDATE: mudou depois de adicionado, há pouco tempo. */}}
+{{ $newest := slice }}
+{{ range first $newCount (where (sort $rows "added" "desc") "added" "gt" 0) }}{{ $newest = $newest | append .title }}{{ end }}
+{{ $badged := slice }}
+{{ range $rows }}
+  {{ $badge := "" }}
+  {{ if in $newest .title }}{{ $badge = "new" }}
+  {{ else if and (ge .modified $recent) (gt .modified .added) }}{{ $badge = "update" }}{{ end }}
+  {{ $badged = $badged | append (merge . (dict "badge" $badge)) }}
+{{ end }}
+{{ $rows = $badged }}
+
+{{/* par de idiomas ("JP → BR"), usado no filtro, e a bandeira de cada código, se o arquivo existir */}}
+{{ $flags := dict }}
+{{ $paired := slice }}
+{{ range $rows }}
+  {{ range $code := slice .from .to }}
+    {{ if not (isset $flags (lower $code)) }}
+      {{ $src := "" }}
+      {{ range slice $code (lower $code) }}
+        {{ $file := printf "/images/icons/flags/%s.png" . }}
+        {{ if and (not $src) (fileExists (printf "static%s" $file)) }}{{ $src = $file }}{{ end }}
       {{ end }}
-        {{ range $i, $p := $items }}
-          <li class="gallery-item">
-            {{ if $link }}<a class="gallery-link" href="{{ $p.RelPermalink }}">{{ else }}<span class="gallery-link gallery-locked">{{ end }}
-              <span class="gallery-frame">
-                <span class="gallery-number">{{ printf "%02d" (add $i 1) }}</span>
-                {{ with ($p.Params.cart | default $p.Params.box) }}
-                  <img class="gallery-img" src="{{ . | absURL }}" alt="{{ $p.Title }}" loading="lazy">
-                {{ end }}
-              </span>
-              <span class="gallery-plate">
-                <span class="gallery-title">{{ $p.Title }}</span>
-                <span class="gallery-sub">
-                  {{ with $p.Params.console }}{{ . }}{{ end }}{{ with $p.Params.released }} &middot; {{ . }}{{ end }}
-                </span>
-              </span>
-            {{ if $link }}</a>{{ else }}</span>{{ end }}
-          </li>
+      {{ if not $src }}{{ warnf "Bandeira não encontrada: static/images/icons/flags/%s.png" $code }}{{ end }}
+      {{ $flags = merge $flags (dict (lower $code) $src) }}
+    {{ end }}
+  {{ end }}
+  {{ $paired = $paired | append (merge . (dict "lang" (printf "%s → %s" .from .to))) }}
+{{ end }}
+{{ $rows = $paired }}
+
+<style>
+  .projects-page .ps-table a, .projects-page .ps-table a:hover, .projects-page .ps-table a:focus { text-decoration: none; border-bottom: 0; }
+  .projects-page .ps-table th button { all: unset; cursor: pointer; }
+  .projects-page .ps-table th button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .projects-page .ps-table th[aria-sort="ascending"] button::after { content: " ▲"; }
+  .projects-page .ps-table th[aria-sort="descending"] button::after { content: " ▼"; }
+  .projects-page .ps-results-head h2 { margin-right: auto; }
+  /* tela estreita: some Idioma, depois Plataforma, depois "Lançado por" (a grade não muda) */
+  @media (max-width: 900px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(5) { display: none; } }
+  @media (max-width: 720px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(3) { display: none; } }
+  @media (max-width: 560px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(2) { display: none; } }
+  .projects-page .ps-badge-img { vertical-align: middle; image-rendering: pixelated; }
+  /* ícones no tamanho original (só diminui se passar de 16px), sem esticar nem borrar */
+  .projects-page #ps-results:not(.is-grid) img.ps-picon { width: 16px; height: 16px; min-width: 0; padding: 0; object-fit: scale-down; image-rendering: pixelated; }
+</style>
+
+<div class="projects-page ps">
+  <h1 class="sr-only">{{ .Title }}</h1>
+
+  <form class="ps-box" id="ps-form" hidden>
+    <h2 class="ps-head">Filtro de busca: Tradução</h2>
+    <div class="ps-fields">
+      {{ $filters := slice
+          (dict "key" "status" "label" "Status" "none" "Nenhum Selecionado")
+          (dict "key" "lang" "label" "Idioma de tradução" "none" "Nenhum Selecionado")
+          (dict "key" "platform" "label" "Plataforma" "none" "Nenhuma Selecionada")
+          (dict "key" "author" "label" "Autor" "none" "Nenhum Selecionado") }}
+      {{ range $f := $filters }}
+        {{ $values := slice }}
+        {{ range $rows }}
+          {{ $all := slice }}
+          {{ if eq $f.key "author" }}{{ $all = .authors }}{{ else }}{{ $all = slice (index . $f.key) }}{{ end }}
+          {{ range $all }}{{ if ne . "??" }}{{ $values = $values | append . }}{{ end }}{{ end }}
         {{ end }}
-    </ul>
-    {{ end }}
-  {{ end }}
-
-  {{/* Quadrinhos (tabela no fim da página). Cada pasta de content/quadrinhos/ com um _index.md vira uma linha.
-       Os dados vêm do _index.md do quadrinho: title, original_title e as tiras (arquivos .md da pasta). */}}
-  {{ with site.GetPage "/quadrinhos" }}
-    {{ with .Sections.ByTitle }}
-    <h2 class="gallery-section-title">{{ i18n "projectsComics" }}</h2>
-    <div class="morgue-wrap">
-      <table class="morgue">
-        <thead>
-          <tr>
-            <th class="m-num">#</th>
-            <th>{{ i18n "comicsColName" }}</th>
-            <th>{{ i18n "morgueOriginal" }}</th>
-            <th>{{ i18n "comicsColStrips" }}</th>
-            <th>{{ i18n "comicsColLatest" }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{ range $i, $c := . }}
-          {{ $sorted := sort $c.RegularPages "Params.number" "desc" }}
-          <tr>
-            <td class="m-num">{{ printf "%02d" (add $i 1) }}</td>
-            <td class="m-title"><a href="{{ $c.RelPermalink }}">{{ $c.Title }}</a></td>
-            <td class="m-orig">{{ $c.Params.original_title | default "??" }}</td>
-            <td>{{ len $c.RegularPages }}</td>
-            <td>{{ with $sorted }}{{ $l := index . 0 }}<a href="{{ $l.RelPermalink }}">#{{ $l.Params.number }}</a> ({{ time.Format (i18n "comicDateFormat") $l.Date }}){{ else }}??{{ end }}</td>
-          </tr>
-          {{ end }}
-        </tbody>
-      </table>
+        <label>{{ $f.label }}
+          <select name="{{ $f.key }}">
+            <option value="">{{ $f.none }}</option>
+            {{ range sort (uniq $values) }}<option>{{ . }}</option>{{ end }}
+          </select>
+        </label>
+      {{ end }}
+      <label class="ps-wide">Ordenar Por
+        <select name="order">
+          <option value="top">Destaques</option>
+          <option value="az">Título (A–Z)</option>
+          <option value="recent">Mais Recentes</option>
+          <option value="old">Mais Antigos</option>
+          <option value="za">Título (Z–A)</option>
+        </select>
+      </label>
+      <label class="ps-wide">Buscar Pelo Título
+        <input type="search" name="q" placeholder="Pesquisar por título...">
+      </label>
+      <button type="submit" class="ps-wide ps-button">Buscar</button>
     </div>
-    {{ end }}
-  {{ end }}
+  </form>
+
+  <div class="ps-box" id="ps-results">
+    <div class="ps-head ps-results-head">
+      <h2 id="ps-count" aria-live="polite">{{ len $rows }} Resultados</h2>
+      <button type="button" id="ps-grid" hidden aria-pressed="false" aria-label="Ver em grade" title="Ver em grade">
+        <svg viewBox="0 0 18 18" width="28" height="28" fill="currentColor" aria-hidden="true">
+          {{ range $y := slice 1 7 13 }}{{ range $x := slice 1 7 13 }}<rect x="{{ $x }}" y="{{ $y }}" width="4" height="4"/>{{ end }}{{ end }}
+        </svg>
+      </button>
+    </div>
+    <table class="ps-table">
+      <thead><tr><th data-sort="title">Título</th><th data-sort="author">Lançado por</th><th data-sort="platform">Plataforma</th><th data-sort="status">Status</th><th data-sort="lang">Idioma de tradução</th></tr></thead>
+      <tbody>
+        {{ range $rows }}
+        <tr data-status="{{ .status }}" data-lang="{{ .lang }}" data-platform="{{ .platform }}" data-author="{{ delimit .authors "|" }}" data-title="{{ .title }}" data-search="{{ .search }}" data-date="{{ .date }}" data-badge="{{ .badge }}">
+          <td class="ps-title">
+            {{ $logo := .logo }}{{ with .cover }}<img class="ps-cover{{ if $logo }} ps-logo{{ end }}" src="{{ . | absURL }}" alt="" loading="lazy">{{ end }}
+            {{ with .icon }}<img class="ps-picon" src="{{ . | absURL }}" alt="">{{ end }}
+            <a href="{{ .url }}">{{ .title }}</a>
+            {{ with .badge }}
+              {{- $gif := printf "/images/arts/%s.gif" . }}
+              {{- if fileExists (printf "static%s" $gif) }}<img class="ps-badge-img" src="{{ $gif | absURL }}" alt="{{ upper . }}">
+              {{- else }}<span class="ps-badge ps-{{ . }}">{{ upper . }}</span>{{ end }}
+            {{- end }}
+          </td>
+          <td>
+            {{- range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ partial "author-icon.html" $a }}{{ $a }}{{ end -}}
+          </td>
+          <td class="ps-arch">
+            {{- with index $archs (lower .platform) }}
+              {{- $icon := printf "/images/icons/archs/%s.png" . }}
+              {{- if fileExists (printf "static%s" $icon) }}<img class="ps-icon" src="{{ $icon | absURL }}" alt=""> {{ end }}
+            {{- end }}{{ .platform -}}
+          </td>
+          <td class="ps-status">{{ .status }}</td>
+          <td class="ps-lang">
+            {{- with index $flags (lower .from) }}<img class="ps-flag" src="{{ . | absURL }}" alt=""> {{ end }}{{ .from }} →
+            {{ with index $flags (lower .to) }}<img class="ps-flag" src="{{ . | absURL }}" alt=""> {{ end }}{{ .to -}}
+          </td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+    <p id="ps-none" hidden>Nenhum resultado.</p>
+    <nav class="ps-pages" id="ps-pages" aria-label="Páginas"></nav>
+  </div>
 </div>
 
+<script>
+(function () {
+  var PER = {{ $perPage }};
+  var form = document.getElementById('ps-form'), box = document.getElementById('ps-results');
+  var body = box.querySelector('tbody'), count = document.getElementById('ps-count');
+  var pages = document.getElementById('ps-pages'), grid = document.getElementById('ps-grid');
+  var all = Array.prototype.slice.call(body.rows), found = all, page = 1;
+  var heads = Array.prototype.slice.call(box.querySelectorAll('th[data-sort]'));
+  /* ordem padrão: NEW, UPDATE e depois por status, nesta sequência */
+  var RANK = { 'new': 0, update: 1, 'Concluído': 2, 'Futuro': 3, 'Em andamento': 4, 'Abandonado': 5 };
+  function rank(r) { return RANK[r.dataset.badge || r.dataset.status] ?? 6; }
+  var sortKey = 'priority', dir = 1; /* dir: 1 = crescente, -1 = decrescente */
+  var ORDERS = { top: ['priority', 1], az: ['title', 1], za: ['title', -1], old: ['date', 1], recent: ['date', -1] };
+  function plain(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+
+  function search() {
+    var f = form.elements, q = plain(f.q.value.trim());
+    found = all.filter(function (r) {
+      return ['status', 'lang', 'platform', 'author'].every(function (k) {
+        var v = f[k].value;
+        return !v || (k === 'author' ? r.dataset.author.split('|').indexOf(v) !== -1 : r.dataset[k] === v);
+      })
+        && plain(r.dataset.search).indexOf(q) !== -1;
+    });
+    found.sort(compare);
+    page = 1;
+    show();
+  }
+
+  function text(x, y) { return x.localeCompare(y, 'pt-BR', { numeric: true, sensitivity: 'base' }); }
+  function compare(a, b) {
+    var t = text(a.dataset.title, b.dataset.title);
+    if (sortKey === 'title') return dir * t;
+    if (sortKey === 'priority') { /* NEW e UPDATE: mais recentes primeiro; o resto: A–Z dentro de cada status */
+      var i = rank(a), j = rank(b);
+      return i - j || (i < 2 ? b.dataset.date - a.dataset.date : 0) || t;
+    }
+    var x = a.dataset[sortKey], y = b.dataset[sortKey];
+    if (x === y) return t;
+    /* sem data, ou "??", vai sempre para o fim */
+    var none = sortKey === 'date' ? '0' : '??';
+    if (x === none || y === none) return x === none ? 1 : -1;
+    return dir * (sortKey === 'date' ? x - y : text(x, y)) || t;
+  }
+
+  /* seta no cabeçalho ativo; o menu "Ordenar Por" acompanha (fica vazio se não houver opção igual) */
+  function mark() {
+    heads.forEach(function (th) {
+      if (th.dataset.sort === sortKey) th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+      else th.removeAttribute('aria-sort');
+    });
+    form.elements.order.value = Object.keys(ORDERS).filter(function (k) { return ORDERS[k][0] === sortKey && ORDERS[k][1] === dir; })[0] || '';
+  }
+
+  function show() {
+    var total = found.length, last = Math.max(1, Math.ceil(total / PER)), start = (page - 1) * PER;
+    body.textContent = '';
+    found.slice(start, start + PER).forEach(function (r) { body.appendChild(r); });
+    count.textContent = total ? '(' + (start + 1) + ' até ' + Math.min(start + PER, total) + ') de ' + total + (total === 1 ? ' Resultado' : ' Resultados') : '0 Resultados';
+    document.getElementById('ps-none').hidden = total > 0;
+    pages.textContent = '';
+    for (var i = 1; last > 1 && i <= last; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = i; b.dataset.page = i;
+      if (i === page) b.setAttribute('aria-current', 'page');
+      pages.appendChild(b);
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var o = ORDERS[form.elements.order.value];
+    if (o) { sortKey = o[0]; dir = o[1]; }
+    mark();
+    search();
+  });
+  heads.forEach(function (th) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = th.textContent;
+    th.textContent = ''; th.appendChild(b);
+    b.addEventListener('click', function () {
+      dir = sortKey === th.dataset.sort ? -dir : 1;
+      sortKey = th.dataset.sort;
+      mark();
+      search();
+    });
+  });
+  pages.addEventListener('click', function (e) {
+    if (!e.target.dataset.page) return;
+    page = +e.target.dataset.page; show(); box.scrollIntoView();
+  });
+  grid.addEventListener('click', function () {
+    grid.setAttribute('aria-pressed', box.classList.toggle('is-grid'));
+  });
+  form.hidden = false; grid.hidden = false;
+  mark();
+  search();
+})();
+</script>
+{{ end }}
+
+{{/* código do idioma em maiúsculas; vazio ou "??" vira o padrão */}}
+{{ define "_partials/inline/lang-code" }}
+  {{ $v := upper (trim (printf "%v" (.value | default "")) " ") }}
+  {{ if or (eq $v "") (eq $v "??") }}{{ $v = .default }}{{ end }}
+  {{ return $v }}
+{{ end }}
+
+{{/* lista de autores: aceita um nome ou uma lista; vazio vira "??" */}}
+{{ define "_partials/inline/authors" }}
+  {{ $v := . | default "??" }}
+  {{ if not (reflect.IsSlice $v) }}{{ $v = slice $v }}{{ end }}
+  {{ return $v }}
+{{ end }}
+
+{{/* "DD/MM/AAAA" vira o número AAAAMMDD; qualquer outra coisa vira 0 */}}
+{{ define "_partials/inline/ymd" }}
+  {{ $n := 0 }}
+  {{ with findRESubmatch `^(\d{2})/(\d{2})/(\d{4})$` (printf "%v" (. | default "")) }}
+    {{ $m := index . 0 }}
+    {{ $n = int (printf "%s%s%s" (index $m 3) (index $m 2) (index $m 1)) }}
+  {{ end }}
+  {{ return $n }}
 {{ end }}

@@ -63,11 +63,13 @@
             {{ range $rows }}
               {{ $label := i18n .key }}
               {{ if or (not $label) (eq $label .key) }}{{ $label = printf "- %s" (title .base) }}{{ end }}
+              {{ $key := .key }}
               <div class="row">
                 <dt>{{ $label }}:</dt>
                 <dd>
                   {{- range $i, $v := .values -}}
                     {{- if $i }}<br>{{ end -}}
+                    {{- if or (eq $sec.key "credits") (eq $key "pd_translation_author") }}{{ partial "author-icon.html" $v }}{{ end -}}
                     {{- if reflect.IsMap $v -}}
                       {{- if $v.url -}}
                         <a href="{{ $v.url }}"{{ if hasPrefix $v.url "http" }} target="_blank" rel="noopener"{{ end }}>{{ $v.text | default $v.url }}</a>

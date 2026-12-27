@@ -6,6 +6,7 @@
 #  .md que ficam nesta mesma pasta (001.md, 002.md, ...).
 # =====================================================================
 title: "Mox, o Engenheiro Tradutor"
+author: "Alejandro Moreno-Ramos"                 # quem assina; aparece em "Lançado por" e no filtro "Autor" de /projects/
 type: "webcomic"            # <- não mexa: faz esta pasta usar o layout de quadrinho
 cascade:
   styles: ["default", "lightbox", "comics", "mox"]
@@ -29,7 +30,7 @@ archive_order: "asc"
 #
 #    name:         nome (obrigatório)
 #    image:        imagem do personagem (opcional). Coloque o arquivo em
-#                  statichttps://file.garden/azFTPBUitZW_LnHh/Quadrinhos/Mox/ e escreva "https://file.garden/azFTPBUitZW_LnHh/Quadrinhos/Mox/arquivo.png"
+#                  static/images/quadrinhos/mox/ e escreva "/images/quadrinhos/mox/arquivo.png"
 #    role:         papel na história (protagonista, vilão, ...)
 #    age:          idade
 #    species:      espécie
@@ -38,22 +39,22 @@ archive_order: "asc"
 # ---------------------------------------------------------------------
 characters:
   - name: "Mox"
-    image: "https://file.garden/azFTPBUitZW_LnHh/Quadrinhos/Mox/mox.jpg"
+    image: "/images/quadrinhos/mox/mox.jpg"
     description: "**Mox**, o *ingeniero traductor*, é o personagem principal."
   - name: "Lena"
-    image: "https://file.garden/azFTPBUitZW_LnHh/Quadrinhos/Mox/lena.jpg"
+    image: "/images/quadrinhos/mox/lena.jpg"
     description: "A **Lena** é a namorada do Mox. O amor dela é maior do que qualquer palavra. Ela nunca irá entender o motivo pelo qual todos os projetos de tradução são urgentes, e ela tenta convencer o Mox de que realmente há um mundo fora do computador dele."
   - name: "Calvo"
-    image: "https://file.garden/azFTPBUitZW_LnHh/Quadrinhos/Mox/calvo.jpg"
+    image: "/images/quadrinhos/mox/calvo.jpg"
     description: "O **Calvo** é um tradutor experiente que se converteu ao lado sombrio. Acredita-se que ele seja um linguista excelente que opta por usar o Google Tradutor. Ele se diverte cobrando preços abusivos (se é que um conceito assim existe). Cada uma de suas palavras vale 0.96 USD!"
   - name: "Pam"
-    image: "https://file.garden/azFTPBUitZW_LnHh/Quadrinhos/Mox/pam.jpg"
+    image: "/images/quadrinhos/mox/pam.jpg"
     description: "**Pam**, a **PM do mal**, é uma Project Manager em uma agência de tradução grande. Um dos passa-tempos dela é torturar tradutores freelancer só pela diversão. Há inúmeros clones dela espalhados pelo globo..."
   - name: "Bill"
-    image: "https://file.garden/azFTPBUitZW_LnHh/Quadrinhos/Mox/bill.jpg"
+    image: "/images/quadrinhos/mox/bill.jpg"
     description: '**Bill**, o **cliente direto**, é o supervisor de um departamento em uma companhia transnacional. Ele acha que os tradutores são "pessoas que sabem falar línguas." Afinal, ele teve algumas aulinhas de francês no ensino básico, então se sente confortável criticando o seu trabalho.'
   - name: "Mina e Laranja"
-    image: "https://file.garden/azFTPBUitZW_LnHh/Quadrinhos/Mox/mina_and_orange.jpg"
+    image: "/images/quadrinhos/mox/mina_and_orange.jpg"
     description: 'Freelancers frequentemente possuem animais de estimação. Estes bichos são os únicos caras sanos no mundo. Seus donos provavelmente ficariam surpresos ao perceberem que são capazes de ler os pensamentos dos seus bichinhos...'
   - name: "Crados"
     description: '**Crados** é a ferramenta de tradução assistida por computadores mais amplamente utilizada no universo do Mox. O Crados é pesado, complexo e bugado. Qualquer semelhança com ferramentas CAT existentes é mera coincidência.'

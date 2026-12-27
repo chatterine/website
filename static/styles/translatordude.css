@@ -760,3 +760,23 @@ html:not(#td1)::-webkit-scrollbar { width: 12px; }
 html:not(#td1)::-webkit-scrollbar-track { background: var(--td-sky); }
 html:not(#td1)::-webkit-scrollbar-thumb,
 html:not(#td1)::-webkit-scrollbar-thumb:hover { background: var(--td-coral); border: 0; }
+
+/* Menu numa linha só (cabe o item "Localizações") */
+@media (min-width: 801px) {
+  body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner,
+  body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner > ul { flex-wrap: nowrap !important; }
+  body:not(#td1):not(#td2) header nav.banner-navbar a.td-brand { flex: 0 1 auto; min-width: 0; }
+  body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner > ul { flex: none; }
+  body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+  body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > strong {
+    padding-left: 9px !important; padding-right: 9px !important;
+    font-size: 16px !important; white-space: nowrap;
+  }
+}
+/* janelas médias: identidade em cima, menu embaixo */
+@media (min-width: 801px) and (max-width: 1099px) {
+  body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner { flex-direction: column; min-height: 0 !important; }
+  body:not(#td1):not(#td2) header nav.banner-navbar .banner-navbar-inner > ul { margin: 0 auto !important; }
+  body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > a,
+  body:not(#td1):not(#td2) header nav.banner-navbar > .banner-navbar-inner > ul > li > strong { padding-top: 12px !important; padding-bottom: 12px !important; }
+}

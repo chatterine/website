@@ -2,6 +2,7 @@
 <html>
   {{- partial "head.html" . -}}
   <body>
+    {{- if or .Params.adulto (in .RelPermalink "quadrinhos/xkcd/") }}{{ partial "age-gate.html" . }}{{ end }}
     {{- /* Sem rodapé: seção de projetos e páginas individuais de quadrinhos (menos as do xkcd, que têm rodapé) */ -}}
     {{- $xkcd := in .RelPermalink "/quadrinhos/xkcd/" -}}
     {{- $noFooter := or (eq .Section "projects") (and (eq .Section "localizacoes") (intersect (.Params.styles | default slice) (slice "dnm" "koushinkyoku"))) (and .IsPage (eq .Section "quadrinhos") (not $xkcd)) -}}

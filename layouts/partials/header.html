@@ -1,4 +1,5 @@
 <header>
+  {{ partial "midi-player.html" . }}
   {{- $styles := slice }}{{ range partial "styles.html" . }}{{ $styles = $styles | append .name }}{{ end }}
   {{/* Só nas páginas com o estilo "mox": caixa de cabeçalho do site original (título "mox" + frase).
        Fica ACIMA do menu (o menu vem logo abaixo dela). O CSS (static/styles/mox.css) a estiliza; nas outras páginas ela nem aparece.

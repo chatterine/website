@@ -1,0 +1,51 @@
+{{- /* Player de MIDI. Quem escolhe a música é data/midi.yaml (ou "midi:" no topo da página). */ -}}
+{{- $cfg := hugo.Data.midi | default dict -}}
+{{- $aqui := strings.Trim .RelPermalink "/" -}}
+{{- $musica := $cfg.padrao -}}
+{{- $maior := -1 -}}
+{{- $exata := "" -}}
+{{- range $chave, $valor := $cfg.paginas -}}
+  {{- if $valor -}}
+    {{- $k := strings.Trim $chave "/" -}}
+    {{- if strings.HasSuffix $k "*" -}}
+      {{- $base := strings.Trim (strings.TrimSuffix "*" $k) "/" -}}
+      {{- if and (or (eq $base "") (eq $aqui $base) (hasPrefix $aqui (printf "%s/" $base))) (gt (len $base) $maior) -}}
+        {{- $musica = $valor -}}
+        {{- $maior = len $base -}}
+      {{- end -}}
+    {{- else if eq $k $aqui -}}
+      {{- $exata = $valor -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $exata }}{{ $musica = . }}{{ end -}}
+{{- if isset .Params "midi" }}{{ $musica = .Params.midi }}{{ end -}}
+
+{{- /* aceita "arquivo.mid" ou { arquivo: "arquivo.mid", titulo: "Nome" } */ -}}
+{{- $arquivo := "" }}{{ $titulo := "" -}}
+{{- if reflect.IsMap $musica -}}
+  {{- $arquivo = $musica.arquivo }}{{ $titulo = $musica.titulo | default "" -}}
+{{- else if $musica -}}
+  {{- $arquivo = $musica -}}
+{{- end -}}
+
+{{- if $arquivo -}}
+  {{- $arquivo = strings.TrimPrefix "/" $arquivo -}}
+  {{- $soundfont := $cfg.soundfont | default "soundfont.sf2" -}}
+  {{- range slice $arquivo $soundfont -}}
+    {{- if not (fileExists (printf "static/midi/%s" .)) }}{{ warnf "midi: o arquivo static/midi/%s não existe (página %s)" . $.RelPermalink }}{{ end -}}
+  {{- end -}}
+  {{- if not $titulo }}{{ $titulo = replaceRE `\.[^.]*$` "" (path.Base $arquivo) }}{{ end -}}
+<link rel="stylesheet" href="{{ "styles/midi-player.css" | relURL }}">
+<div class="midi-player" role="group" aria-label="Player de música"
+     data-midi="{{ printf "midi/%s" $arquivo | relURL }}"
+     data-soundfont="{{ printf "midi/%s" $soundfont | relURL }}">
+  <button type="button" class="midi-botao" aria-label="Tocar música">►</button>
+  <span class="midi-titulo">♫ {{ $titulo }}</span>
+  <input type="range" class="midi-progresso" min="0" max="1000" value="0" aria-label="Posição na música" disabled>
+  <span class="midi-tempo">0:00</span>
+  <label class="midi-volume">vol <input type="range" min="0" max="100" value="60" aria-label="Volume"></label>
+  <span class="midi-aviso" aria-live="polite"></span>
+</div>
+<script type="module" src="{{ "js/midi/player.js" | relURL }}"></script>
+{{- end -}}

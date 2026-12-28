@@ -2,7 +2,8 @@
 {{/* PÁGINA /projects/: filtro de busca + uma tabela com todos os projetos e quadrinhos.
      Não há lista para editar aqui: cada linha vem de um arquivo de content/projects/.
        title                              título (a busca também olha "original" e "translation.adapted_name")
-       category                           coluna "Status": concluido | atual | futuro | abandonado
+       category                           filtro "Status": concluido | atual | futuro | abandonado
+       progress.overall                   número de 0 a 100: a barra da coluna "Progresso"
        added                              "DD/MM/AAAA" em que entrou no site; sem ele, vale publish_date
                                           (quadrinhos: a data do primeiro episódio)
        translation.author                 "Lançado por" e filtro "Autor"; coautoria: ["Nome", "Nome"]
@@ -63,6 +64,7 @@
       "url" .RelPermalink
       "search" (printf "%s %v %v" .Title (.Params.original | default "") ($t.adapted_name | default ""))
       "status" (index $statusNames $category | default $category)
+      "progress" (math.Max 0 (math.Min 100 (int ((.Params.progress | default dict).overall | default (cond (eq $category "concluido") 100 0)))))
       "authors" (partial "inline/authors" $t.author)
       "platform" (.Params.console | default "??")
       "from" (partial "inline/lang-code" (dict "value" .Params.source_language "default" "EN"))
@@ -95,6 +97,7 @@
         "title" .Title "url" .RelPermalink
         "search" (printf "%s %v" .Title (.Params.original_title | default ""))
         "status" "Em andamento"
+        "progress" (math.Max 0 (math.Min 100 (int ((.Params.progress | default dict).overall | default 0))))
         "release" "A definir"
         "releasedOn" 0
         "authors" (partial "inline/authors" .Params.author)
@@ -155,6 +158,9 @@
   @media (max-width: 720px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(3) { display: none; } }
   @media (max-width: 560px) { .projects-page #ps-results:not(.is-grid) .ps-table tr > :nth-child(2) { display: none; } }
   .projects-page #ps-results.is-grid td.ps-release::before { content: "Lançamento: "; }
+  /* barra de progresso no estilo da "popularity" do pouet.net */
+  .projects-page .ps-bar { display: block; width: 100px; max-width: 100%; height: 16px; box-sizing: border-box; border: 1px solid #002e52; background: #dbe3ec; }
+  .projects-page.ps .ps-table td .ps-bar > span { display: block; height: 100%; background-image: linear-gradient(#2a4f8f, #9fc4ee 35%, #5b86c4 55%, #1d3a70) !important; }
   .projects-page .ps-badge-img { vertical-align: middle; image-rendering: pixelated; }
   /* ícones no tamanho original (só diminui se passar de 16px), sem esticar nem borrar */
   .projects-page #ps-results:not(.is-grid) img.ps-picon { width: 16px; height: 16px; min-width: 0; padding: 0; object-fit: scale-down; image-rendering: pixelated; }
@@ -211,10 +217,10 @@
       </button>
     </div>
     <table class="ps-table">
-      <thead><tr><th data-sort="title">Título</th><th data-sort="author">Lançado por</th><th data-sort="platform">Plataforma</th><th data-sort="status">Status</th><th data-sort="lang">Idioma de tradução</th><th data-sort="release">Data de lançamento</th></tr></thead>
+      <thead><tr><th data-sort="title">Título</th><th data-sort="author">Lançado por</th><th data-sort="platform">Plataforma</th><th data-sort="progress">Progresso</th><th data-sort="lang">Idioma de tradução</th><th data-sort="release">Data de lançamento</th></tr></thead>
       <tbody>
         {{ range $rows }}
-        <tr data-status="{{ .status }}" data-lang="{{ .lang }}" data-platform="{{ .platform }}" data-author="{{ delimit .authors "|" }}" data-title="{{ .title }}" data-search="{{ .search }}" data-date="{{ .date }}" data-release="{{ .releasedOn }}" data-badge="{{ .badge }}">
+        <tr data-status="{{ .status }}" data-progress="{{ .progress }}" data-lang="{{ .lang }}" data-platform="{{ .platform }}" data-author="{{ delimit .authors "|" }}" data-title="{{ .title }}" data-search="{{ .search }}" data-date="{{ .date }}" data-release="{{ .releasedOn }}" data-badge="{{ .badge }}">
           <td class="ps-title">
             {{ $logo := .logo }}{{ with .cover }}<img class="ps-cover{{ if $logo }} ps-logo{{ end }}" src="{{ . | absURL }}" alt="" loading="lazy">{{ end }}
             {{ with .icon }}<img class="ps-picon" src="{{ . | absURL }}" alt="">{{ end }}
@@ -231,7 +237,7 @@
           <td class="ps-arch">
             {{- with partial "console-icon.html" .platform }}<img class="ps-icon" src="{{ . | absURL }}" alt=""> {{ end }}{{ .platform -}}
           </td>
-          <td class="ps-status">{{ .status }}</td>
+          <td class="ps-status"><span class="ps-bar" role="img" aria-label="{{ .progress }}% ({{ .status }})" title="{{ .progress }}% · {{ .status }}"><span style="width:{{ .progress }}%"></span></span></td>
           <td class="ps-lang">
             {{- with index $flags (lower .from) }}<img class="ps-flag" src="{{ . | absURL }}" alt=""> {{ end }}{{ .from }} →
             {{ with index $flags (lower .to) }}<img class="ps-flag" src="{{ . | absURL }}" alt=""> {{ end }}{{ .to -}}
@@ -286,8 +292,8 @@
     var x = a.dataset[sortKey], y = b.dataset[sortKey];
     if (x === y) return t;
     /* sem data, ou "??", vai sempre para o fim */
-    var number = sortKey === 'date' || sortKey === 'release';
-    var none = number ? '0' : '??';
+    var number = sortKey === 'date' || sortKey === 'release' || sortKey === 'progress';
+    var none = sortKey === 'progress' ? '' : number ? '0' : '??'; /* 0% é um valor válido */
     if (x === none || y === none) return x === none ? 1 : -1;
     return dir * (number ? x - y : text(x, y)) || t;
   }

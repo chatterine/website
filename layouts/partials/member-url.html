@@ -1,0 +1,7 @@
+{{- /* Endereço da página de membro de um nome ("Fulano", "Fulano (link) (função)" ou {text}). "" se não houver. */ -}}
+{{- $name := . -}}
+{{- if reflect.IsMap . }}{{ $name = .text | default "" }}{{ end -}}
+{{- $name = trim (replaceRE `\s*\(.*$` "" (printf "%v" $name)) " " -}}
+{{- $url := "" -}}
+{{- with $name }}{{ with site.GetPage (printf "/members/%s" (anchorize .)) }}{{ $url = .RelPermalink }}{{ end }}{{ end -}}
+{{- return $url -}}

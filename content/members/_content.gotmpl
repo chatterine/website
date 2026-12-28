@@ -1,0 +1,91 @@
+{{- /* Cria uma página para cada pessoa que aparece:
+     - em data/team.yaml (aba Equipe);
+     - nos projetos (content/projects/*.md): translation.author, credits e team;
+     - nos quadrinhos (content/quadrinhos/<nome>/_index.md): author.
+     Nada para cadastrar à mão. Dados extras (descrição, foto, links, tags): data/members.yaml. */ -}}
+{{- $people := newScratch -}}
+{{- $skip := slice "" "??" "nome" "seu nome" -}}
+
+{{- /* junta todas as entradas como {name, work, role, url} */ -}}
+{{- $found := slice -}}
+{{- range $key := slice "principal" "especiais" -}}
+  {{- range index hugo.Data.team $key | default slice -}}
+    {{- $found = $found | append (dict "raw" .name "work" "" "role" "" "url" (.url | default "")) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $files := slice -}}
+{{- range os.ReadDir "content/projects" -}}
+  {{- if and (not .IsDir) (strings.HasSuffix .Name ".md") (not (hasPrefix .Name "_")) -}}
+    {{- $files = $files | append (dict "file" (printf "content/projects/%s" .Name) "work" (printf "/projects/%s" (strings.TrimSuffix ".md" .Name))) -}}
+  {{- end -}}
+{{- end -}}
+{{- range os.ReadDir "content/quadrinhos" -}}
+  {{- if and .IsDir (fileExists (printf "content/quadrinhos/%s/_index.md" .Name)) -}}
+    {{- $files = $files | append (dict "file" (printf "content/quadrinhos/%s/_index.md" .Name) "work" (printf "/quadrinhos/%s" .Name)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $files -}}
+  {{- $work := .work -}}
+  {{- with findRESubmatch `(?s)\A\x{FEFF}?---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\z)` (os.ReadFile .file) 1 -}}
+    {{- $fm := transform.Unmarshal (dict "format" "yaml") (index (index . 0) 1) | default dict -}}
+    {{- $entries := slice -}}
+    {{- with $fm.author }}{{ $entries = $entries | append (dict "role" "Autor" "values" .) }}{{ end -}}
+    {{- with $fm.translation }}{{ with .author }}{{ $entries = $entries | append (dict "role" "" "values" .) }}{{ end }}{{ end -}}
+    {{- range $k, $v := $fm.credits | default dict -}}
+      {{- $base := replaceRE `[0-9]+$` "" $k -}}
+      {{- if and $v (ne $base "intro") -}}
+        {{- $label := i18n (printf "pd_credits_%s" $base) | default (title $base) -}}
+        {{- $label = trim (replaceRE `^-\s*|:$` "" $label) " " -}}
+        {{- $entries = $entries | append (dict "role" $label "values" $v) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $fm.team }}{{ $entries = $entries | append (dict "role" "" "values" .) }}{{ end -}}
+    {{- range $e := $entries -}}
+      {{- $values := $e.values -}}
+      {{- if not (reflect.IsSlice $values) }}{{ $values = slice $values }}{{ end -}}
+      {{- range $v := $values -}}
+        {{- $raw := "" }}{{ $url := "" }}{{ $role := $e.role -}}
+        {{- if reflect.IsMap $v -}}
+          {{- $raw = $v.text | default "" }}{{ $url = $v.url | default "" -}}
+        {{- else -}}
+          {{- $raw = printf "%v" $v -}}
+          {{- with findRE `https?://[^)\s]+` $raw 1 }}{{ $url = index . 0 }}{{ end -}}
+          {{- /* "Fulano (revisão)" no campo team: o parêntese é a função */ -}}
+          {{- if not $role -}}
+            {{- with findRESubmatch `\(([^():/]+)\)\s*$` $raw 1 }}{{ $role = index (index . 0) 1 }}{{ end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $found = $found | append (dict "raw" $raw "work" $work "role" $role "url" $url) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $found -}}
+  {{- $name := trim (replaceRE `\s*\(.*$` "" (printf "%v" .raw)) " " -}}
+  {{- if not (in $skip (lower $name)) -}}
+    {{- $slug := anchorize $name -}}
+    {{- $p := $people.Get $slug | default (dict "name" $name "links" slice "works" dict) -}}
+    {{- $links := $p.links -}}
+    {{- with .url }}{{ if not (in $links .) }}{{ $links = $links | append . }}{{ end }}{{ end -}}
+    {{- $works := $p.works -}}
+    {{- if .work -}}
+      {{- $roles := index $works .work | default slice -}}
+      {{- with .role }}{{ if not (in $roles .) }}{{ $roles = $roles | append . }}{{ end }}{{ end -}}
+      {{- $works = merge $works (dict .work $roles) -}}
+    {{- end -}}
+    {{- $people.Set $slug (dict "name" $p.name "links" $links "works" $works) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $slug, $p := $people.Values -}}
+  {{- $list := slice -}}
+  {{- range $work, $roles := $p.works }}{{ $list = $list | append (dict "path" $work "roles" $roles) }}{{ end -}}
+  {{- $.AddPage (dict
+      "path" $slug
+      "title" $p.name
+      "build" (dict "list" "local" "render" "always")
+      "params" (dict "styles" (slice "projects-list" "projects-compact") "slug" $slug "found_links" $p.links "works" $list)) -}}
+{{- end -}}

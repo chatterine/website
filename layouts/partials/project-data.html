@@ -70,13 +70,23 @@
                   {{- range $i, $v := .values -}}
                     {{- if $i }}<br>{{ end -}}
                     {{- if or (eq $sec.key "credits") (eq $key "pd_translation_author") }}{{ partial "author-icon.html" $v }}{{ end -}}
+                    {{- /* nomes de pessoas levam à página do membro */ -}}
+                    {{- $member := "" -}}
+                    {{- if or (eq $sec.key "credits") (eq $key "pd_translation_author") }}{{ $member = partial "member-url.html" $v }}{{ end -}}
                     {{- if reflect.IsMap $v -}}
+                      {{- if $member -}}
+                        <a href="{{ $member }}">{{ $v.text }}</a>{{ with $v.note }} ({{ . }}){{ end }}
+                      {{- else -}}
                       {{- if $v.url -}}
                         <a href="{{ $v.url }}"{{ if hasPrefix $v.url "http" }} target="_blank" rel="noopener"{{ end }}>{{ $v.text | default $v.url }}</a>
                       {{- else -}}
                         {{ $v.text }}
                       {{- end -}}
                       {{- with $v.note }} ({{ . }}){{ end -}}
+                      {{- end -}}
+                    {{- else if $member -}}
+                      <a href="{{ $member }}">{{ trim (replaceRE `\s*\(.*$` "" (printf "%v" $v)) " " }}</a>
+                      {{- with findRESubmatch `\(([^():/]+)\)\s*$` (printf "%v" $v) 1 }} — {{ index (index . 0) 1 }}{{ end -}}
                     {{- else -}}
                       {{- /* "Nome (https://link) (o que fez)" vira: Nome (com o link) — o que fez */ -}}
                       {{- $m := findRESubmatch `^(.*?)\s*\((https?://[^)\s]+)\)\s*(?:\((.*)\))?\s*$` (printf "%v" $v) -}}

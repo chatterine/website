@@ -1,0 +1,131 @@
+{{ define "main" }}
+{{/* Página de um membro, no visual de /projects/: Detalhes, Descrição e a tabela de contribuições. */}}
+{{ $extra := index (hugo.Data.members | default dict) .Params.slug | default dict }}
+{{ $team := dict }}
+{{ range $key := slice "principal" "especiais" }}
+  {{ range index hugo.Data.team $key | default slice }}
+    {{ if eq (anchorize .name) $.Params.slug }}{{ $team = . }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $image := $extra.image | default (partial "icon-path.html" (dict "dir" "authors" "name" .Params.slug)) }}
+{{ $links := slice }}
+{{ range (.Params.found_links | default slice) }}{{ $links = $links | append . }}{{ end }}
+{{ range ($extra.links | default slice) }}{{ if not (in $links .) }}{{ $links = $links | append . }}{{ end }}{{ end }}
+
+<div class="projects-page ps member-page">
+  <style>
+    .member-page .member-top { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 0 20px; align-items: start; }
+    .member-page .member-body { padding: 16px; font-size: 13px; overflow-wrap: anywhere; color: #10151a; }
+    .member-page .member-avatar { display: block; width: 96px; height: 96px; margin: 0 auto 12px; object-fit: contain; image-rendering: pixelated; }
+    .member-page h3 { margin: 12px 0 4px; font: 700 14px "Open Sans", "Segoe UI", Arial, sans-serif; color: #002e52; text-shadow: none; }
+    .member-page .member-body ul { margin: 0; padding-left: 18px; }
+    .member-page .member-body a { color: #15598c; }
+    .member-page .member-body p { margin: 0 0 8px; color: #10151a; }
+    .member-page .member-tag { display: inline-block; margin: 0 4px 4px 0; padding: 3px 10px; border-radius: 20px; background: #c5dcf7; color: #15428c; font-weight: 700; text-transform: uppercase; font-size: 11px; }
+    .member-page .ps-title-bar { margin: 4px 0 12px; font: 700 18px "Open Sans", "Segoe UI", Arial, sans-serif; text-align: center; text-transform: uppercase; color: #002e52; text-shadow: none; }
+    .member-page .ps-table th button { all: unset; cursor: pointer; }
+    .member-page .ps-table th button:focus-visible { outline: 2px solid currentColor; }
+    .member-page .ps-table th[aria-sort="ascending"] button::after { content: " ▲"; }
+    .member-page .ps-table th[aria-sort="descending"] button::after { content: " ▼"; }
+    .member-page img.ps-picon { width: 16px; height: 16px; object-fit: scale-down; image-rendering: pixelated; }
+    @media (max-width: 700px) {
+      .member-page .member-top { grid-template-columns: 1fr; }
+      .member-page .ps-table tr > :nth-child(2), .member-page .ps-table tr > :nth-child(3) { display: none; }
+    }
+  </style>
+
+  <h1 class="ps-title-bar">{{ .Title }}</h1>
+
+  <div class="member-top">
+    <section class="ps-box">
+      <h2 class="ps-head">Detalhes</h2>
+      <div class="member-body">
+        <img class="member-avatar" src="{{ $image | absURL }}" alt="">
+        {{ with $team.specialty }}<h3>Especialidade</h3><p>{{ . }}</p>{{ end }}
+        {{ with $team.country }}<h3>País</h3><p>{{ . }}</p>{{ end }}
+        {{ with $team.status }}<h3>Status</h3><p>{{ . }}</p>{{ end }}
+        {{ with $links }}<h3>Links</h3><ul>{{ range . }}<li><a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></li>{{ end }}</ul>{{ end }}
+        {{ with $extra.tags }}<h3>Tags</h3>{{ range . }}<span class="member-tag">{{ . }}</span>{{ end }}{{ end }}
+      </div>
+    </section>
+    <section class="ps-box">
+      <h2 class="ps-head">Descrição</h2>
+      <div class="member-body">{{ with $extra.description }}{{ . | markdownify }}{{ else }}<p><em>Sem descrição.</em></p>{{ end }}</div>
+    </section>
+  </div>
+
+  {{ $rows := slice }}
+  {{ range .Params.works }}
+    {{ $roles := .roles | default slice }}
+    {{ with site.GetPage .path }}
+      {{ $comic := eq .Section "quadrinhos" }}
+      {{ $by := cond $comic .Params.author ((.Params.translation | default dict).author) | default slice }}
+      {{ if not (reflect.IsSlice $by) }}{{ $by = slice $by }}{{ end }}
+      {{ $slug := path.Base (strings.TrimSuffix "/" .File.Dir) }}
+      {{ $icon := "" }}
+      {{ if $comic }}{{ $icon = partial "icon-path.html" (dict "dir" "comics" "name" $slug) }}
+      {{ else }}{{ $icon = .Params.icon | default (partial "icon-path.html" (dict "dir" "logos" "name" .File.ContentBaseName)) }}{{ end }}
+      {{ $rows = $rows | append (dict
+          "title" .Title "url" .RelPermalink "icon" $icon "by" $by
+          "original" (cond $comic (.Params.original_title | default "") (.Params.original | default ""))
+          "platform" (cond $comic "Quadrinho" (.Params.console | default "??"))
+          "role" (delimit $roles ", ")) }}
+    {{ end }}
+  {{ end }}
+
+  <h2 class="ps-title-bar">Contribuições</h2>
+  <div class="ps-box" id="ps-results">
+    <table class="ps-table">
+      <thead><tr><th>Título</th><th>Jogo original</th><th>Lançado por</th><th>Plataforma</th><th>Função</th></tr></thead>
+      <tbody>
+        {{ range sort $rows "title" }}
+        <tr>
+          <td class="ps-title"><img class="ps-picon" src="{{ .icon | absURL }}" alt=""> <a href="{{ .url }}">{{ .title }}</a></td>
+          <td>{{ .original | default "??" }}</td>
+          <td>{{ range $i, $a := .by }}{{ if $i }}, {{ end }}{{ partial "author-icon.html" $a }}{{ with partial "member-url.html" $a }}<a href="{{ . }}">{{ $a }}</a>{{ else }}{{ $a }}{{ end }}{{ else }}??{{ end }}</td>
+          <td class="ps-arch">{{ with partial "console-icon.html" .platform }}<img class="ps-icon" src="{{ . | absURL }}" alt=""> {{ end }}{{ .platform }}</td>
+          <td>{{ .role | default "??" }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+    {{ if not $rows }}<p id="ps-none">Nenhuma contribuição ainda.</p>{{ end }}
+    <nav class="ps-pages" aria-label="Páginas"></nav>
+  </div>
+</div>
+
+<script>
+(function () {
+  var box = document.querySelector('.member-page #ps-results');
+  var body = box.querySelector('tbody'), nav = box.querySelector('.ps-pages');
+  var rows = Array.prototype.slice.call(body.rows), PER = 20, page = 1;
+  function show() {
+    var last = Math.ceil(rows.length / PER);
+    body.textContent = '';
+    rows.slice((page - 1) * PER, page * PER).forEach(function (r) { body.appendChild(r); });
+    nav.textContent = '';
+    for (var i = 1; last > 1 && i <= last; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = i;
+      if (i === page) b.setAttribute('aria-current', 'page');
+      nav.appendChild(b);
+    }
+  }
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'BUTTON') { page = +e.target.textContent; show(); box.scrollIntoView(); }
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('th'), function (th, n) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = th.textContent; th.textContent = ''; th.appendChild(b);
+    b.addEventListener('click', function () {
+      var dir = th.getAttribute('aria-sort') === 'ascending' ? -1 : 1;
+      Array.prototype.forEach.call(box.querySelectorAll('th'), function (x) { x.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+      rows.sort(function (x, y) { return dir * x.cells[n].textContent.trim().localeCompare(y.cells[n].textContent.trim(), 'pt-BR', { numeric: true }); });
+      page = 1; show();
+    });
+  });
+  show();
+})();
+</script>
+{{ end }}

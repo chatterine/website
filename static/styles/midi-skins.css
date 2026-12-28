@@ -62,7 +62,7 @@
 
 /* /projects/: o player vira parte da barra do menu (sem vão, sem moldura, mesma largura do miolo) */
 .midi-player.midi-skin-projects-list {
-  box-sizing: border-box; margin: 0 !important; border: 0 !important;  border-radius: 0 !important;
+  box-sizing: border-box; flex-wrap: wrap; margin: 0 !important; border: 0 !important;  border-radius: 0 !important;
   padding-inline: max(14px, calc((100% - 900px) / 2)) !important;
 }
 .midi-player.midi-skin-projects-list .midi-botao { border-radius: 4px !important; }

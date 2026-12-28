@@ -1,0 +1,10 @@
+# Dados extras das páginas de membro (/members/<nome>/). Tudo é opcional.
+# A chave é o final do endereço da página (nome em minúsculas, com hífens).
+# Especialidade, país e status vêm de data/team.yaml.
+#
+# chatterine-snuggles:
+#   description: "Texto sobre a pessoa. Aceita **Markdown**."
+#   image: "/images/members/chatterine.png"   # sem isto, usa o ícone de autor
+#   links:
+#     - "https://exemplo.com/"
+#   tags: ["Português", "Inglês"]

@@ -44,7 +44,7 @@
         </li>
         <li><a href="{{ "projects/" | relLangURL }}"{{ if eq .Section "projects" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navProjects" }}</a></li>
         <li><a href="{{ "localizacoes/" | relLangURL }}"{{ if eq .Section "localizacoes" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navLocalizations" }}</a></li>
-        <li><a href="{{ "team/" | relLangURL }}"{{ if eq .Section "team" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navTeam" }}</a></li>
+        <li><a href="{{ "team/" | relLangURL }}"{{ if in (slice "team" "members") .Section }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navTeam" }}</a></li>
         <li><a href="{{ "tags/" | relLangURL }}"{{ if eq .Section "tags" }} class="is-current" aria-current="true"{{ end }}>{{ i18n "navTags" }}</a></li>
         {{/* Menu "Quadrinhos": clicar em "Quadrinhos" abre a lista de todos os quadrinhos (/quadrinhos/).
              Cada item do submenu leva direto à tira mais recente daquele quadrinho.

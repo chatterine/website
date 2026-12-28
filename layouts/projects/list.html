@@ -226,7 +226,7 @@
             {{- end }}
           </td>
           <td>
-            {{- range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ partial "author-icon.html" $a }}{{ $a }}{{ end -}}
+            {{- range $i, $a := .authors }}{{ if $i }}, {{ end }}{{ partial "author-icon.html" $a }}{{ with partial "member-url.html" $a }}<a href="{{ . }}">{{ $a }}</a>{{ else }}{{ $a }}{{ end }}{{ end -}}
           </td>
           <td class="ps-arch">
             {{- with partial "console-icon.html" .platform }}<img class="ps-icon" src="{{ . | absURL }}" alt=""> {{ end }}{{ .platform -}}

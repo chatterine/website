@@ -33,6 +33,14 @@ img { max-width: 100%; height: auto; }
 .banner-navbar ul ul { display: none; position: absolute; top: 100%; right: 0; z-index: 10; min-width: 200px; padding: 6px; background: rgba(6, 7, 10, .97); border: 1px solid var(--linha); border-radius: var(--canto); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
 .banner-navbar li:hover > ul, .banner-navbar li:focus-within > ul { display: block; }
 
+/* menu sobreposto à parte de baixo do banner (no celular o menu quebra em várias linhas, então fica abaixo) */
+@media (min-width: 700px) {
+  .layout > header .corp-logo { margin-bottom: 0 !important; }
+  .layout > header .corp-logo + .banner-navbar { position: relative; z-index: 5; margin-top: -60px; background: rgba(6, 7, 10, .3); }
+  /* contorno escuro no texto, para ler por cima dos desenhos (os submenus continuam escuros) */
+  .layout > header .corp-logo + .banner-navbar .banner-navbar-inner > ul > li > :is(a, strong) { font-weight: 700; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000, 1px 1px 0 #000; }
+}
+
 /* conteúdo */
 #content { flex: 1; width: min(100% - 32px, 760px); margin: 32px auto; padding: clamp(20px, 5vw, 48px); background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--canto); overflow-wrap: break-word; }
 h1, h2, h3 { line-height: 1.25; font-weight: 600; }

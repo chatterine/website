@@ -1,4 +1,15 @@
       <footer>
-            <div>{{ i18n "footerText" }} <a href="{{ "" | relLangURL }}">{{ i18n "footerLink" }}</a> {{ i18n "footerCredit" (dict "url" "https://petrapixel.neocities.org/coding/layout-generator.html") | safeHTML }}</div>
+            {{/* Ícones: mesmos links de data/social.yaml; aparece quem tem o arquivo "grande" em static/images/icons/socials/. */}}
+            <div class="footer-social">
+              {{- range hugo.Data.social }}{{ if and .grande (fileExists (printf "static/images/icons/socials/%s" .grande)) }}
+              <a href="{{ .url | safeURL }}" title="{{ .nome }}" target="_blank" rel="noopener me"><img src="{{ printf "images/icons/socials/%s" .grande | absURL }}" alt="{{ .nome }}"></a>
+              {{- end }}{{ end }}
+            </div>
+            <style>
+              .footer-social { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-bottom: 8px; }
+              footer:has(.footer-social) { flex-direction: column; align-items: center; text-align: center; }
+              .footer-social a { display: block; line-height: 0; }
+              .footer-social img { width: auto; height: auto; max-width: none; margin: 0; image-rendering: pixelated; }
+            </style>
             <div><a href="{{ "sitemap/" | relLangURL }}">{{ i18n "navSitemap" }}</a> · <a href="{{ "privacidade/" | relLangURL }}">Política de privacidade</a> · <a href="{{ "creditos/" | relLangURL }}">Créditos</a></div>
       </footer>

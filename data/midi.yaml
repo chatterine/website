@@ -1,9 +1,10 @@
 # MÚSICAS DO SITE
 # 1. Coloque o arquivo .mid na pasta static/midi/
 # 2. Escreva o nome dele ao lado do endereço da página, aqui embaixo.
-# Quem estiver com "" toca a música de "padrao".
+# Quem estiver com "" (ou não estiver na lista) fica sem player.
+# Só a página inicial toca a música de "padrao".
 
-padrao: { arquivo: padrao.mid, titulo: "Tema do site" }   # toca em toda página sem música própria
+padrao: { arquivo: padrao.mid, titulo: "Tema do site" }   # toca só na página inicial
 soundfont: soundfont.sf2    # também fica em static/midi/
 
 # Exemplos de como preencher:
@@ -46,7 +47,7 @@ paginas:
   "/projects/kingtank/": ""
   "/projects/koushinkyoku/": "koushinkyoku.mid"
   "/projects/kujaku/": ""
-  "/projects/megami2/": "megami2.nes"
+  "/projects/megami2/": "megami2.midi"
   "/projects/mg2/": "mg2.mid"
   "/projects/nekketsuhockey/": "nekketsuhockey.mid"
   "/projects/nsl/": "nsl.mid"

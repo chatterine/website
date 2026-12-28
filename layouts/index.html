@@ -8,6 +8,74 @@
 
 {{ define "main" }}
 
+{{- /* ---------- HERO: o link do botão vem da entrada "Fluxer" de data/social.yaml ----------
+     Fundo: static/images/cart.png */ -}}
+{{ $fluxer := "" }}
+{{ range hugo.Data.social }}{{ if eq .nome "Fluxer" }}{{ $fluxer = .url }}{{ end }}{{ end }}
+<section class="home-win home-hero" style="--hero: url('{{ "images/cart.png" | absURL }}')">
+  <h2>Traduções de ROMs de NES</h2>
+  {{ with $fluxer }}<a class="home-btn" href="{{ . | safeURL }}" target="_blank" rel="noopener">
+    {{- if fileExists "static/images/icons/socials/fluxer.png" }}<img src="{{ "images/icons/socials/fluxer.png" | absURL }}" alt="">{{ end -}}
+    <span>Junte-se a nós no Fluxer</span></a>{{ end }}
+</section>
+
+{{- /* ---------- 3 projetos sorteados a cada visita (todos os projetos e quadrinhos) ----------
+     Imagem: tela de título; sem ela, caixa, cartucho, primeira screenshot ou, por último, o ícone. */ -}}
+{{ $cards := slice }}
+{{ range where (where site.RegularPages "Section" "projects") "Kind" "page" }}
+  {{ $slug := .File.ContentBaseName }}
+  {{ $tries := slice .Params.title_screen (printf "/images/projects/%s/%s_title.png" $slug $slug) .Params.box .Params.cart }}
+  {{ range findRESubmatch `!\[[^\]]*\]\((/images/[^)\s]+)\)` .RawContent }}{{ $tries = $tries | append (index . 1) }}{{ end }}
+  {{ $img := "" }}
+  {{ range $tries }}
+    {{ if and (not $img) . }}
+      {{ $p := strings.TrimPrefix "/" . }}
+      {{ if fileExists (printf "static/%s" $p) }}{{ $img = $p }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $class := "" }}
+  {{ if not $img }}
+    {{ $img = strings.TrimPrefix "/" (.Params.icon | default (partial "icon-path.html" (dict "dir" "logos" "name" $slug))) }}
+    {{ $class = "is-icon" }}
+  {{ end }}
+  {{ $cards = $cards | append (dict "title" .Title "url" .RelPermalink "img" $img "class" $class) }}
+{{ end }}
+{{ with site.GetPage "/quadrinhos" }}
+  {{ range .Sections }}
+    {{ $slug := path.Base .File.Dir }}
+    {{ $img := printf "images/quadrinhos/%s/icon.png" $slug }}
+    {{ $class := "is-icon" }}
+    {{ if not (fileExists (printf "static/%s" $img)) }}
+      {{ $img = strings.TrimPrefix "/" (partial "icon-path.html" (dict "dir" "comics" "name" $slug)) }}
+    {{ end }}
+    {{ $cards = $cards | append (dict "title" .Title "url" .RelPermalink "img" $img "class" $class) }}
+  {{ end }}
+{{ end }}
+{{ with $cards }}
+<div class="home-cards" id="home-cards">
+  {{ range $i, $c := . }}
+  <a class="home-card {{ $c.class }}" href="{{ $c.url }}"{{ if ge $i 3 }} hidden{{ end }}>
+    <img src="{{ $c.img | absURL }}" alt="" loading="lazy">
+    <span>{{ $c.title }}</span>
+  </a>
+  {{ end }}
+</div>
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#home-cards .home-card'));
+  function sortear() {
+    for (var i = cards.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = cards[i]; cards[i] = cards[j]; cards[j] = t;
+    }
+    cards.forEach(function (c, i) { c.hidden = i >= 3; c.parentNode.appendChild(c); });
+  }
+  sortear();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) sortear(); }); /* botão "voltar" */
+})();
+</script>
+{{ end }}
+
+<div class="home-win home-welcome">
 <h1>{{ i18n "homeWelcome" }}</h1>
 
 {{/* Texto de apresentação: edite em content/_index.md (aceita Markdown). Se o arquivo estiver vazio, nada aparece. */}}
@@ -27,5 +95,45 @@
 </ul>
 
 <p><a href="{{ "news/" | relLangURL }}">{{ i18n "newsSeeAll" }}</a></p>
+</div>
+
+<style>
+  #content .home-win { margin: 0 0 16px; }
+  #content .home-welcome { margin-bottom: 0; }
+  #content .home-hero { min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px;
+    background: linear-gradient(rgba(5,16,8,.6), rgba(5,16,8,.6)), var(--hero, linear-gradient(135deg, #14532d, #0b1f3a)) center / cover; }
+  #content .home-hero h2 { margin: 0 0 16px; font-size: clamp(1.6rem, 4vw, 2.6rem); color: #fff; border: 0; }
+  #content .home-btn { display: inline-block; padding: 14px 32px; background: #4641D9; color: #fff; font-weight: 700;
+    text-decoration: none; border: 0; border-radius: 8px; }
+  #content .home-btn { display: inline-flex; align-items: center; gap: 10px; }
+  #content .home-btn img { width: auto; height: auto; margin: 0; border: 0; image-rendering: pixelated; }
+  #content .home-btn:hover { filter: brightness(1.1); }
+  #content .home-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 16px; }
+  #content .home-card { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; background: #14232b; border: 0; text-decoration: none; }
+  #content .home-card[hidden] { display: none; }
+  #content .home-card img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; object-fit: cover; image-rendering: pixelated; }
+  #content .home-card span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center;
+    background: rgba(10,20,25,.55); color: #fff; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  #content .home-card.is-icon img { object-fit: contain; padding: 24px; box-sizing: border-box; }
+  #content .home-card.is-icon span { align-items: flex-end; background: linear-gradient(transparent 55%, rgba(10,20,25,.85)); }
+  #content .home-card:hover span, #content .home-card:focus-visible span { background: rgba(10,20,25,.3); }
+  @media (max-width: 700px) { #content .home-cards { grid-template-columns: 1fr; } }
+</style>
+<script>
+/* Passa a aparência da "janela" do tema para cada bloco, para o hero ficar separado do texto. */
+(function () {
+  var main = document.getElementById('content'), css = getComputedStyle(main);
+  var sides = ['top', 'right', 'bottom', 'left'], corners = ['top-left', 'top-right', 'bottom-right', 'bottom-left'];
+  var frame = ['box-shadow', 'backdrop-filter'];
+  sides.forEach(function (s) { frame.push('border-' + s + '-width', 'border-' + s + '-style', 'border-' + s + '-color'); });
+  corners.forEach(function (c) { frame.push('border-' + c + '-radius'); });
+  var fill = ['background-color', 'background-image', 'background-size', 'background-position', 'background-repeat', 'background-attachment'];
+  sides.forEach(function (s) { fill.push('padding-' + s); });
+  function copy(el, list) { list.forEach(function (p) { el.style.setProperty(p, css.getPropertyValue(p)); }); }
+  copy(main.querySelector('.home-hero'), frame);
+  copy(main.querySelector('.home-welcome'), frame.concat(fill));
+  main.style.cssText += ';background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0';
+})();
+</script>
 
 {{ end }}

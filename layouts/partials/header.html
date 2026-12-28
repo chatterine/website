@@ -13,6 +13,15 @@
   </div>
   {{ end }}
 
+  {{/* Só nas páginas com o tema "corporativo": logo (static/images/logo.png) acima do menu. */}}
+  {{ if in $styles "corporativo" }}
+  <div class="corp-logo" style="text-align:center; line-height:0; margin:0 auto 10px;">
+    <a href="{{ "" | relLangURL }}" aria-label="{{ i18n "navHomeLabel" }}">
+      <img src="{{ absURL "images/logo.png" }}" alt="Famitino" width="532" height="194" style="max-width:100%; height:auto;">
+    </a>
+  </div>
+  {{ end }}
+
   <!-- NAVBAR WITH BANNER LOGO ON THE LEFT -->
   <nav class="banner-navbar" aria-label="{{ i18n "navLabel" }}">
     <div class="banner-navbar-inner">

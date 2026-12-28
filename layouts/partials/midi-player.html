@@ -1,7 +1,9 @@
 {{- /* Player de MIDI. Quem escolhe a música é data/midi.yaml (ou "midi:" no topo da página). */ -}}
 {{- $cfg := hugo.Data.midi | default dict -}}
 {{- $aqui := strings.Trim .RelPermalink "/" -}}
-{{- $musica := $cfg.padrao -}}
+{{- /* "padrao" só toca na página inicial; as outras só têm player se tiverem música própria */ -}}
+{{- $musica := "" -}}
+{{- if .IsHome }}{{ $musica = $cfg.padrao }}{{ end -}}
 {{- $maior := -1 -}}
 {{- $exata := "" -}}
 {{- range $chave, $valor := $cfg.paginas -}}
@@ -29,17 +31,11 @@
   {{- $arquivo = $musica -}}
 {{- end -}}
 
-{{- /* sem música, arquivo que não é .mid ou que não existe: toca a de "padrao" */ -}}
-{{- $serve := false -}}
+{{- /* arquivo que não é .mid ou que não existe: a página fica sem player */ -}}
 {{- with $arquivo -}}
-  {{- $serve = and (in (slice ".mid" ".midi") (lower (path.Ext .))) (fileExists (printf "static/midi/%s" (strings.TrimPrefix "/" .))) -}}
-{{- end -}}
-{{- if not $serve -}}
-  {{- with $arquivo }}{{ warnf "midi: static/midi/%s não existe ou não é .mid; tocando a música padrão (página %s)" . $.RelPermalink }}{{ end -}}
-  {{- if reflect.IsMap $cfg.padrao -}}
-    {{- $arquivo = $cfg.padrao.arquivo }}{{ $titulo = $cfg.padrao.titulo | default "" -}}
-  {{- else -}}
-    {{- $arquivo = $cfg.padrao | default "padrao.mid" }}{{ $titulo = "" -}}
+  {{- if not (and (in (slice ".mid" ".midi") (lower (path.Ext .))) (fileExists (printf "static/midi/%s" (strings.TrimPrefix "/" .)))) -}}
+    {{- warnf "midi: static/midi/%s não existe ou não é .mid; página sem player (%s)" . $.RelPermalink -}}
+    {{- $arquivo = "" -}}
   {{- end -}}
 {{- end -}}
 

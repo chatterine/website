@@ -6,7 +6,7 @@
 #  .md que ficam nesta mesma pasta (001.md, 002.md, ...).
 # =====================================================================
 title: "Bróder da Tradução"
-icon: "/images/projects/translatordude/logo.png"
+icon: "/images/quadrinhos/translatordude/icon.png"
 author: "Joeri van Liefferinge"                 # quem assina; aparece em "Lançado por" e no filtro "Autor" de /projects/
 type: "webcomic"            # <- não mexa: faz esta pasta usar o layout de quadrinho
 cascade:
